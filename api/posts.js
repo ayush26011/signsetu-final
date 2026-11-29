@@ -11,6 +11,16 @@ async function connectToDatabase() {
   return cachedDb;
 }
 
+const commentSchema = new mongoose.Schema(
+  {
+    author: { type: String, required: true },
+    authorEmail: { type: String, default: '' },
+    avatar: { type: String, default: '' },
+    text: { type: String, required: true },
+    createdAt: { type: Date, default: Date.now }
+  }
+);
+
 const postSchema = new mongoose.Schema(
   {
     author: { type: String, required: true },
@@ -19,8 +29,10 @@ const postSchema = new mongoose.Schema(
     content: { type: String, required: true },
     tag: { type: String, default: '#General' },
     likes: { type: Number, default: 0 },
+    likedBy: [{ type: String }], // Array of user emails who liked
     comments: { type: Number, default: 0 },
-    mockComments: [{ type: String }],
+    commentsList: [commentSchema],
+    image: { type: String, default: '' },
     hasVideo: { type: Boolean, default: false }
   },
   { timestamps: true }
@@ -50,7 +62,7 @@ export default async function handler(req, res) {
   try {
     await connectToDatabase();
 
-    // GET /api/posts - Fetch real community posts, registered users, and accurate counts
+    // 1. GET /api/posts - Fetch real community posts, registered users, and accurate counts
     if (req.method === 'GET') {
       const [posts, memberCount, users] = await Promise.all([
         Post.find({}).sort({ createdAt: -1 }).limit(50),
@@ -69,9 +81,9 @@ export default async function handler(req, res) {
       });
     }
 
-    // POST /api/posts - Create a new community post
+    // 2. POST /api/posts - Create a new community post
     if (req.method === 'POST') {
-      const { author, authorEmail, avatar, content, tag, hasVideo } = req.body || {};
+      const { author, authorEmail, avatar, content, tag, hasVideo, image } = req.body || {};
       if (!content || !content.trim()) {
         return res.status(400).json({ error: 'Post content is required.' });
       }
@@ -79,30 +91,76 @@ export default async function handler(req, res) {
       const newPost = await Post.create({
         author: author || 'Community Member',
         authorEmail: authorEmail || '',
-        avatar: avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
+        avatar: avatar || '',
         content: content.trim(),
         tag: tag || '#General',
         likes: 0,
+        likedBy: [],
         comments: 0,
-        mockComments: [],
+        commentsList: [],
+        image: image || '',
         hasVideo: Boolean(hasVideo)
       });
 
       return res.status(201).json({ message: 'Post created successfully!', post: newPost });
     }
 
-    // PUT /api/posts - Like post
+    // 3. PUT /api/posts - Handle Likes (1 per email) or Adding a Comment
     if (req.method === 'PUT') {
-      const { id, likeDelta } = req.body || {};
-      if (id && mongoose.isValidObjectId(id)) {
-        const updated = await Post.findByIdAndUpdate(
-          id,
-          { $inc: { likes: likeDelta || 1 } },
-          { new: true }
-        );
-        return res.status(200).json({ post: updated });
+      const { id, action, userEmail, commentText, authorName, authorAvatar } = req.body || {};
+      if (!id || !mongoose.isValidObjectId(id)) {
+        return res.status(400).json({ error: 'Valid post ID required.' });
       }
-      return res.status(200).json({ success: true });
+
+      const post = await Post.findById(id);
+      if (!post) {
+        return res.status(404).json({ error: 'Post not found.' });
+      }
+
+      // ACTION: LIKE / UNLIKE (Strictly 1 like per user ID/email)
+      if (action === 'toggle-like') {
+        const email = (userEmail || '').toLowerCase().trim();
+        if (!email) {
+          return res.status(400).json({ error: 'User email is required to like a post.' });
+        }
+
+        const hasLiked = post.likedBy && post.likedBy.includes(email);
+        if (hasLiked) {
+          post.likedBy = post.likedBy.filter(e => e !== email);
+          post.likes = Math.max(0, (post.likes || 1) - 1);
+        } else {
+          if (!post.likedBy) post.likedBy = [];
+          post.likedBy.push(email);
+          post.likes = (post.likes || 0) + 1;
+        }
+
+        await post.save();
+        return res.status(200).json({ post, hasLiked: !hasLiked });
+      }
+
+      // ACTION: ADD COMMENT (Unlimited, displayed & stored)
+      if (action === 'comment') {
+        if (!commentText || !commentText.trim()) {
+          return res.status(400).json({ error: 'Comment text cannot be empty.' });
+        }
+
+        const newComment = {
+          author: authorName || 'Community Member',
+          authorEmail: userEmail || '',
+          avatar: authorAvatar || '',
+          text: commentText.trim(),
+          createdAt: new Date()
+        };
+
+        if (!post.commentsList) post.commentsList = [];
+        post.commentsList.push(newComment);
+        post.comments = post.commentsList.length;
+
+        await post.save();
+        return res.status(200).json({ post, comment: newComment });
+      }
+
+      return res.status(400).json({ error: 'Unsupported action.' });
     }
 
     return res.status(405).json({ error: 'Method Not Allowed' });

@@ -38,6 +38,14 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Password is required'],
       select: false,
     },
+    avatar: {
+      type: String,
+      default: '',
+    },
+    bio: {
+      type: String,
+      default: '',
+    },
   },
   {
     timestamps: true,
@@ -92,6 +100,8 @@ export default async function handler(req, res) {
         id: user._id,
         name: user.name,
         email: user.email,
+        avatar: user.avatar || '',
+        bio: user.bio || '',
       },
     });
   } catch (error) {

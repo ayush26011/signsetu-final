@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Plus, MessageSquare, Heart, Share2, Video, Users, Send, Image as ImageIcon, Mic, MicOff, VideoOff, MonitorUp, PhoneOff, Hash, Compass, Bookmark, TrendingUp, PlayCircle, X, Sparkles, Tag, Film, CheckCircle, Radio } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Search, Plus, MessageSquare, Heart, Share2, Video, Users, Send, Image as ImageIcon, Mic, MicOff, VideoOff, MonitorUp, PhoneOff, Hash, Compass, Bookmark, TrendingUp, PlayCircle, X, Sparkles, Tag, Film, CheckCircle, Radio, Upload, Loader2 } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
 import { useUser } from '../context/UserContext';
 import { useNotification } from '../context/NotificationContext';
 
@@ -15,28 +15,24 @@ export default function Community() {
   const [activeCall, setActiveCall] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
   const [isCamOff, setIsCamOff] = useState(false);
-  const [aiCaption, setAiCaption] = useState("");
   const [activeComments, setActiveComments] = useState(null);
 
   // Modal Form State
   const [modalContent, setModalContent] = useState('');
   const [modalTag, setModalTag] = useState('#ASLBasics');
   const [modalHasVideo, setModalHasVideo] = useState(false);
+  const [modalImage, setModalImage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const modalFileInputRef = useRef(null);
 
-  // In-line composer state
+  // Inline composer state
   const [inlineContent, setInlineContent] = useState('');
+  const [inlineImage, setInlineImage] = useState('');
   const [isInlineExpanded, setIsInlineExpanded] = useState(false);
+  const inlineFileInputRef = useRef(null);
 
-  // Real MongoDB posts only (NO fake Unnati or Anshuman Rai)
-  const [posts, setPosts] = useState(() => {
-    try {
-      const saved = localStorage.getItem('signsetu-community-posts-real');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+  // Real MongoDB posts only
+  const [posts, setPosts] = useState([]);
 
   // Real database stats & members
   const [stats, setStats] = useState({
@@ -48,87 +44,142 @@ export default function Community() {
   const [members, setMembers] = useState([]);
   const [liveRooms, setLiveRooms] = useState([]);
   const [newComment, setNewComment] = useState('');
+  const [commentSubmittingId, setCommentSubmittingId] = useState(null);
 
-  // Save real posts to localStorage
-  useEffect(() => {
+  const currentUserEmail = (user?.email || '').toLowerCase().trim();
+  const currentUserName = user?.name || 'Community Member';
+  const currentUserAvatar = user?.avatar || user?.profileImage || `https://api.dicebear.com/7.x/bottts/svg?seed=${currentUserName}`;
+
+  // Fetch posts strictly from MongoDB
+  const fetchRealPosts = async () => {
     try {
-      localStorage.setItem('signsetu-community-posts-real', JSON.stringify(posts));
-    } catch (e) {
-      console.warn('LocalStorage save failed:', e);
-    }
-  }, [posts]);
-
-  // Load purely from MongoDB backend on mount
-  useEffect(() => {
-    const fetchRealData = async () => {
-      try {
-        const res = await fetch('/api/posts');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.posts) {
-            const mapped = data.posts.map(p => ({
-              id: p._id || p.id,
-              author: p.author,
-              avatar: p.avatar,
-              time: p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Just now',
-              tag: p.tag || '#General',
-              content: p.content,
-              likes: p.likes || 0,
-              comments: p.comments || (p.mockComments?.length || 0),
-              isLiked: false,
-              hasVideo: p.hasVideo,
-              mockComments: p.mockComments || []
-            }));
-            setPosts(mapped);
-          }
-
-          if (data.stats) {
-            setStats({
-              activeMembers: data.stats.activeMembers || 1,
-              liveRooms: data.stats.liveRooms || 0,
-              postsToday: data.stats.postsToday ?? data.posts.length
-            });
-          }
-
-          if (data.members) {
-            setMembers(data.members);
-          }
+      const res = await fetch('/api/posts');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.posts) {
+          const mapped = data.posts.map(p => ({
+            id: p._id || p.id,
+            author: p.author,
+            authorEmail: p.authorEmail || '',
+            avatar: p.avatar,
+            time: p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Just now',
+            tag: p.tag || '#General',
+            content: p.content,
+            likes: p.likes || 0,
+            likedBy: p.likedBy || [],
+            comments: p.comments || (p.commentsList?.length || 0),
+            commentsList: p.commentsList || [],
+            isLiked: p.likedBy && currentUserEmail ? p.likedBy.includes(currentUserEmail) : false,
+            image: p.image || '',
+            hasVideo: p.hasVideo
+          }));
+          setPosts(mapped);
         }
-      } catch (err) {
-        console.log('Backend real data fetch notice:', err);
+
+        if (data.stats) {
+          setStats({
+            activeMembers: data.stats.activeMembers || 1,
+            liveRooms: data.stats.liveRooms || 0,
+            postsToday: data.stats.postsToday ?? data.posts.length
+          });
+        }
+
+        if (data.members) {
+          setMembers(data.members);
+        }
       }
+    } catch (err) {
+      console.log('Backend real data fetch notice:', err);
+    }
+  };
+
+  useEffect(() => {
+    fetchRealPosts();
+  }, [currentUserEmail]);
+
+  // Handle Image Selection and Convert to Base64 (Stored cleanly in MongoDB)
+  const handleImageSelect = (file, target = 'modal') => {
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Image size must be under 2MB.', 'error');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = reader.result;
+      if (target === 'modal') {
+        setModalImage(base64);
+      } else {
+        setInlineImage(base64);
+      }
+      showToast('Image attached to post!', 'info');
     };
-    fetchRealData();
-  }, []);
+    reader.readAsDataURL(file);
+  };
 
-  // Current user's real avatar & name
-  const currentUserAvatar = user?.avatar || user?.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200';
-  const currentUserName = user?.name || 'Ayush Tiwari';
+  // Like Toggle: Strictly 1 like per user email in MongoDB
+  const handleLike = async (postId) => {
+    if (!currentUserEmail) {
+      showToast('Please log in to like posts!', 'warning');
+      return;
+    }
 
-  // Like Toggle
-  const handleLike = async (id) => {
+    // Optimistic Update
     setPosts(prev => prev.map(p => {
-      if (p.id === id) {
-        const newIsLiked = !p.isLiked;
-        const newLikes = newIsLiked ? p.likes + 1 : Math.max(0, p.likes - 1);
-        return { ...p, isLiked: newIsLiked, likes: newLikes };
+      if (p.id === postId) {
+        const currentlyLiked = p.isLiked;
+        const newLikes = currentlyLiked ? Math.max(0, p.likes - 1) : p.likes + 1;
+        const newLikedBy = currentlyLiked
+          ? (p.likedBy || []).filter(e => e !== currentUserEmail)
+          : [...(p.likedBy || []), currentUserEmail];
+        return { ...p, isLiked: !currentlyLiked, likes: newLikes, likedBy: newLikedBy };
       }
       return p;
     }));
 
     try {
-      await fetch('/api/posts', {
+      const res = await fetch('/api/posts', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, likeDelta: 1 })
+        body: JSON.stringify({
+          id: postId,
+          action: 'toggle-like',
+          userEmail: currentUserEmail
+        })
       });
-    } catch {
-      // safe fallback
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.hasLiked) {
+          showToast('Liked post! ❤️', 'success');
+
+          // Send notification to post author if not liking own post
+          const targetPost = posts.find(p => p.id === postId);
+          if (targetPost && targetPost.authorEmail && targetPost.authorEmail !== currentUserEmail) {
+            fetch('/api/notifications', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                recipientEmail: targetPost.authorEmail,
+                senderName: currentUserName,
+                senderAvatar: currentUserAvatar,
+                type: 'like',
+                title: 'New Like on your post',
+                message: `${currentUserName} liked your post "${targetPost.content.substring(0, 30)}..."`,
+                link: '/community'
+              })
+            }).catch(() => {});
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Like request failed:', e);
     }
   };
 
-  // Submit Post (From Modal or Inline)
-  const createPost = async (content, tag = '#General', hasVideo = false) => {
+  // Submit Post
+  const createPost = async (content, tag = '#General', hasVideo = false, image = '') => {
     if (!content.trim()) {
       showToast('Please write something in your post!', 'warning');
       return;
@@ -137,25 +188,13 @@ export default function Community() {
     setSubmitting(true);
     const postPayload = {
       author: currentUserName,
-      authorEmail: user?.email || '',
+      authorEmail: currentUserEmail,
       avatar: currentUserAvatar,
       content: content.trim(),
       tag: tag || '#General',
-      hasVideo: Boolean(hasVideo)
+      hasVideo: Boolean(hasVideo),
+      image: image || ''
     };
-
-    // Optimistic UI Update
-    const optimisticPost = {
-      id: 'local-' + Date.now(),
-      ...postPayload,
-      time: 'Just now',
-      likes: 0,
-      comments: 0,
-      isLiked: false,
-      mockComments: []
-    };
-    setPosts([optimisticPost, ...posts]);
-    setStats(prev => ({ ...prev, postsToday: prev.postsToday + 1 }));
 
     try {
       const res = await fetch('/api/posts', {
@@ -165,36 +204,83 @@ export default function Community() {
       });
       const data = await res.json();
       if (res.ok && data.post) {
-        setPosts(prev => prev.map(p => p.id === optimisticPost.id ? { ...p, id: data.post._id } : p));
         showToast('Post published to Community & MongoDB!', 'success');
+        fetchRealPosts();
       } else {
-        showToast('Post published!', 'info');
+        showToast('Could not save post.', 'error');
       }
     } catch {
-      showToast('Post saved!', 'info');
+      showToast('Network error saving post.', 'error');
     } finally {
       setSubmitting(false);
       setIsModalOpen(false);
       setModalContent('');
+      setModalImage('');
       setInlineContent('');
+      setInlineImage('');
       setIsInlineExpanded(false);
     }
   };
 
-  const handleAddComment = (postId) => {
+  // Add Comment: Unlimited, stored in MongoDB & shows instantly
+  const handleAddComment = async (postId) => {
     if (!newComment.trim()) return;
-    setPosts(prev => prev.map(p => {
-      if (p.id === postId) {
-        return {
-          ...p,
-          comments: p.comments + 1,
-          mockComments: [...(p.mockComments || []), `${currentUserName}: ${newComment.trim()}`]
-        };
+    const textToSend = newComment.trim();
+    setCommentSubmittingId(postId);
+
+    try {
+      const res = await fetch('/api/posts', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: postId,
+          action: 'comment',
+          commentText: textToSend,
+          userEmail: currentUserEmail,
+          authorName: currentUserName,
+          authorAvatar: currentUserAvatar
+        })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const savedComment = data.comment;
+        setPosts(prev => prev.map(p => {
+          if (p.id === postId) {
+            return {
+              ...p,
+              comments: (p.comments || 0) + 1,
+              commentsList: [...(p.commentsList || []), savedComment]
+            };
+          }
+          return p;
+        }));
+        setNewComment('');
+        showToast('Comment posted!', 'success');
+
+        // Notify author
+        const targetPost = posts.find(p => p.id === postId);
+        if (targetPost && targetPost.authorEmail && targetPost.authorEmail !== currentUserEmail) {
+          fetch('/api/notifications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              recipientEmail: targetPost.authorEmail,
+              senderName: currentUserName,
+              senderAvatar: currentUserAvatar,
+              type: 'comment',
+              title: 'New Comment on your post',
+              message: `${currentUserName} commented: "${textToSend.substring(0, 35)}..."`,
+              link: '/community'
+            })
+          }).catch(() => {});
+        }
       }
-      return p;
-    }));
-    setNewComment('');
-    showToast('Comment added!', 'success');
+    } catch {
+      showToast('Error saving comment.', 'error');
+    } finally {
+      setCommentSubmittingId(null);
+    }
   };
 
   // Filter posts based on Search and Selected Tag
@@ -299,84 +385,63 @@ export default function Community() {
                 textAlign: 'left'
               }}
             >
-              <Hash size={14} />
-              <span>{tag}</span>
+              <Hash size={14} opacity={selectedTag === tag ? 1 : 0.6} /> {tag.replace('#', '')}
             </button>
           ))}
         </div>
 
-        {/* Main Center Feed */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.25rem' }} className="hide-scrollbar">
+        {/* Center Feed Column */}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.2rem' }} className="hide-scrollbar">
 
-          {/* Inline Quick Post Composer */}
-          <motion.div
-            className="glass-card"
-            style={{ padding: '0.9rem 1.2rem', display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}
-          >
-            <img
-              src={currentUserAvatar}
-              alt={currentUserName}
-              style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--color-primary)' }}
-            />
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <textarea
-                placeholder={`What's on your mind, ${currentUserName.split(' ')[0]}?`}
-                rows={isInlineExpanded ? 3 : 1}
+          {/* Quick Inline Composer */}
+          <motion.div className="glass-card" style={{ padding: '0.85rem 1rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+              <img src={currentUserAvatar} alt={currentUserName} style={{ width: 38, height: 38, borderRadius: '50%', objectFit: 'cover' }} />
+              <input
+                type="text"
+                placeholder={`Share your sign progress or ask a question, ${currentUserName.split(' ')[0]}...`}
                 value={inlineContent}
                 onChange={e => setInlineContent(e.target.value)}
                 onFocus={() => setIsInlineExpanded(true)}
-                style={{
-                  width: '100%',
-                  background: 'rgba(255,255,255,0.6)',
-                  padding: '0.6rem 0.9rem',
-                  borderRadius: '12px',
-                  border: '1px solid var(--glass-border)',
-                  fontSize: '0.9rem',
-                  resize: 'none',
-                  color: 'var(--color-text-main)'
-                }}
+                style={{ flex: 1, border: 'none', background: 'transparent', outline: 'none', fontSize: '0.9rem', color: 'var(--color-text-main)' }}
               />
-
-              {isInlineExpanded && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', gap: '0.4rem' }}>
-                    <button
-                      className="icon-btn hover-lift"
-                      title="Add Tag"
-                      style={{ padding: '0.4rem', borderRadius: '8px' }}
-                      onClick={() => setIsModalOpen(true)}
-                    >
-                      <Tag size={16} />
-                    </button>
-                    <button
-                      className="icon-btn hover-lift"
-                      title="Add Media / Video"
-                      style={{ padding: '0.4rem', borderRadius: '8px' }}
-                      onClick={() => setIsModalOpen(true)}
-                    >
-                      <Film size={16} />
-                    </button>
-                  </div>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <button
-                      className="btn btn-secondary"
-                      style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem' }}
-                      onClick={() => { setIsInlineExpanded(false); setInlineContent(''); }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      className="btn btn-primary"
-                      disabled={submitting || !inlineContent.trim()}
-                      style={{ padding: '0.35rem 1rem', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
-                      onClick={() => createPost(inlineContent, '#General', false)}
-                    >
-                      Post <Send size={14} />
-                    </button>
-                  </div>
-                </div>
-              )}
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => inlineFileInputRef.current?.click()}
+                title="Attach Photo"
+                style={{ background: inlineImage ? '#DCFCE7' : 'rgba(79,62,52,0.06)' }}
+              >
+                <ImageIcon size={18} color={inlineImage ? '#166534' : 'var(--color-primary)'} />
+              </button>
+              <input
+                type="file"
+                ref={inlineFileInputRef}
+                style={{ display: 'none' }}
+                accept="image/*"
+                onChange={e => e.target.files?.[0] && handleImageSelect(e.target.files[0], 'inline')}
+              />
+              <button
+                className="btn btn-primary"
+                onClick={() => createPost(inlineContent, '#General', false, inlineImage)}
+                disabled={!inlineContent.trim() || submitting}
+                style={{ padding: '0.45rem 1rem', fontSize: '0.85rem', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+              >
+                <Send size={14} /> Post
+              </button>
             </div>
+
+            {inlineImage && (
+              <div style={{ marginTop: '0.75rem', position: 'relative', display: 'inline-block' }}>
+                <img src={inlineImage} alt="Preview" style={{ maxHeight: '120px', borderRadius: '10px', border: '1px solid var(--color-border)' }} />
+                <button
+                  onClick={() => setInlineImage('')}
+                  style={{ position: 'absolute', top: -6, right: -6, background: '#FF3B30', color: '#FFF', border: 'none', borderRadius: '50%', width: 20, height: 20, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                >
+                  <X size={12} />
+                </button>
+              </div>
+            )}
           </motion.div>
 
           {/* Posts List */}
@@ -406,7 +471,7 @@ export default function Community() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <img src={post.avatar || currentUserAvatar} alt={post.author} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }} />
+                      <img src={post.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${post.author}`} alt={post.author} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }} />
                       <div>
                         <h4 style={{ margin: 0, fontSize: '0.95rem' }}>{post.author}</h4>
                         <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{post.time}</span>
@@ -423,18 +488,26 @@ export default function Community() {
                     {post.content}
                   </p>
 
+                  {/* Attached Post Photo */}
+                  {post.image && (
+                    <div style={{ marginBottom: '0.85rem', borderRadius: '12px', overflow: 'hidden', maxHeight: '350px', border: '1px solid var(--color-border, rgba(79,62,52,0.1))' }}>
+                      <img src={post.image} alt="Post Attachment" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
+                    </div>
+                  )}
+
                   {post.hasVideo && (
                     <div style={{ height: '220px', background: '#E0D8C8', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '0.85rem' }}>
                       <PlayCircle size={44} color="var(--color-primary)" opacity={0.7} className="hover-lift" cursor="pointer" />
                     </div>
                   )}
 
+                  {/* Post Actions: Like (Strictly 1 per user) & Comments */}
                   <div style={{ display: 'flex', gap: '1.5rem', borderTop: '1px solid rgba(0,0,0,0.05)', paddingTop: '0.75rem' }}>
                     <button
                       onClick={() => handleLike(post.id)}
                       style={{ background: 'none', display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer', border: 'none', color: post.isLiked ? '#FF3B30' : 'var(--color-text-muted)', fontSize: '0.85rem', fontWeight: 600 }}
                     >
-                      <Heart size={17} fill={post.isLiked ? "#FF3B30" : "none"} /> {post.likes}
+                      <Heart size={17} fill={post.isLiked ? "#FF3B30" : "none"} color={post.isLiked ? '#FF3B30' : 'currentColor'} /> {post.likes}
                     </button>
                     <button
                       onClick={() => setActiveComments(activeComments === post.id ? null : post.id)}
@@ -450,7 +523,7 @@ export default function Community() {
                     </button>
                   </div>
 
-                  {/* Expandable Comments Section */}
+                  {/* Expandable Comments Section (UNLIMITED & PERSISTENT) */}
                   <AnimatePresence>
                     {activeComments === post.id && (
                       <motion.div
@@ -465,20 +538,35 @@ export default function Community() {
                             placeholder="Write a comment..."
                             value={newComment}
                             onChange={e => setNewComment(e.target.value)}
-                            style={{ flex: 1, padding: '0.4rem 0.9rem', borderRadius: '50px', border: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}
+                            style={{ flex: 1, padding: '0.4rem 0.9rem', borderRadius: '50px', border: '1px solid var(--glass-border)', background: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', outline: 'none' }}
                             onKeyDown={(e) => e.key === 'Enter' && handleAddComment(post.id)}
                           />
-                          <button className="btn btn-primary" style={{ padding: '0.4rem 0.9rem' }} onClick={() => handleAddComment(post.id)}>
-                            <Send size={14} />
+                          <button
+                            className="btn btn-primary"
+                            disabled={commentSubmittingId === post.id || !newComment.trim()}
+                            style={{ padding: '0.4rem 0.9rem', borderRadius: '50px' }}
+                            onClick={() => handleAddComment(post.id)}
+                          >
+                            {commentSubmittingId === post.id ? <Loader2 className="animate-spin" size={14} /> : <Send size={14} />}
                           </button>
                         </div>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                          {(post.mockComments || []).map((comment, index) => (
-                            <div key={index} style={{ background: 'rgba(0,0,0,0.03)', padding: '0.5rem 0.8rem', borderRadius: '8px', fontSize: '0.85rem' }}>
-                              {comment}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', maxHeight: '200px', overflowY: 'auto' }}>
+                          {(post.commentsList || []).length > 0 ? (
+                            post.commentsList.map((c, index) => (
+                              <div key={index} style={{ background: 'var(--color-bg-card, rgba(0,0,0,0.03))', padding: '0.5rem 0.8rem', borderRadius: '10px', fontSize: '0.85rem', display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+                                <img src={c.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${c.author}`} alt={c.author} style={{ width: 24, height: 24, borderRadius: '50%', marginTop: '2px' }} />
+                                <div>
+                                  <strong style={{ fontSize: '0.8rem', color: 'var(--color-text-main)' }}>{c.author}</strong>
+                                  <div style={{ color: 'var(--color-text-muted)', fontSize: '0.82rem', marginTop: '1px' }}>{c.text}</div>
+                                </div>
+                              </div>
+                            ))
+                          ) : (
+                            <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', textAlign: 'center', padding: '0.5rem 0' }}>
+                              No comments yet. Say something!
                             </div>
-                          ))}
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -493,86 +581,70 @@ export default function Community() {
         {/* Right Panel (Real Rooms & Members) */}
         <div style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.2rem' }} className="hide-scrollbar">
 
-          {/* Live Rooms Section (Real state) */}
+          {/* Live Rooms Section */}
           <div className="glass-card" style={{ padding: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <h3 style={{ margin: 0, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Video size={16} color="var(--color-primary)" /> Live Rooms
               </h3>
               <button
-                className="btn btn-secondary glow-effect"
-                style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
+                className="btn btn-primary"
                 onClick={() => {
-                  const roomName = `${currentUserName.split(' ')[0]}'s Practice Room`;
-                  setLiveRooms([{ id: Date.now(), title: roomName, host: currentUserName, participants: 1 }]);
-                  setActiveCall(roomName);
+                  const roomName = prompt("Enter a name for your practice room:", `${currentUserName}'s Room`);
+                  if (roomName) {
+                    setLiveRooms([{ id: Date.now(), name: roomName, host: currentUserName, members: 1 }, ...liveRooms]);
+                    showToast(`Room "${roomName}" created!`, 'success');
+                  }
                 }}
+                style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
               >
                 + Host Room
               </button>
             </div>
 
             {liveRooms.length === 0 ? (
-              <div style={{ padding: '1.2rem 0.5rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.82rem' }}>
-                <Radio size={20} opacity={0.4} style={{ marginBottom: '0.3rem' }} />
-                <div>No active rooms right now.</div>
-                <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>Host a room to practice with others!</div>
+              <div style={{ padding: '1.25rem 0.5rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>
+                No active rooms right now.<br />Click <strong>+ Host Room</strong> to start one.
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {liveRooms.map(room => (
-                  <div key={room.id} style={{ padding: '0.75rem', background: 'rgba(255,255,255,0.4)', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.3rem' }}>
-                      <h4 style={{ margin: 0, fontSize: '0.85rem' }}>{room.title}</h4>
-                      <div style={{ width: 7, height: 7, background: '#FF3B30', borderRadius: '50%', boxShadow: '0 0 6px #FF3B30' }}></div>
+                  <div key={room.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem', background: 'rgba(0,0,0,0.03)', borderRadius: '8px' }}>
+                    <div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{room.name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Host: {room.host}</div>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.6rem' }}>Hosted by {room.host}</div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}><Users size={12} /> {room.participants}</span>
-                      <button className="btn btn-secondary glow-effect" style={{ padding: '0.25rem 0.65rem', fontSize: '0.75rem' }} onClick={() => setActiveCall(room.title)}>Join</button>
-                    </div>
+                    <button className="btn btn-secondary" style={{ padding: '0.2rem 0.6rem', fontSize: '0.75rem' }} onClick={() => setActiveCall(room.name)}>
+                      Join
+                    </button>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Members Panel (Real Database Registered Users) */}
-          <div className="glass-card" style={{ padding: '1rem' }}>
+          {/* Registered Community Members */}
+          <div className="glass-card" style={{ padding: '1rem', flex: 1 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <h3 style={{ margin: 0, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Users size={16} color="var(--color-primary)" /> Registered Members
               </h3>
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>{members.length || 1} online</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+                {members.length} Users
+              </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              {/* Logged in User */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.25rem 0' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <div style={{ position: 'relative' }}>
-                    <img src={currentUserAvatar} alt={currentUserName} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-                    <div style={{ position: 'absolute', bottom: 0, right: 0, width: 8, height: 8, background: '#00FF88', borderRadius: '50%', border: '1.5px solid #FFF' }}></div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{currentUserName} (You)</div>
-                    <div style={{ fontSize: '0.7rem', color: '#00D166' }}>Active Now</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Other DB Registered Users */}
-              {members.filter(m => m.email !== user?.email).map(member => (
-                <div key={member._id || member.email} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.25rem 0' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <div style={{ position: 'relative' }}>
-                      <img src={member.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt={member.name} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-                      <div style={{ position: 'absolute', bottom: 0, right: 0, width: 8, height: 8, background: '#00FF88', borderRadius: '50%', border: '1.5px solid #FFF' }}></div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{member.name}</div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>SignSetu Member</div>
-                    </div>
+              {members.map(m => (
+                <div key={m._id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <img
+                    src={m.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${m.name}`}
+                    alt={m.name}
+                    style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }}
+                  />
+                  <div style={{ flex: 1, overflow: 'hidden' }}>
+                    <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-text-main)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>{m.name}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>{m.email}</div>
                   </div>
                 </div>
               ))}
@@ -583,46 +655,32 @@ export default function Community() {
 
       </div>
 
-      {/* ========================================================================= */}
-      {/* 4. Interactive "Create Post" Modal Popup */}
-      {/* ========================================================================= */}
+      {/* Create Post Modal with Photo Attachment */}
       <AnimatePresence>
         {isModalOpen && (
-          <div style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(0, 0, 0, 0.55)',
-            backdropFilter: 'blur(8px)',
-            padding: '1rem'
-          }}>
+          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }}>
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="glass-card"
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
               style={{
-                width: '100%',
-                maxWidth: '520px',
-                background: 'var(--color-bg)',
-                padding: '1.8rem',
+                width: '520px',
+                maxWidth: '95%',
+                background: 'var(--color-bg-surface, #F5EFEB)',
+                border: '1px solid var(--glass-border)',
                 borderRadius: '20px',
-                boxShadow: '0 25px 60px rgba(0,0,0,0.3)',
+                padding: '1.75rem',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '1.2rem',
-                border: '1px solid var(--glass-border)'
+                gap: '1rem',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
               }}
             >
-              {/* Modal Header */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <Sparkles size={20} color="var(--color-primary)" />
-                  <h3 style={{ margin: 0, fontSize: '1.2rem' }}>Create Community Post</h3>
-                </div>
+                <h3 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Plus size={20} /> Create Community Post
+                </h3>
                 <button
                   onClick={() => setIsModalOpen(false)}
                   style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)' }}
@@ -631,19 +689,19 @@ export default function Community() {
                 </button>
               </div>
 
-              {/* Author badge preview */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.6rem 0.8rem', background: 'rgba(79, 62, 52, 0.05)', borderRadius: '12px' }}>
-                <img src={currentUserAvatar} alt={currentUserName} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover' }} />
+              {/* Author Preview */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <img src={currentUserAvatar} alt={currentUserName} style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
                 <div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700 }}>{currentUserName}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Posting publicly to SignSetu Community</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text-main)' }}>{currentUserName}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>Publishing to SignSetu Community</div>
                 </div>
               </div>
 
-              {/* Text Input */}
+              {/* Content Input */}
               <textarea
-                placeholder="What would you like to share? E.g., learning milestone, ASL question, or meetup invite..."
-                rows={5}
+                rows={4}
+                placeholder="What sign language progress or tip would you like to share?"
                 value={modalContent}
                 onChange={e => setModalContent(e.target.value)}
                 style={{
@@ -658,6 +716,19 @@ export default function Community() {
                   outline: 'none'
                 }}
               />
+
+              {/* Image Preview if Attached */}
+              {modalImage && (
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <img src={modalImage} alt="Post Attachment" style={{ maxHeight: '140px', borderRadius: '12px', border: '1px solid var(--color-border)' }} />
+                  <button
+                    onClick={() => setModalImage('')}
+                    style={{ position: 'absolute', top: -6, right: -6, background: '#FF3B30', color: '#FFF', border: 'none', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
 
               {/* Topic Tag Selector */}
               <div>
@@ -687,18 +758,36 @@ export default function Community() {
                 </div>
               </div>
 
-              {/* Video toggle option */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              {/* Attach Photo Button */}
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => modalFileInputRef.current?.click()}
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', padding: '0.45rem 0.85rem' }}
+                >
+                  <ImageIcon size={16} /> {modalImage ? 'Change Image' : 'Attach Photo'}
+                </button>
                 <input
-                  type="checkbox"
-                  id="videoCheck"
-                  checked={modalHasVideo}
-                  onChange={e => setModalHasVideo(e.target.checked)}
-                  style={{ width: 16, height: 16, cursor: 'pointer', accentColor: 'var(--color-primary)' }}
+                  type="file"
+                  ref={modalFileInputRef}
+                  style={{ display: 'none' }}
+                  accept="image/*"
+                  onChange={e => e.target.files?.[0] && handleImageSelect(e.target.files[0], 'modal')}
                 />
-                <label htmlFor="videoCheck" style={{ fontSize: '0.85rem', color: 'var(--color-text-main)', cursor: 'pointer' }}>
-                  Attach demonstration video clip
-                </label>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <input
+                    type="checkbox"
+                    id="videoCheck"
+                    checked={modalHasVideo}
+                    onChange={e => setModalHasVideo(e.target.checked)}
+                    style={{ width: 16, height: 16, cursor: 'pointer', accentColor: 'var(--color-primary)' }}
+                  />
+                  <label htmlFor="videoCheck" style={{ fontSize: '0.82rem', color: 'var(--color-text-main)', cursor: 'pointer' }}>
+                    Attach video clip
+                  </label>
+                </div>
               </div>
 
               {/* Action Buttons */}
@@ -714,7 +803,7 @@ export default function Community() {
                   type="button"
                   className="btn btn-primary"
                   disabled={submitting || !modalContent.trim()}
-                  onClick={() => createPost(modalContent, modalTag, modalHasVideo)}
+                  onClick={() => createPost(modalContent, modalTag, modalHasVideo, modalImage)}
                   style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                   <Send size={16} /> {submitting ? 'Publishing...' : 'Publish Post'}
@@ -725,95 +814,91 @@ export default function Community() {
         )}
       </AnimatePresence>
 
-      {/* Video Call Modal Overlay */}
-      <AnimatePresence>
-        {activeCall && (
-          <motion.div
-            className="video-call-modal"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            style={{ position: 'fixed', zIndex: 9999 }}
-          >
-            <div style={{ padding: '0.8rem 1.5rem', background: '#000', color: '#FFF', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                <div style={{ width: 10, height: 10, background: '#FF3B30', borderRadius: '50%', boxShadow: '0 0 10px #FF3B30' }}></div>
-                <h3 style={{ margin: 0, fontSize: '1rem' }}>{activeCall}</h3>
-              </div>
-              <div style={{ background: 'rgba(255,255,255,0.1)', padding: '3px 10px', borderRadius: '50px', fontSize: '0.8rem' }}>00:00:15</div>
-            </div>
-
-            <div className="call-grid">
-              <div className="participant-feed" style={{ border: '2px solid #00FF88' }}>
-                {!isCamOff ? (
-                  <img src={currentUserAvatar} alt="You" />
-                ) : (
-                  <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFF', fontSize: '1.5rem' }}>Me</div>
-                )}
-                <div className="participant-name">You ({currentUserName})</div>
-                {isMuted && <div className="participant-mute"><MicOff size={16} /></div>}
-              </div>
-
-              <motion.div
-                className="ai-caption-overlay"
-                key={aiCaption}
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              >
-                {aiCaption || "Live ASL captions active..."}
-              </motion.div>
-            </div>
-
-            <div className="call-controls">
-              <button className={`call-btn ${isMuted ? 'danger' : ''}`} onClick={() => setIsMuted(!isMuted)}>
-                {isMuted ? <MicOff /> : <Mic />}
-              </button>
-              <button className={`call-btn ${isCamOff ? 'danger' : ''}`} onClick={() => setIsCamOff(!isCamOff)}>
-                {isCamOff ? <VideoOff /> : <CamOn />}
-              </button>
-              <button className="call-btn"><MonitorUp /></button>
-              <button className="call-btn danger" style={{ width: 80, borderRadius: 30 }} onClick={() => setActiveCall(null)}>
-                <PhoneOff />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+      <style>{`
+        .post-card {
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .post-card:hover {
+          box-shadow: 0 10px 24px rgba(79, 62, 52, 0.08);
+        }
+      `}</style>
     </div>
   );
 }
 
-// Subcomponents for cleaner code
-function StatCard({ value, label, icon, accent }) {
+function StatCard({ value, label, icon, accent = false }) {
   return (
-    <div className="glass-card" style={{ padding: '0.8rem 1.2rem', display: 'flex', alignItems: 'center', gap: '1rem', background: accent ? 'var(--color-primary)' : 'var(--glass-bg)', color: accent ? '#FFF' : 'inherit' }}>
-      <div style={{ backgroundColor: accent ? 'rgba(255,255,255,0.1)' : 'rgba(79, 62, 52, 0.1)', color: accent ? '#FFF' : 'var(--color-primary)', padding: '0.65rem', borderRadius: '10px' }}>
+    <div
+      className="glass-card"
+      style={{
+        padding: '0.85rem 1.25rem',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.85rem',
+        background: accent ? 'var(--color-primary)' : 'rgba(255, 255, 255, 0.6)',
+        color: accent ? '#FFF' : 'var(--color-text-main)',
+        borderRadius: '16px'
+      }}
+    >
+      <div
+        style={{
+          width: 38,
+          height: 38,
+          borderRadius: '12px',
+          background: accent ? 'rgba(255,255,255,0.15)' : 'rgba(79, 62, 52, 0.08)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: accent ? '#FFF' : 'var(--color-primary)'
+        }}
+      >
         {icon}
       </div>
       <div>
-        <div style={{ fontSize: '1.4rem', fontWeight: 800, lineHeight: 1 }}>{value}</div>
-        <div style={{ fontSize: '0.75rem', color: accent ? 'rgba(255,255,255,0.8)' : 'var(--color-text-muted)', marginTop: '0.2rem' }}>{label}</div>
+        <div style={{ fontSize: '1.35rem', fontWeight: 800, lineHeight: 1.1 }}>{value}</div>
+        <div style={{ fontSize: '0.75rem', opacity: accent ? 0.85 : 0.6, fontWeight: 500 }}>{label}</div>
       </div>
     </div>
   );
 }
 
-function NavButton({ icon, label, active, badge, onClick }) {
+function NavButton({ icon, label, active = false, badge = null, onClick }) {
   return (
     <button
       onClick={onClick}
       style={{
-        display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.55rem 0.75rem',
-        border: 'none', background: active ? 'var(--color-primary)' : 'transparent',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.65rem',
+        padding: '0.55rem 0.85rem',
+        border: 'none',
+        background: active ? 'var(--color-primary)' : 'transparent',
         color: active ? '#FFF' : 'var(--color-text-main)',
-        borderRadius: '8px', cursor: 'pointer', transition: 'all 0.15s', fontWeight: active ? 600 : 500,
-        textAlign: 'left', fontSize: '0.85rem'
+        borderRadius: '10px',
+        cursor: 'pointer',
+        fontSize: '0.88rem',
+        fontWeight: active ? 700 : 500,
+        textAlign: 'left',
+        width: '100%',
+        transition: 'background 0.2s ease'
       }}
-      className={!active ? "nav-btn-hover" : ""}
     >
       {icon}
       <span style={{ flex: 1 }}>{label}</span>
-      {badge && <span style={{ background: '#FF3B30', color: '#FFF', padding: '1px 5px', borderRadius: '50px', fontSize: '0.7rem' }}>{badge}</span>}
+      {badge && (
+        <span
+          style={{
+            background: active ? 'rgba(255,255,255,0.3)' : '#FF3B30',
+            color: '#FFF',
+            padding: '1px 6px',
+            borderRadius: '50px',
+            fontSize: '0.7rem',
+            fontWeight: 700
+          }}
+        >
+          {badge}
+        </span>
+      )}
     </button>
   );
 }
