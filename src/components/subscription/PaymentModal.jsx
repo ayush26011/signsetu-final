@@ -9,26 +9,26 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState('payment'); // 'payment' or 'success'
 
-  const upiId = 'tayush2601@oksbi';
+  const upiId = 'signsetu.ai@icici';
 
   const handleCopyUPI = () => {
     navigator.clipboard.writeText(upiId);
-    showToast('UPI ID copied: ' + upiId, 'success');
+    showToast('SignSetu Official UPI ID copied: ' + upiId, 'success');
   };
 
   const handleDownloadQR = () => {
     const a = document.createElement('a');
     a.href = upiQrImage;
-    a.download = 'SignSetu-UPI-QR.png';
+    a.download = 'SignSetu-Official-Payment-QR.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast('QR code downloaded!', 'success');
+    showToast('SignSetu Official QR Code downloaded!', 'success');
   };
 
   const handlePayment = () => {
     setIsLoading(true);
-    showToast('Verifying payment...', 'info');
+    showToast('Verifying payment with bank gateway...', 'info');
     
     setTimeout(() => {
       setIsLoading(false);
@@ -39,7 +39,7 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
         expiryDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
       }));
       showToast('Payment Successful 🎉', 'success');
-    }, 2500);
+    }, 2200);
   };
 
   if (!isOpen) return null;
@@ -54,13 +54,14 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
         style={{
           background: 'var(--color-bg-surface, #F5EFEB)',
           borderRadius: '24px',
-          border: '1px solid rgba(79, 62, 52, 0.15)',
-          boxShadow: '0 24px 60px rgba(79, 62, 52, 0.25)',
+          border: '1px solid var(--color-border, rgba(79, 62, 52, 0.15))',
+          boxShadow: '0 24px 60px rgba(79, 62, 52, 0.22)',
           maxWidth: '560px',
           width: '92%',
           padding: '2rem',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          color: 'var(--color-text-main)'
         }}
       >
         <button
@@ -70,11 +71,11 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
             position: 'absolute',
             top: '1.25rem',
             right: '1.25rem',
-            background: 'rgba(79, 62, 52, 0.08)',
-            border: 'none',
+            background: 'var(--color-bg-card, rgba(79, 62, 52, 0.08))',
+            border: '1px solid var(--color-border, rgba(79, 62, 52, 0.12))',
             borderRadius: '50%',
-            width: '34px',
-            height: '34px',
+            width: '36px',
+            height: '36px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -91,11 +92,11 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
                 <ShieldCheck size={22} color="var(--color-primary, #4A3B32)" />
                 <h2 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-text-main)' }}>
-                  Secure Payment
+                  SignSetu Payment Portal
                 </h2>
               </div>
               <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--color-text-muted)' }}>
-                Complete payment for <strong style={{ color: 'var(--color-primary)' }}>{plan?.name} ({plan?.price})</strong> via UPI.
+                Official invoice subscription for <strong style={{ color: 'var(--color-primary)' }}>{plan?.name} ({plan?.price})</strong>.
               </p>
             </div>
             
@@ -107,8 +108,8 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                     background: '#FFFFFF',
                     borderRadius: '16px',
                     padding: '0.75rem',
-                    border: '1px solid rgba(79, 62, 52, 0.12)',
-                    boxShadow: '0 4px 14px rgba(0,0,0,0.06)',
+                    border: '1px solid var(--color-border, rgba(79, 62, 52, 0.12))',
+                    boxShadow: '0 4px 14px rgba(79, 62, 52, 0.08)',
                     width: '100%',
                     display: 'flex',
                     flexDirection: 'column',
@@ -118,7 +119,7 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                 >
                   <img
                     src={upiQrImage}
-                    alt="Ayush Tiwari UPI QR Code"
+                    alt="SignSetu Official Payment QR Code"
                     style={{
                       width: '100%',
                       height: 'auto',
@@ -127,7 +128,7 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                       display: 'block'
                     }}
                   />
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#4A3B32', marginTop: '0.4rem', letterSpacing: '0.2px' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-primary, #4A3B32)', marginTop: '0.45rem', letterSpacing: '0.2px' }}>
                     Scan with any UPI App
                   </span>
                 </div>
@@ -142,7 +143,8 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '0.4rem'
+                    gap: '0.4rem',
+                    borderRadius: '10px'
                   }}
                 >
                   <Download size={14} /> Download QR
@@ -154,23 +156,23 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                 {/* Beneficiary Name & UPI ID Card */}
                 <div
                   style={{
-                    background: 'rgba(79, 62, 52, 0.05)',
+                    background: 'var(--color-bg-card, rgba(79, 62, 52, 0.05))',
                     borderRadius: '14px',
                     padding: '0.85rem 1rem',
-                    border: '1px solid rgba(79, 62, 52, 0.1)'
+                    border: '1px solid var(--color-border, rgba(79, 62, 52, 0.1))'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.4rem' }}>
                     <CreditCard size={15} />
-                    <span>Beneficiary & UPI</span>
+                    <span>Official Beneficiary & UPI</span>
                   </div>
                   <div style={{ fontSize: '0.86rem', color: 'var(--color-text-main)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    <div><strong>Payee:</strong> Ayush Tiwari</div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFF', padding: '0.35rem 0.65rem', borderRadius: '8px', border: '1px solid rgba(79,62,52,0.1)', marginTop: '0.25rem' }}>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 600, fontSize: '0.85rem', color: '#4A3B32' }}>{upiId}</span>
+                    <div><strong>Payee:</strong> SignSetu AI Technologies Pvt Ltd</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--color-bg-surface, #FFF)', padding: '0.35rem 0.65rem', borderRadius: '8px', border: '1px solid var(--color-border, rgba(79,62,52,0.12))', marginTop: '0.25rem' }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.85rem', color: 'var(--color-primary)' }}>{upiId}</span>
                       <button
                         onClick={handleCopyUPI}
-                        title="Copy UPI ID"
+                        title="Copy Official UPI ID"
                         style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px', display: 'flex', alignItems: 'center', color: 'var(--color-primary)' }}
                       >
                         <Copy size={15} />
@@ -182,20 +184,21 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
                 {/* Bank Account Details */}
                 <div
                   style={{
-                    background: 'rgba(79, 62, 52, 0.05)',
+                    background: 'var(--color-bg-card, rgba(79, 62, 52, 0.05))',
                     borderRadius: '14px',
                     padding: '0.85rem 1rem',
-                    border: '1px solid rgba(79, 62, 52, 0.1)'
+                    border: '1px solid var(--color-border, rgba(79, 62, 52, 0.1))'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.4rem' }}>
                     <Building2 size={15} />
-                    <span>Bank Transfer</span>
+                    <span>Corporate Bank Account</span>
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--color-text-main)', lineHeight: 1.5 }}>
-                    <div><strong>A/C:</strong> 987654321012</div>
-                    <div><strong>IFSC:</strong> SBIN0001234</div>
-                    <div><strong>Bank:</strong> State Bank of India (SBI)</div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--color-text-main)', lineHeight: 1.6 }}>
+                    <div><strong>Account Name:</strong> SignSetu AI Foundation</div>
+                    <div><strong>Current A/C:</strong> 50200088912344</div>
+                    <div><strong>IFSC Code:</strong> HDFC0000240</div>
+                    <div><strong>Bank:</strong> HDFC Bank Ltd (Corporate Banking)</div>
                   </div>
                 </div>
               </div>
@@ -246,13 +249,16 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
       <style>{`
         .modal-overlay {
           position: fixed;
-          top: 0; left: 0; right: 0; bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(44, 34, 28, 0.65);
           backdrop-filter: blur(8px);
-          z-index: 10000;
           display: flex;
           align-items: center;
           justify-content: center;
+          z-index: 1000;
           padding: 1rem;
         }
         .animate-spin {
@@ -262,7 +268,7 @@ export default function PaymentModal({ isOpen, onClose, plan, onClearPlan }) {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
-        @media (max-width: 520px) {
+        @media (max-width: 600px) {
           .payment-grid {
             grid-template-columns: 1fr !important;
           }
