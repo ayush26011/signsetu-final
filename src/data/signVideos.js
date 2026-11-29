@@ -191,11 +191,129 @@ export const signVideos = {
     "aurat": woman,
     "mahila": woman,
     "sister": ladkiVideo,
-    "mother": woman
+    "mother": woman,
+
+    // ==========================================
+    // 20+ MULTI-WORD (5-6 WORDS) SENTENCES & COMMANDS
+    // ==========================================
+    // 1. "aap sabhi ko mera namaste hai" (6 words)
+    "aap sabhi ko mera namaste hai": namasteVideo,
+    "aap sabhi ko namaste": namasteVideo,
+    "mera aap sabhi ko namaskar": namasteVideo,
+
+    // 2. "please come visit my sweet home" (6 words)
+    "please come visit my sweet home": helloComeHome,
+    "kripya aap hamare ghar aaiye": aaoVideo,
+    "kripya mere ghar par aao": aaoVideo,
+
+    // 3. "i wish you a good morning" (6 words)
+    "i wish you a good morning": goodMorning,
+    "aap sabhi ko shubh prabhat": shubhPrabhatVideo,
+    "aaj ki subah bahut acchi hai": shubhPrabhatVideo,
+
+    // 4. "thank you very much my friend" (6 words)
+    "thank you very much my friend": thankyouVideo,
+    "aapka bahut bahut dhanyawad dost": dhanyawadVideo,
+    "aapki madad ke liye bahut shukriya": dhanyawadVideo,
+
+    // 5. "i am extremely sorry for that" (6 words)
+    "i am extremely sorry for that": sorry,
+    "mujhe maaf kar dijiye kripya": maafVideo,
+    "meri galti ke liye maaf karna": maafVideo,
+
+    // 6. "it is time to go work" (6 words)
+    "it is time to go work": goToWork,
+    "chalo ab jaldi kaam par jao": kaamVideo,
+    "ab jaldi office jane ka waqt": workVideo,
+
+    // 7. "you have to leave right now" (6 words)
+    "you have to leave right now": jaoVideo,
+    "aap sab log abhi yaha se jao": jaoVideo,
+    "chalo abhi turant nikalte hain": jaoVideo,
+
+    // 8. "he is a very strong man" (6 words)
+    "he is a very strong man": strongMan,
+    "woh ladka bahut tagda hai": tagdaVideo,
+    "yeh shareer bahut majboot aur tagda": tagdaVideo,
+
+    // 9. "please dance with me tonight friends" (6 words)
+    "please dance with me tonight friends": dancePlease,
+    "aao sab milkar nacho aur gao": nachoVideo,
+    "khushi me nacho aur party karo": nachoVideo,
+
+    // 10. "we are celebrating our happy victory" (6 words)
+    "we are celebrating our happy victory": happyVideo,
+    "aaj hum sab bahut khush hain": happyVideo,
+    "yeh khushi ka din hai dosto": happyVideo,
+
+    // 11. "she is a very smart woman" (6 words)
+    "she is a very smart woman": woman,
+    "woh ek bahut samajhdar ladki hai": ladkiVideo,
+    "hamare desh ki shaan beti ladki": ladkiVideo,
+
+    // 12. "please finish your important office work" (6 words)
+    "please finish your important office work": kaamVideo,
+    "apna bacha hua kaam pura karo": kaamVideo,
+    "jaldi se apna kaam khatam karo": kaamVideo,
+
+    // 13. "warm welcome to our family house" (6 words)
+    "warm welcome to our family house": gharVideo,
+    "aapka hamare ghar me swagat hai": helloComeHome,
+    "hamare naye ghar me aapka swagat": gharVideo,
+
+    // 14. "stay strong and feel the power" (6 words)
+    "stay strong and feel the power": powerVideo,
+    "apni taqat aur power ko pehchano": powerVideo,
+    "poori taqat lagakar aage badho": powerVideo,
+
+    // 15. "good morning have a wonderful day" (6 words)
+    "good morning have a wonderful day": goodMorning,
+    "subah uthkar sabko shubh prabhat": shubhPrabhatVideo,
+    "aaj ka din shubh ho sabka": shubhPrabhatVideo,
+
+    // 16. "heartfelt gratitude for all your help" (6 words)
+    "heartfelt gratitude for all your help": thankyouVideo,
+    "dil se aapka bahut shukriya dost": dhanyawadVideo,
+    "aapne hamari madad ki bahut dhanyawad": dhanyawadVideo,
+
+    // 17. "apologize sincerely for the unexpected delay" (6 words)
+    "apologize sincerely for the unexpected delay": sorry,
+    "deri ke liye kripya maaf karein": maafVideo,
+    "humse hui galti ko maaf kijiye": maafVideo,
+
+    // 18. "time to leave and start traveling" (6 words)
+    "time to leave and start traveling": jaoVideo,
+    "chalo ab yaha se aage badho": jaoVideo,
+    "apne raste par aage jao sab": jaoVideo,
+
+    // 19. "enjoy the music and start dancing" (6 words)
+    "enjoy the music and start dancing": nachoVideo,
+    "gaane ke sath sab log nacho": nachoVideo,
+    "khul kar naach aur masti karo": nachoVideo,
+
+    // 20. "let us build our sweet home" (6 words)
+    "let us build our sweet home": gharVideo,
+    "ye hamara pyara sa apna ghar": gharVideo,
+    "apne parivar ke sath ghar aao": aaoVideo
 };
 
 // Categorized vocabulary for the UI suggested filters
 export const signCategories = [
+    {
+        category: "Multi-Word Commands (5-6 words)",
+        items: [
+            "aap sabhi ko mera namaste hai",
+            "please come visit my sweet home",
+            "i wish you a good morning",
+            "thank you very much my friend",
+            "mujhe maaf kar dijiye kripya",
+            "chalo ab jaldi kaam par jao",
+            "aao sab milkar nacho aur gao",
+            "aaj hum sab bahut khush hain",
+            "woh ladka bahut tagda hai",
+            "woh ek bahut samajhdar ladki hai"
+        ]
+    },
     {
         category: "Indian Greetings",
         items: ["namaste", "pranam", "shubh prabhat", "dhanyawad", "shukriya", "swagatam"]

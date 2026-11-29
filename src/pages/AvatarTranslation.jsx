@@ -105,11 +105,18 @@ const AvatarTranslation = () => {
         }
     }, [currentVideo]);
 
-    // All available quick-tap phrases for Indian and daily signs
+    // All available quick-tap phrases including full 5-6 word sentence commands
     const allPhrases = [
-        "namaste", "dhanyawad", "shubh prabhat", "shukriya", "aao",
-        "ghar", "maaf", "kaam", "jao", "tagda", "nacho", "ladki",
-        "hello", "thank you", "good morning", "sorry", "work", "power", "happy"
+        "aap sabhi ko mera namaste hai",
+        "please come visit my sweet home",
+        "thank you very much my friend",
+        "chalo ab jaldi kaam par jao",
+        "aao sab milkar nacho aur gao",
+        "aaj hum sab bahut khush hain",
+        "mujhe maaf kar dijiye kripya",
+        "woh ladka bahut tagda hai",
+        "namaste", "dhanyawad", "shubh prabhat", "shukriya",
+        "aao", "ghar", "maaf", "kaam", "jao", "tagda", "nacho", "ladki"
     ];
 
     return (
