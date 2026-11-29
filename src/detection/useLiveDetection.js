@@ -14,25 +14,56 @@ function apiBase() {
   return 'https://signsetu-model.onrender.com';
 }
 
+function getBestVoice() {
+  if (!window.speechSynthesis) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || !voices.length) return null;
+
+  // Preferred natural human-like voices (warm, friendly, clear)
+  const preferred = [
+    'Samantha', 'Karen', 'Moira', 'Tessa', 'Serena', 'Victoria', // High-quality macOS voices
+    'Google US English', 'Google UK English Female', // Natural Chrome voices
+    'Microsoft Jenny Online', 'Microsoft Aria Online', 'Microsoft Zira' // Edge/Windows natural
+  ];
+
+  for (const name of preferred) {
+    const found = voices.find(v => v.name.includes(name));
+    if (found) return found;
+  }
+
+  return voices.find(v => v.lang.startsWith('en')) || voices[0];
+}
+
+function speakUtterance(text) {
+  if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  try {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.resume?.();
+    const speech = new window.SpeechSynthesisUtterance(text);
+    const voice = getBestVoice();
+    if (voice) speech.voice = voice;
+    speech.lang = voice?.lang || 'en-US';
+    speech.rate = 0.95; // Friendly, clear conversational speed
+    speech.pitch = 1.05; // Warm, natural human pitch (not deep robotic)
+    speech.volume = 1.0;
+    window.speechSynthesis.speak(speech);
+  } catch (e) {
+    console.warn('Speech synthesis error:', e);
+  }
+}
+
 export default function useLiveDetection() {
   const videoRef = useRef(null);
   const controller = useRef(null);
   const [state, setState] = useState(initialDetectionState);
 
   useEffect(() => {
-    const speak = text => {
-      if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.resume?.();
-        const speech = new window.SpeechSynthesisUtterance(text);
-        speech.lang = 'en-US';
-        speech.rate = 1.0;
-        window.speechSynthesis.speak(speech);
-      } catch (e) {
-        console.warn('Speech synthesis error:', e);
-      }
-    };
+    // Ensure voices are loaded in Chromium/Safari
+    if (window.speechSynthesis?.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => getBestVoice();
+    }
+
+    const speak = text => speakUtterance(text);
     const instance = new DetectionController({
       api: new DetectionApi({ baseUrl: apiBase() }), video: videoRef.current,
       canvas: document.createElement('canvas'), onState: setState, speak,
@@ -53,11 +84,7 @@ export default function useLiveDetection() {
   }, []);
 
   const speakSentence = () => {
-    if (!state.sentence || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    window.speechSynthesis.cancel();
-    const speech = new window.SpeechSynthesisUtterance(state.sentence);
-    speech.lang = 'en-US';
-    window.speechSynthesis.speak(speech);
+    speakUtterance(state.sentence);
   };
   const copySentence = async () => {
     if (!state.sentence) return;
