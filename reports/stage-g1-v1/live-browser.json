@@ -1,0 +1,614 @@
+{
+  "environment": {
+    "secure": true,
+    "mediaDevices": true,
+    "getUserMedia": "function",
+    "origin": "http://localhost:5175",
+    "visibility": "visible"
+  },
+  "physical": {
+    "cameraCalls": [
+      {
+        "audio": false,
+        "video": {
+          "width": {
+            "ideal": 640
+          },
+          "height": {
+            "ideal": 480
+          },
+          "facingMode": "user"
+        }
+      }
+    ],
+    "error": null,
+    "preview": {
+      "readyState": 4,
+      "width": 640,
+      "height": 480,
+      "hasStream": true
+    },
+    "ui": "No hand detected · No hand · IDLE",
+    "requests": [
+      {
+        "path": "/health",
+        "method": "GET",
+        "started": 793,
+        "http": 200,
+        "ms": 121.89999999850988,
+        "body": {
+          "camera": {
+            "error": null,
+            "opened": false
+          },
+          "confidence_threshold": 0.8,
+          "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+          "error": null,
+          "feature_count": 42,
+          "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+          "model": "production_random_forest",
+          "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+          "status": "ok"
+        }
+      },
+      {
+        "path": "/sessions",
+        "method": "POST",
+        "started": 915.6000000014901,
+        "http": 201,
+        "ms": 46.599999997764826,
+        "body": {
+          "expires_in_seconds": 1800,
+          "session_id": "E7Hpi4N7gH_VZRpvG2prJz27LoPw55RZOPI1wlB5W80"
+        }
+      },
+      {
+        "path": "/sessions/current",
+        "method": "GET",
+        "started": 963,
+        "http": 200,
+        "ms": 38.5,
+        "body": {
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "sentence": [],
+          "session_id": "E7Hpi4N7gH_VZRpvG2prJz27LoPw55RZOPI1wlB5W80"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 4630.800000000745,
+        "http": 200,
+        "ms": 7918.5,
+        "body": {
+          "confidence": 0.32,
+          "error": null,
+          "error_code": null,
+          "label": "hello",
+          "prediction": "Uncertain",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "INVALID_OR_REJECTED_FRAME",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "REJECTED_CONFIDENCE"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 12679,
+        "http": 200,
+        "ms": 4961,
+        "body": {
+          "confidence": 0.34,
+          "error": null,
+          "error_code": null,
+          "label": "hello",
+          "prediction": "Uncertain",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "INVALID_OR_REJECTED_FRAME",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "REJECTED_CONFIDENCE"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 17672.60000000149,
+        "http": 200,
+        "ms": 1487.3999999985099,
+        "body": {
+          "confidence": 0.31,
+          "error": null,
+          "error_code": null,
+          "label": "hello",
+          "prediction": "Uncertain",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "INVALID_OR_REJECTED_FRAME",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "REJECTED_CONFIDENCE"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 19207.89999999851,
+        "http": 200,
+        "ms": 902.9000000022352,
+        "body": {
+          "confidence": 0.5533333333333333,
+          "error": null,
+          "error_code": null,
+          "label": "hello",
+          "prediction": "Uncertain",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "INVALID_OR_REJECTED_FRAME",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "REJECTED_CONFIDENCE"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 20290.5,
+        "http": 200,
+        "ms": 107.30000000074506,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "AWAITING_NEUTRAL",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 20423.199999999255,
+        "http": 200,
+        "ms": 110.10000000149012,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "AWAITING_NEUTRAL",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      }
+    ],
+    "errors": [],
+    "tracksReleased": true
+  },
+  "software_camera_real_backend": {
+    "preview": {
+      "readyState": 4,
+      "width": 640,
+      "height": 480
+    },
+    "requests": [
+      {
+        "path": "/health",
+        "method": "GET",
+        "started": 20974.10000000149,
+        "http": 200,
+        "ms": 17.799999997019768,
+        "body": {
+          "camera": {
+            "error": null,
+            "opened": false
+          },
+          "confidence_threshold": 0.8,
+          "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+          "error": null,
+          "feature_count": 42,
+          "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+          "model": "production_random_forest",
+          "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+          "status": "ok"
+        }
+      },
+      {
+        "path": "/sessions",
+        "method": "POST",
+        "started": 20994.60000000149,
+        "http": 201,
+        "ms": 13.399999998509884,
+        "body": {
+          "expires_in_seconds": 1800,
+          "session_id": "ARE8q-uh9otOaVMAFxx16if-zO8X6MFM752c9j9CtYc"
+        }
+      },
+      {
+        "path": "/sessions/current",
+        "method": "GET",
+        "started": 21008.5,
+        "http": 200,
+        "ms": 31.899999998509884,
+        "body": {
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "sentence": [],
+          "session_id": "ARE8q-uh9otOaVMAFxx16if-zO8X6MFM752c9j9CtYc"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 21090.199999999255,
+        "http": 200,
+        "ms": 94.69999999925494,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "AWAITING_NEUTRAL",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 21270.39999999851,
+        "http": 200,
+        "ms": 331.30000000074506,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 21674,
+        "http": 200,
+        "ms": 101.60000000149012,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 21885.800000000745,
+        "http": 200,
+        "ms": 124.5,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 22205.800000000745,
+        "http": 200,
+        "ms": 94.59999999776483,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 22373.5,
+        "http": 200,
+        "ms": 109.80000000074506,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      {
+        "path": "/predict",
+        "method": "POST",
+        "started": 22539,
+        "http": 200,
+        "ms": 81.69999999925494,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      }
+    ],
+    "errors": [],
+    "ui": "No hand detected · No hand · IDLE",
+    "cleanup": {
+      "tracksReleased": true,
+      "requests": [
+        {
+          "path": "/health",
+          "method": "GET",
+          "started": 20974.10000000149,
+          "http": 200,
+          "ms": 17.799999997019768,
+          "body": {
+            "camera": {
+              "error": null,
+              "opened": false
+            },
+            "confidence_threshold": 0.8,
+            "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+            "error": null,
+            "feature_count": 42,
+            "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+            "model": "production_random_forest",
+            "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+            "status": "ok"
+          }
+        },
+        {
+          "path": "/sessions",
+          "method": "POST",
+          "started": 20994.60000000149,
+          "http": 201,
+          "ms": 13.399999998509884,
+          "body": {
+            "expires_in_seconds": 1800,
+            "session_id": "ARE8q-uh9otOaVMAFxx16if-zO8X6MFM752c9j9CtYc"
+          }
+        },
+        {
+          "path": "/sessions/current",
+          "method": "GET",
+          "started": 21008.5,
+          "http": 200,
+          "ms": 31.899999998509884,
+          "body": {
+            "recognition": {
+              "accepted_label": null,
+              "cooldown_remaining_seconds": 0,
+              "event_id": 0,
+              "history": [],
+              "last_accepted_label": null,
+              "reason": "RESET",
+              "stable_label": null,
+              "state": "IDLE"
+            },
+            "sentence": [],
+            "session_id": "ARE8q-uh9otOaVMAFxx16if-zO8X6MFM752c9j9CtYc"
+          }
+        },
+        {
+          "path": "/clear",
+          "method": "POST",
+          "started": 22649.60000000149,
+          "http": 200,
+          "ms": 18,
+          "body": {
+            "status": "cleared"
+          }
+        },
+        {
+          "path": "/sentence",
+          "method": "GET",
+          "started": 22668.199999999255,
+          "http": 200,
+          "ms": 22.199999999254942,
+          "body": {
+            "sentence": ""
+          }
+        },
+        {
+          "path": "/sessions",
+          "method": "POST",
+          "started": 22690.800000000745,
+          "http": 201,
+          "ms": 8.899999998509884,
+          "body": {
+            "expires_in_seconds": 1800,
+            "session_id": "PuffMULPha3T9Sr9uFHRVtdOputh-VCDvpDBIdkwZUY"
+          }
+        },
+        {
+          "path": "/sessions/current",
+          "method": "DELETE",
+          "started": 22699.89999999851,
+          "http": 200,
+          "ms": 25.100000001490116,
+          "body": {
+            "status": "deleted"
+          }
+        },
+        {
+          "path": "/sessions/current",
+          "method": "GET",
+          "started": 22700.199999999255,
+          "http": 200,
+          "ms": 32.600000001490116,
+          "body": {
+            "recognition": {
+              "accepted_label": null,
+              "cooldown_remaining_seconds": 0,
+              "event_id": 0,
+              "history": [],
+              "last_accepted_label": null,
+              "reason": "RESET",
+              "stable_label": null,
+              "state": "IDLE"
+            },
+            "sentence": [],
+            "session_id": "PuffMULPha3T9Sr9uFHRVtdOputh-VCDvpDBIdkwZUY"
+          }
+        },
+        {
+          "path": "/sessions/current",
+          "method": "DELETE",
+          "started": 22798.5,
+          "http": 200,
+          "ms": 23.199999999254942,
+          "body": {
+            "status": "deleted"
+          }
+        }
+      ],
+      "stopped": true
+    }
+  },
+  "api_mocked": false,
+  "frames_saved": false,
+  "permission_prompt": "Browser-level camera grant used for automation; OS/device access was not bypassed",
+  "accepted_real_sign_verified": false
+}

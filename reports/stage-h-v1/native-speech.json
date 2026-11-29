@@ -1,0 +1,17 @@
+{
+  "activation": {
+    "active": true,
+    "previouslyActive": true
+  },
+  "speech": {
+    "events": [
+      "start",
+      "end"
+    ],
+    "voices": 199
+  },
+  "camera_opened": false,
+  "diagnostic_utterance": "hello",
+  "recognized_gesture": false,
+  "human_audibility_confirmed": false
+}

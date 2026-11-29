@@ -1,0 +1,63 @@
+{
+  "environment": {
+    "secure": true,
+    "mediaDevices": true,
+    "getUserMedia": "function",
+    "origin": "http://localhost:5175",
+    "visibility": "visible"
+  },
+  "physical_error": null,
+  "physical_preview": {
+    "readyState": 4,
+    "width": 640,
+    "height": 480,
+    "hasStream": true
+  },
+  "physical_ui": "No hand detected · No hand · IDLE",
+  "real_uploads": [
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 94.69999999925494
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 331.30000000074506
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 101.60000000149012
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 124.5
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 94.59999999776483
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 109.80000000074506
+    },
+    {
+      "http": 200,
+      "status": "NO_HAND",
+      "state": "IDLE",
+      "ms": 81.69999999925494
+    }
+  ],
+  "cleanup": true,
+  "accepted_real_sign_verified": false
+}

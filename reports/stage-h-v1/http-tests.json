@@ -1,0 +1,446 @@
+[
+  {
+    "case": "health",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 11.085791000000011,
+    "response": {
+      "camera": {
+        "error": null,
+        "opened": false
+      },
+      "confidence_threshold": 0.8,
+      "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "error": null,
+      "feature_count": 42,
+      "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+      "model": "production_random_forest",
+      "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "status": "ok"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "CORS preflight",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.9853339999999766,
+    "response": null,
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "create isolated session",
+    "expected_http": 201,
+    "actual_http": 201,
+    "pass": true,
+    "ms": 0.8713330000000019,
+    "response": {
+      "expires_in_seconds": 1800,
+      "session_id": "IwqDxcBMg5Ew4FGkeSU-oWMgZEb2tIB4mpoCXDItel0"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "create isolated session",
+    "expected_http": 201,
+    "actual_http": 201,
+    "pass": true,
+    "ms": 0.8257920000000196,
+    "response": {
+      "expires_in_seconds": 1800,
+      "session_id": "DriXgp2mk5iVe8yVjyegpRLd4WC5JL1KdHvYlIubA-s"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "invalid session",
+    "expected_http": 404,
+    "actual_http": 404,
+    "pass": true,
+    "ms": 0.846208000000015,
+    "response": {
+      "confidence": null,
+      "error": "Session not found or expired",
+      "error_code": "INVALID_SESSION",
+      "label": null,
+      "prediction": null,
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "missing image",
+    "expected_http": 400,
+    "actual_http": 400,
+    "pass": true,
+    "ms": 1.0071249999999976,
+    "response": {
+      "confidence": null,
+      "error": "No image provided",
+      "error_code": "MISSING_IMAGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "JSON is not an image",
+    "expected_http": 400,
+    "actual_http": 400,
+    "pass": true,
+    "ms": 1.033917000000023,
+    "response": {
+      "confidence": null,
+      "error": "No image provided",
+      "error_code": "MISSING_IMAGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "empty",
+    "expected_http": 400,
+    "actual_http": 400,
+    "pass": true,
+    "ms": 1.747208,
+    "response": {
+      "confidence": null,
+      "error": "Empty image",
+      "error_code": "INVALID_IMAGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "unsupported",
+    "expected_http": 415,
+    "actual_http": 415,
+    "pass": true,
+    "ms": 1.1723329999999976,
+    "response": {
+      "confidence": null,
+      "error": "Only JPEG and PNG images are supported",
+      "error_code": "UNSUPPORTED_FORMAT",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "corrupt JPEG",
+    "expected_http": 400,
+    "actual_http": 400,
+    "pass": true,
+    "ms": 1.0722499999999968,
+    "response": {
+      "confidence": null,
+      "error": "Invalid JPEG marker",
+      "error_code": "INVALID_IMAGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "oversized",
+    "expected_http": 413,
+    "actual_http": 413,
+    "pass": true,
+    "ms": 7.711708999999983,
+    "response": {
+      "confidence": null,
+      "error": "Image exceeds 2 MiB limit",
+      "error_code": "IMAGE_TOO_LARGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "no-hand repeated frame 0",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 23.252084000000007,
+    "response": {
+      "confidence": 0.0,
+      "error": null,
+      "error_code": null,
+      "label": null,
+      "prediction": "No Hand",
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "AWAITING_NEUTRAL",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "NO_HAND"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "no-hand repeated frame 1",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 23.164500000000032,
+    "response": {
+      "confidence": 0.0,
+      "error": null,
+      "error_code": null,
+      "label": null,
+      "prediction": "No Hand",
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "AWAITING_NEUTRAL",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "NO_HAND"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "no-hand repeated frame 2",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 22.870833000000033,
+    "response": {
+      "confidence": 0.0,
+      "error": null,
+      "error_code": null,
+      "label": null,
+      "prediction": "No Hand",
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "AWAITING_NEUTRAL",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "NO_HAND"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "no-hand repeated frame 3",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 22.738624999999956,
+    "response": {
+      "confidence": 0.0,
+      "error": null,
+      "error_code": null,
+      "label": null,
+      "prediction": "No Hand",
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "AWAITING_NEUTRAL",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "NO_HAND"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "no-hand repeated frame 4",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 22.840167000000022,
+    "response": {
+      "confidence": 0.0,
+      "error": null,
+      "error_code": null,
+      "label": null,
+      "prediction": "No Hand",
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "AWAITING_NEUTRAL",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "NO_HAND"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "empty authoritative sentence",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.8607079999999878,
+    "response": {
+      "sentence": ""
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "clear",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.8268329999999713,
+    "response": {
+      "status": "cleared"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "other session isolation",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.766833999999994,
+    "response": {
+      "sentence": ""
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "session deletion",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.7559590000000282,
+    "response": {
+      "status": "deleted"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "deleted session rejected",
+    "expected_http": 404,
+    "actual_http": 404,
+    "pass": true,
+    "ms": 0.8100420000000108,
+    "response": {
+      "confidence": null,
+      "error": "Session not found or expired",
+      "error_code": "INVALID_SESSION",
+      "label": null,
+      "prediction": null,
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "session deletion",
+    "expected_http": 200,
+    "actual_http": 200,
+    "pass": true,
+    "ms": 0.743875000000005,
+    "response": {
+      "status": "deleted"
+    },
+    "cors": "http://localhost:5175"
+  },
+  {
+    "case": "deleted session rejected",
+    "expected_http": 404,
+    "actual_http": 404,
+    "pass": true,
+    "ms": 0.7770000000000277,
+    "response": {
+      "confidence": null,
+      "error": "Session not found or expired",
+      "error_code": "INVALID_SESSION",
+      "label": null,
+      "prediction": null,
+      "status": "INVALID_INPUT"
+    },
+    "cors": "http://localhost:5175"
+  }
+]

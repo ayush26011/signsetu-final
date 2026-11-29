@@ -1,0 +1,143 @@
+{
+  "stage": "J",
+  "deployed": false,
+  "production_ready": false,
+  "assessment": "Preparation complete; public deployment blocked pending dependency and target-environment validation",
+  "backup_manifest": "/Users/ayushtiwari/signsetu-stage-j-backups/20261129T053254Z/manifest.json",
+  "backup_hashes_verified": true,
+  "unchanged_original_files": 266,
+  "modified_files": [
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Login.jsx",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset/.gitignore"
+  ],
+  "created_files": [
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final/.env.example",
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final/backend/.env.example",
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final/deployment/nginx.conf.example",
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final/deployment/README.md",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset/.env.example",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset/production_wsgi.py",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset/gunicorn.conf.py",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset/tests/test_production.py"
+  ],
+  "report_directory": "/Users/ayushtiwari/signsetufrontend/signsetu-final/reports/stage-j-v1",
+  "missing_original_files": [],
+  "artifacts": {
+    "sign_model.pkl": {
+      "before": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "after": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f"
+    },
+    "label_encoder.pkl": {
+      "before": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "after": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b"
+    },
+    "sign_data.csv": {
+      "before": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "after": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215"
+    }
+  },
+  "threshold": 0.8,
+  "supported_acceptance_labels": [
+    "hello",
+    "namaste",
+    "help",
+    "ok"
+  ],
+  "excluded_acceptance_labels": [
+    "thankyou",
+    "fuck off"
+  ],
+  "tests": {
+    "backend": {
+      "passed": 84,
+      "failed": 0
+    },
+    "frontend": {
+      "passed": 29,
+      "failed": 0
+    },
+    "build": "passed; large chunk warnings",
+    "isolated_gunicorn_smoke": {
+      "health": {
+        "camera": {
+          "mode": "browser_upload",
+          "server_camera": false
+        },
+        "confidence_threshold": 0.8,
+        "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+        "error": null,
+        "feature_count": 42,
+        "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+        "model": "production_random_forest",
+        "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+        "status": "ok"
+      },
+      "sentence": {
+        "sentence": ""
+      },
+      "delete_status": 200,
+      "isolated_test_process": true,
+      "port": 53710
+    },
+    "physical_webcam": "not rerun; four-label demonstration is user-provided prior-stage evidence",
+    "mobile_https": "not executed",
+    "stage_d_training_tests": "not executed: no training permitted"
+  },
+  "dependencies": {
+    "frontend_npm": {
+      "info": 0,
+      "low": 1,
+      "moderate": 2,
+      "high": 12,
+      "critical": 0,
+      "total": 15
+    },
+    "auth_npm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "pip_check": "mediapipe 0.10.9 is not supported on this platform",
+    "python_audit_scope": "Direct pinned packages only, not complete transitive audit",
+    "versions_changed": false
+  },
+  "security": {
+    "env_secret_value_matches_in_dist": [],
+    "local_env_files_checked": [],
+    "bundle_loopback_findings": [
+      {
+        "file": "dist/assets/index-D5dAfBpJ.js",
+        "url": "http://localhost"
+      },
+      {
+        "file": "dist/assets/gaussian-splat-compression-CgaGD3tj.js",
+        "url": "http://127.0.0.1:8000"
+      }
+    ],
+    "application_api_urls": "same-origin in production; auth localhost removed",
+    "third_party_loopback": "React Router URL parsing fallback; Spline gaussian-splat-compression loopback constant. Third-party reachability not established; unresolved bundle-cleanliness blocker."
+  },
+  "servers": {
+    "restarted": [],
+    "original_processes": "61709 Sun Nov 29 00:54:28 2026     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n27581 Sat Nov 28 22:46:22 2026     node\n",
+    "temporary_gunicorn_test": "stopped after isolated smoke"
+  },
+  "git_status": {
+    "/Users/ayushtiwari/signsetufrontend/signsetu-final": " M src/pages/LiveDetection.jsx\n M src/pages/Login.jsx\n?? .env.example\n?? backend/.env.example\n?? deployment/\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n?? verify_stage_h.py\n",
+    "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset": " M .gitignore\n M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? .env.example\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? gunicorn.conf.py\n?? production_wsgi.py\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+    "/Users/ayushtiwari/signsetudataset/signsetu-dataset-final": " M README.md\n M app.py\n?? .agent/\n"
+  },
+  "limitations": [
+    "No deployment performed",
+    "Native Linux dependency environment not validated",
+    "Nginx template not runtime tested",
+    "Public abuse resistance and load capacity not validated",
+    "In-memory sessions require exactly one worker and replica",
+    "Authentication MongoDB connectivity not verified",
+    "Existing active ML .gitignore conflict markers preserved; only secret guards appended",
+    "Model still contains all six original labels; acceptance exclusions do not filter predictions"
+  ]
+}
