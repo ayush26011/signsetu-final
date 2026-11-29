@@ -128,20 +128,23 @@ export default function SubscriptionPlans() {
         />
       )}
 
-      <style jsx>{`
+      <style>{`
         .plans-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 2rem;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 1.5rem;
           max-width: 1100px;
           margin: 0 auto;
         }
         .plan-card {
           display: flex;
           flex-direction: column;
-          padding: 2.5rem;
+          padding: 2rem;
           height: 100%;
           position: relative;
+          background: rgba(255, 255, 255, 0.6);
+          border: 1px solid rgba(79, 62, 52, 0.12);
+          border-radius: 20px;
         }
         .plan-badge {
           position: absolute;
@@ -154,16 +157,22 @@ export default function SubscriptionPlans() {
           font-size: 0.75rem;
           font-weight: 800;
           letter-spacing: 0.5px;
+          box-shadow: 0 4px 10px rgba(255, 161, 20, 0.3);
         }
-        .plan-icon { margin-bottom: 1.5rem; }
-        .plan-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
-        .plan-price { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
-        .plan-price .period { font-size: 1rem; font-weight: 500; color: var(--color-text-muted); }
-        .plan-desc { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
-        .plan-features { list-style: none; padding: 0; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
-        .plan-features li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; color: var(--color-text-main); }
-        .feature-check { color: var(--color-success); }
-        .p-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); }
+        .plan-icon { margin-bottom: 1.25rem; }
+        .plan-name { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-text-main); }
+        .plan-price { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--color-primary); }
+        .plan-price .period { font-size: 0.95rem; font-weight: 500; color: var(--color-text-muted); }
+        .plan-desc { color: var(--color-text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.4; }
+        .plan-features { list-style: none; padding: 0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.65rem; }
+        .plan-features li { display: flex; align-items: center; gap: 0.65rem; font-size: 0.9rem; color: var(--color-text-main); }
+        .feature-check { color: var(--color-success, #22C55E); flex-shrink: 0; }
+        .p-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(79,62,52,0.06); }
+        .purchase-card {
+          background: rgba(255, 255, 255, 0.6);
+          border: 1px solid rgba(79, 62, 52, 0.12);
+          border-radius: 20px;
+        }
         @media (max-width: 768px) {
           .plans-grid { grid-template-columns: 1fr; }
         }
