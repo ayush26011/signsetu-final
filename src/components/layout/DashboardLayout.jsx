@@ -72,19 +72,21 @@ export default function DashboardLayout() {
         </header>
 
         {/* Content Area */}
-        <div className="dashboard-content">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-              style={{ height: '100%', width: '100%' }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+        <div className="dashboard-content" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3, ease: 'easeInOut' }}
+                style={{ width: '100%', display: 'flex', flexDirection: 'column' }}
+              >
+                <Outlet />
+              </motion.div>
+            </AnimatePresence>
+          </div>
           <Footer />
         </div>
       </div>
