@@ -46,22 +46,64 @@
 
 /* Theme Accessibility Modifiers */
 [data-theme='dark'] {
-  --color-bg: #0B0F1A;
+  --color-bg: #121620;
+  --color-primary: #DED1B6;
+  --color-secondary: #C6AC8F;
+  --color-accent: #C6AC8F;
+  --color-text-main: #F3F4F6;
+  --color-text-muted: #9CA3AF;
+  --glass-bg: rgba(26, 32, 44, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --gradient-card: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.6));
+  --gradient-primary: linear-gradient(135deg, var(--color-primary), #A8957A);
+}
+
+[data-theme='hc'] {
+  --color-bg: #000000;
+  --color-primary: #FFD700;
+  --color-secondary: #FFFFFF;
+  --color-accent: #FFD700;
   --color-text-main: #FFFFFF;
-  --color-text-muted: #A0AABF;
-  --glass-bg: rgba(11, 15, 26, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  --color-text-muted: #DDDDDD;
+  --glass-bg: rgba(20, 20, 20, 0.95);
+  --glass-border: #FFD700;
+  --glass-shadow: 0 8px 32px 0 rgba(255, 215, 0, 0.15);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.8);
+  --shadow-hover: 0 20px 50px rgba(255, 215, 0, 0.25);
+  --gradient-card: linear-gradient(135deg, #111111, #000000);
+  --gradient-primary: linear-gradient(135deg, #FFD700, #FFA500);
 }
 
-[data-accent='gold'] {
-  --color-primary: #D4AF37;
-  --color-secondary: #F3E5AB;
+[data-theme='dark'] .dashboard-layout,
+[data-theme='hc'] .dashboard-layout {
+  background: var(--color-bg);
 }
 
-[data-accent='beige'] {
-  --color-primary: #D2B48C;
-  --color-secondary: #EADDCA;
+[data-theme='dark'] .navbar,
+[data-theme='dark'] .navbar.scrolled {
+  background: rgba(18, 22, 32, 0.85);
+}
+
+[data-theme='hc'] .navbar,
+[data-theme='hc'] .navbar.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+[data-theme='dark'] .search-bar,
+[data-theme='dark'] .auth-input {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-main);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme='hc'] .search-bar,
+[data-theme='hc'] .auth-input {
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid #FFD700;
 }
 
 * {
@@ -631,7 +673,7 @@ button {
   display: flex;
   height: 100vh;
   overflow: hidden;
-  background: #F0EBE1;
+  background: var(--color-bg);
 }
 
 .dashboard-sidebar {

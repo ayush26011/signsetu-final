@@ -34,29 +34,40 @@ function App() {
 
       const root = document.documentElement;
 
-      // Map activeTheme ID back to its color schema constraints
-      // Default: { primary: '#4F3E34', bg: '#F5F5DC' }
-      // Dark: { primary: '#DED1B6', bg: '#1E1E1E' }
-      // HC: { primary: '#000000', bg: '#F5F5DC' }
+      // Set data-theme attribute on root
+      root.setAttribute('data-theme', activeTheme);
 
       if (activeTheme === 'dark') {
         root.style.setProperty('--color-primary', '#DED1B6');
-        root.style.setProperty('--color-bg', '#1E1E1E');
-        root.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.05)');
-        root.style.setProperty('--color-text-main', '#EAEAEA');
+        root.style.setProperty('--color-secondary', '#C6AC8F');
+        root.style.setProperty('--color-bg', '#121620');
+        root.style.setProperty('--glass-bg', 'rgba(26, 32, 44, 0.75)');
+        root.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.12)');
+        root.style.setProperty('--color-text-main', '#F3F4F6');
+        root.style.setProperty('--color-text-muted', '#9CA3AF');
+        root.style.setProperty('--gradient-card', 'linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.6))');
       } else if (activeTheme === 'hc') {
-        root.style.setProperty('--color-primary', '#000000');
-        root.style.setProperty('--color-bg', '#F5F5DC');
-        root.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.4)');
-        root.style.setProperty('--color-text-main', '#000000');
+        root.style.setProperty('--color-primary', '#FFD700');
+        root.style.setProperty('--color-secondary', '#FFFFFF');
+        root.style.setProperty('--color-bg', '#000000');
+        root.style.setProperty('--glass-bg', 'rgba(20, 20, 20, 0.95)');
+        root.style.setProperty('--glass-border', '#FFD700');
+        root.style.setProperty('--color-text-main', '#FFFFFF');
+        root.style.setProperty('--color-text-muted', '#DDDDDD');
+        root.style.setProperty('--gradient-card', 'linear-gradient(135deg, #111111, #000000)');
       } else {
         // Reset to Default Phase 1 state
         root.style.setProperty('--color-primary', '#4F3E34');
+        root.style.setProperty('--color-secondary', '#C6AC8F');
         root.style.setProperty('--color-bg', '#F5F5DC');
-        root.style.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.2)');
-        root.style.setProperty('--color-text-main', '#2C2A29');
+        root.style.setProperty('--glass-bg', 'rgba(245, 245, 220, 0.65)');
+        root.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.5)');
+        root.style.setProperty('--color-text-main', '#2A211B');
+        root.style.setProperty('--color-text-muted', '#6B5547');
+        root.style.setProperty('--gradient-card', 'linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6))');
       }
 
+      // Override accent color
       root.style.setProperty('--color-accent', accentColor);
     };
 
@@ -65,70 +76,11 @@ function App() {
 
     // Re-apply if ThemeCustomization page triggers custom event
     window.addEventListener('themeChanged', applyTheme);
-
-    // --- NEW: Global 3D Card Tilt Effect ---
-    // Only apply if user respects motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const handleMouseMove = (e) => {
-      if (prefersReducedMotion) return;
-      const cards = document.querySelectorAll('.glass-card:not(.no-tilt)');
-      cards.forEach(card => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        // Calculate rotation based on cursor position relative to center of card
-        // Max tilt angle: 5 degrees
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -5;
-        const rotateY = ((x - centerX) / centerX) * 5;
-
-        // Only apply if mouse is inside the card
-        if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        } else {
-          // Reset smoothly when leaving
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        }
-      });
-    };
-
-    // --- NEW: Glowing Cursor Trail ---
-    const cursorDot = document.createElement('div');
-    cursorDot.className = 'cursor-glow-dot';
-    document.body.appendChild(cursorDot);
-
-    let outlineX = 0; let outlineY = 0;
-    let targetX = 0; let targetY = 0;
-
-    // Smooth animation loop for cursor
-    let animationFrameId;
-    const renderCursor = () => {
-      if (prefersReducedMotion) return;
-      // Interpolation for smooth delay effect
-      outlineX += (targetX - outlineX) * 0.15;
-      outlineY += (targetY - outlineY) * 0.15;
-
-      cursorDot.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0)`;
-      animationFrameId = requestAnimationFrame(renderCursor);
-    };
-
-    const handleGlobalMouseMove = (e) => {
-      if (prefersReducedMotion) return;
-      handleMouseMove(e);
-      targetX = e.clientX;
-      targetY = e.clientY;
-    };
-
-    if (!prefersReducedMotion) {
-      window.addEventListener('mousemove', handleGlobalMouseMove);
-      renderCursor();
-    }
+    window.addEventListener('storage', applyTheme);
 
     return () => {
       window.removeEventListener('themeChanged', applyTheme);
+      window.removeEventListener('storage', applyTheme);
       window.removeEventListener('mousemove', handleGlobalMouseMove);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
       if (cursorDot.parentNode) cursorDot.parentNode.removeChild(cursorDot);

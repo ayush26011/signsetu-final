@@ -11,8 +11,8 @@ export default function ThemeCustomization() {
 
   const THEMES = [
     { id: 'default', name: 'SignSetu Default', primary: '#4F3E34', bg: '#F5F5DC', accent: '#DED1B6' },
-    { id: 'dark', name: 'Dark Mode', primary: '#DED1B6', bg: '#1E1E1E', accent: '#C6AC8F' },
-    { id: 'hc', name: 'High Contrast', primary: '#000000', bg: '#F5F5DC', accent: '#FFD700' }
+    { id: 'dark', name: 'Dark Mode', primary: '#DED1B6', bg: '#121620', accent: '#C6AC8F' },
+    { id: 'hc', name: 'High Contrast', primary: '#FFD700', bg: '#000000', accent: '#FFD700' }
   ];
 
   const ACCENTS = [
@@ -24,13 +24,36 @@ export default function ThemeCustomization() {
   ];
 
   const getPreviewStyles = () => {
-    const theme = THEMES.find(t => t.id === activeTheme);
+    const theme = THEMES.find(t => t.id === activeTheme) || THEMES[0];
+    if (activeTheme === 'dark') {
+      return {
+        '--color-primary': theme.primary,
+        '--color-bg': theme.bg,
+        '--color-accent': accentColor,
+        '--glass-bg': 'rgba(26, 32, 44, 0.75)',
+        '--glass-border': 'rgba(255, 255, 255, 0.12)',
+        '--color-text-main': '#F3F4F6',
+        '--color-text-muted': '#9CA3AF'
+      };
+    } else if (activeTheme === 'hc') {
+      return {
+        '--color-primary': '#FFD700',
+        '--color-bg': '#000000',
+        '--color-accent': accentColor,
+        '--glass-bg': 'rgba(20, 20, 20, 0.95)',
+        '--glass-border': '#FFD700',
+        '--color-text-main': '#FFFFFF',
+        '--color-text-muted': '#DDDDDD'
+      };
+    }
     return {
       '--color-primary': theme.primary,
       '--color-bg': theme.bg,
       '--color-accent': accentColor,
-      '--glass-bg': activeTheme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.2)',
-      '--color-text-main': activeTheme === 'dark' ? '#EAEAEA' : '#2C2A29',
+      '--glass-bg': 'rgba(245, 245, 220, 0.65)',
+      '--glass-border': 'rgba(255, 255, 255, 0.5)',
+      '--color-text-main': '#2A211B',
+      '--color-text-muted': '#6B5547'
     };
   };
 
