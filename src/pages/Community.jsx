@@ -97,23 +97,47 @@ export default function Community() {
     fetchRealPosts();
   }, [currentUserEmail]);
 
-  // Handle Image Selection and Convert to Base64 (Stored cleanly in MongoDB)
+  // Handle Image Selection and Convert to Compressed Base64 (Fast rendering & smooth upload)
   const handleImageSelect = (file, target = 'modal') => {
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      showToast('Image size must be under 2MB.', 'error');
+    if (file.size > 8 * 1024 * 1024) {
+      showToast('Image size must be under 8MB.', 'error');
       return;
     }
 
     const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64 = reader.result;
-      if (target === 'modal') {
-        setModalImage(base64);
-      } else {
-        setInlineImage(base64);
-      }
-      showToast('Image attached to post!', 'info');
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDim = 960;
+        let width = img.width;
+        let height = img.height;
+        if (width > height) {
+          if (width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          }
+        } else {
+          if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.75);
+
+        if (target === 'modal') {
+          setModalImage(compressed);
+        } else {
+          setInlineImage(compressed);
+        }
+        showToast('Image attached and optimized!', 'info');
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   };

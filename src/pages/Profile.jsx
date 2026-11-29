@@ -170,16 +170,41 @@ export default function Profile() {
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('Image too large. Please select an image under 2MB.', 'error');
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Image too large. Please select an image under 8MB.', 'error');
         return;
       }
+      // Compress avatar to 240x240 JPEG (~15-25 KB) so page loads instantly
       const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64String = reader.result;
-        setEditedUser(prev => ({ ...prev, avatar: base64String, profileImage: base64String }));
-        updateUser({ avatar: base64String, profileImage: base64String });
-        showToast('Profile photo updated! Save changes to sync with cloud.', 'info');
+      reader.onload = (readerEvent) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 240;
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            }
+          } else {
+            if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.82);
+
+          setEditedUser(prev => ({ ...prev, avatar: compressedBase64, profileImage: compressedBase64 }));
+          updateUser({ avatar: compressedBase64, profileImage: compressedBase64 });
+          showToast('Profile photo updated! Click Save to persist.', 'info');
+        };
+        img.src = readerEvent.target.result;
       };
       reader.readAsDataURL(file);
     }

@@ -7,7 +7,12 @@ async function connectToDatabase() {
   if (cachedDb && mongoose.connection.readyState === 1) {
     return cachedDb;
   }
-  cachedDb = await mongoose.connect(MONGODB_URI, { bufferCommands: false });
+  cachedDb = await mongoose.connect(MONGODB_URI, {
+    bufferCommands: false,
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 5000,
+    socketTimeoutMS: 10000,
+  });
   return cachedDb;
 }
 
@@ -56,35 +61,36 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const search = (req.query.search || '').trim().toLowerCase();
 
+      // Cache response slightly for quick consecutive tabs
+      res.setHeader('Cache-Control', 's-maxage=2, stale-while-revalidate=10');
+
       // Find accepted friendships
-      const acceptedDocs = userEmail
-        ? await Friendship.find({
-            $or: [
-              { requesterEmail: userEmail, status: 'accepted' },
-              { recipientEmail: userEmail, status: 'accepted' }
-            ]
-          }).sort({ updatedAt: -1 })
-        : [];
+      const [acceptedDocs, pendingRequests, sentRequests] = await Promise.all([
+        userEmail
+          ? Friendship.find({
+              $or: [
+                { requesterEmail: userEmail, status: 'accepted' },
+                { recipientEmail: userEmail, status: 'accepted' }
+              ]
+            }).sort({ updatedAt: -1 }).lean()
+          : Promise.resolve([]),
+        userEmail
+          ? Friendship.find({
+              recipientEmail: userEmail,
+              status: 'pending'
+            }).sort({ createdAt: -1 }).lean()
+          : Promise.resolve([]),
+        userEmail
+          ? Friendship.find({
+              requesterEmail: userEmail,
+              status: 'pending'
+            }).select('recipientEmail').lean()
+          : Promise.resolve([])
+      ]);
 
       const friendEmails = acceptedDocs.map(f =>
         f.requesterEmail === userEmail ? f.recipientEmail : f.requesterEmail
       );
-
-      // Incoming pending requests
-      const pendingRequests = userEmail
-        ? await Friendship.find({
-            recipientEmail: userEmail,
-            status: 'pending'
-          }).sort({ createdAt: -1 })
-        : [];
-
-      // Sent pending requests
-      const sentRequests = userEmail
-        ? await Friendship.find({
-            requesterEmail: userEmail,
-            status: 'pending'
-          })
-        : [];
       const sentRecipientEmails = sentRequests.map(s => s.recipientEmail);
 
       // Registered users
@@ -96,7 +102,10 @@ export default async function handler(req, res) {
         ];
       }
 
-      const allUsers = await User.find(query, 'name email avatar createdAt').sort({ createdAt: -1 }).limit(30);
+      const allUsers = await User.find(query, 'name email avatar createdAt')
+        .sort({ createdAt: -1 })
+        .limit(20)
+        .lean();
 
       // Map accepted friendships to friendly user structures
       const friends = acceptedDocs.map(f => {

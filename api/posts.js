@@ -7,7 +7,11 @@ async function connectToDatabase() {
   if (cachedDb && mongoose.connection.readyState === 1) {
     return cachedDb;
   }
-  cachedDb = await mongoose.connect(MONGODB_URI, { bufferCommands: false });
+  cachedDb = await mongoose.connect(MONGODB_URI, {
+    bufferCommands: false,
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 5000,
+  });
   return cachedDb;
 }
 
@@ -29,7 +33,7 @@ const postSchema = new mongoose.Schema(
     content: { type: String, required: true },
     tag: { type: String, default: '#General' },
     likes: { type: Number, default: 0 },
-    likedBy: [{ type: String }], // Array of user emails who liked
+    likedBy: [{ type: String }],
     comments: { type: Number, default: 0 },
     commentsList: [commentSchema],
     image: { type: String, default: '' },
@@ -62,27 +66,15 @@ export default async function handler(req, res) {
   try {
     await connectToDatabase();
 
-    // 1. GET /api/posts - Fetch real community posts, registered users, and accurate counts
+    // 1. GET /api/posts - Lightning fast lean queries
     if (req.method === 'GET') {
-      const [rawPosts, memberCount, users] = await Promise.all([
-        Post.find({}).sort({ createdAt: -1 }).limit(50),
-        User.countDocuments({}),
-        User.find({}, 'name avatar email createdAt').sort({ createdAt: -1 }).limit(20)
+      res.setHeader('Cache-Control', 's-maxage=2, stale-while-revalidate=10');
+
+      const [posts, memberCount, users] = await Promise.all([
+        Post.find({}).lean().sort({ createdAt: -1 }).limit(30),
+        User.estimatedDocumentCount(),
+        User.find({}, 'name avatar email').lean().sort({ createdAt: -1 }).limit(10)
       ]);
-
-      // Create quick email-to-avatar map from registered users to ensure up-to-date photo is ALWAYS shown
-      const avatarMap = {};
-      users.forEach(u => {
-        if (u.email && u.avatar) avatarMap[u.email.toLowerCase()] = u.avatar;
-      });
-
-      const posts = rawPosts.map(p => {
-        const obj = p.toObject();
-        if (obj.authorEmail && avatarMap[obj.authorEmail.toLowerCase()]) {
-          obj.avatar = avatarMap[obj.authorEmail.toLowerCase()];
-        }
-        return obj;
-      });
 
       return res.status(200).json({
         posts,
@@ -102,10 +94,17 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Post content is required.' });
       }
 
+      // If user has uploaded avatar in DB, fetch to ensure it matches
+      let authorAvatar = avatar || '';
+      if (!authorAvatar && authorEmail) {
+        const u = await User.findOne({ email: authorEmail.toLowerCase() }, 'avatar').lean();
+        if (u?.avatar) authorAvatar = u.avatar;
+      }
+
       const newPost = await Post.create({
         author: author || 'Community Member',
         authorEmail: authorEmail || '',
-        avatar: avatar || '',
+        avatar: authorAvatar,
         content: content.trim(),
         tag: tag || '#General',
         likes: 0,
@@ -119,7 +118,7 @@ export default async function handler(req, res) {
       return res.status(201).json({ message: 'Post created successfully!', post: newPost });
     }
 
-    // 3. PUT /api/posts - Handle Likes (1 per email) or Adding a Comment
+    // 3. PUT /api/posts - Likes (1 per email) or Adding a Comment
     if (req.method === 'PUT') {
       const { id, action, userEmail, commentText, authorName, authorAvatar } = req.body || {};
       if (!id || !mongoose.isValidObjectId(id)) {
@@ -131,7 +130,6 @@ export default async function handler(req, res) {
         return res.status(404).json({ error: 'Post not found.' });
       }
 
-      // ACTION: LIKE / UNLIKE (Strictly 1 like per user ID/email)
       if (action === 'toggle-like') {
         const email = (userEmail || '').toLowerCase().trim();
         if (!email) {
@@ -152,7 +150,6 @@ export default async function handler(req, res) {
         return res.status(200).json({ post, hasLiked: !hasLiked });
       }
 
-      // ACTION: ADD COMMENT (Unlimited, displayed & stored)
       if (action === 'comment') {
         if (!commentText || !commentText.trim()) {
           return res.status(400).json({ error: 'Comment text cannot be empty.' });
