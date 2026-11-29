@@ -145,23 +145,96 @@ export default function Friends() {
     }
   };
 
-  // Open Direct Message modal
-  const handleOpenChat = (friend) => {
-    setChatUser(friend);
-    const existing = localStorage.getItem(`signsetu-chat-${friend.email}`);
-    setChatHistory(existing ? JSON.parse(existing) : [
-      { sender: friend.name, text: `Hey ${currentUserName}! Let's practice sign language together.`, time: 'Just now' }
-    ]);
+  // Open Direct Message modal and fetch live messages from MongoDB
+  const fetchChatMessages = async (targetFriend) => {
+    if (!targetFriend || !currentUserEmail) return;
+    try {
+      const res = await fetch(`/api/messages?user1=${encodeURIComponent(currentUserEmail)}&user2=${encodeURIComponent(targetFriend.email)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.messages && data.messages.length > 0) {
+          const formatted = data.messages.map(m => ({
+            sender: m.senderEmail.toLowerCase() === currentUserEmail.toLowerCase() ? 'You' : (m.senderName || targetFriend.name),
+            senderEmail: m.senderEmail,
+            text: m.text,
+            time: new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          }));
+          setChatHistory(formatted);
+          return;
+        }
+      }
+      // If no messages yet, show friendly prompt
+      setChatHistory([
+        { sender: targetFriend.name, text: `Hey ${currentUserName}! Let's practice sign language together.`, time: 'Just now' }
+      ]);
+    } catch (err) {
+      console.error('Failed to load chat history:', err);
+    }
   };
 
-  const handleSendMessage = () => {
+  const handleOpenChat = (friend) => {
+    setChatUser(friend);
+    fetchChatMessages(friend);
+  };
+
+  // Poll for new messages every 3 seconds while chat modal is open
+  useEffect(() => {
+    if (!chatUser) return;
+    const interval = setInterval(() => {
+      fetchChatMessages(chatUser);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [chatUser, currentUserEmail]);
+
+  const handleSendMessage = async () => {
     if (!chatMessage.trim() || !chatUser) return;
-    const newMsg = { sender: 'You', text: chatMessage.trim(), time: 'Just now' };
-    const updated = [...chatHistory, newMsg];
-    setChatHistory(updated);
-    localStorage.setItem(`signsetu-chat-${chatUser.email}`, JSON.stringify(updated));
+    const textToSend = chatMessage.trim();
     setChatMessage('');
-    showToast('Message sent!', 'success');
+
+    // Optimistic UI update
+    const optimisticMsg = { sender: 'You', text: textToSend, time: 'Just now' };
+    setChatHistory(prev => [...prev, optimisticMsg]);
+
+    try {
+      const res = await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          senderEmail: currentUserEmail,
+          senderName: currentUserName,
+          senderAvatar: currentUserAvatar,
+          recipientEmail: chatUser.email,
+          recipientName: chatUser.name,
+          text: textToSend
+        })
+      });
+
+      if (!res.ok) {
+        const errData = await res.json();
+        showToast(errData.error || 'Failed to deliver message.', 'error');
+        return;
+      }
+
+      // Also trigger topbar notification for the recipient
+      fetch('/api/notifications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recipientEmail: chatUser.email,
+          senderEmail: currentUserEmail,
+          senderName: currentUserName,
+          senderAvatar: currentUserAvatar,
+          type: 'message',
+          title: 'New Message',
+          message: `${currentUserName}: ${textToSend.substring(0, 45)}${textToSend.length > 45 ? '...' : ''}`
+        })
+      }).catch(() => {});
+
+      showToast('Message sent!', 'success');
+      fetchChatMessages(chatUser);
+    } catch (err) {
+      showToast('Error sending message. Check connection.', 'error');
+    }
   };
 
   const filteredFriends = friends.filter(f =>
