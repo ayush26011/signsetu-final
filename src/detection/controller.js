@@ -156,6 +156,7 @@ export class DetectionController {
       }
       const patch = { recognition: recognition.state, rawLabel: data.label || '', confidence: data.confidence,
         hand: data.status !== 'NO_HAND', status: data.status === 'NO_HAND' ? 'No hand detected' : recognition.state,
+        reason: recognition.reason || '',
         error: '' };
       if (recognition.accepted_label !== null && recognition.event_id > this.lastEvent) {
         const text = await this.api.sentence(this.session, this.abort.signal);

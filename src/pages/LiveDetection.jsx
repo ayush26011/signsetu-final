@@ -68,6 +68,7 @@ export default function LiveDetection() {
                 {!state.error && state.running && ` · ${state.hand ? 'Hand detected' : 'No hand'} · ${state.recognition}`}
                 {!state.error && state.rawLabel && ` · Raw: ${state.rawLabel}${state.confidence === null ? '' : ` (${Math.round(state.confidence * 100)}%)`}`}
                 {!state.error && state.accepted && ` · Accepted: ${state.accepted}`}
+                {!state.error && state.reason && ` · Reason: ${state.reason}`}
               </div>
             </div>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
