@@ -20,7 +20,7 @@ export function validateRecognition(data) {
 }
 
 export class DetectionApi {
-  constructor({ baseUrl = '', fetchImpl = (...args) => globalThis.fetch(...args), timeoutMs = 5000, initialPredictionTimeoutMs = 20000 } = {}) {
+  constructor({ baseUrl = '', fetchImpl = (...args) => globalThis.fetch(...args), timeoutMs = 12000, initialPredictionTimeoutMs = 30000 } = {}) {
     this.baseUrl = baseUrl.replace(/\/$/, '');
     this.fetch = fetchImpl;
     this.timeoutMs = timeoutMs;

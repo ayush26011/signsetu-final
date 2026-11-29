@@ -167,9 +167,18 @@ export class DetectionController {
         this.speak(recognition.accepted_label);
       }
       this.emit(patch);
+      this.consecutiveFailures = 0;
       this.schedule(generation, Math.max(0, this.intervalMs - (this.now() - started)));
     } catch (error) {
-      if (this.current(generation)) this.fail(error instanceof DetectionError ? error.message : 'Detection failed. Please press Start to reconnect.');
+      if (!this.current(generation)) return;
+      this.consecutiveFailures = (this.consecutiveFailures || 0) + 1;
+      // If a single network jitter/timeout happens during continuous streaming, retry instead of stopping camera immediately
+      if (this.consecutiveFailures < 3 && (error.code === 'TIMEOUT' || error.code === 'CONNECTION')) {
+        this.emit({ error: 'Network lagging, retrying…' });
+        this.schedule(generation, 500);
+      } else {
+        this.fail(error instanceof DetectionError ? error.message : 'Detection failed. Please press Start to reconnect.');
+      }
     }
   }
 
