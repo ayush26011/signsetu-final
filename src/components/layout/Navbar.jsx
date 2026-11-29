@@ -85,49 +85,60 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Nav */}
-      <motion.div 
-        className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}
-        initial={{ height: 0, opacity: 0 }}
-        animate={{ height: mobileMenuOpen ? 'auto' : 0, opacity: mobileMenuOpen ? 1 : 0 }}
-      >
-        <ul className="mobile-nav-links">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              {link.path.startsWith('/#') ? (
-                <a 
-                  href={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ) : (
-                <Link 
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              )}
-            </li>
-          ))}
-          {user ? (
-            <>
-              <li>
-                <div style={{ padding: '0.8rem 0', display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--glass-border)' }}>
-                  <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-                  <span style={{ fontWeight: 600 }}>{user.name}</span>
-                </div>
+      {mobileMenuOpen && (
+        <div 
+          className="mobile-nav open"
+          style={{
+            position: 'absolute',
+            top: '100%',
+            left: 0,
+            right: 0,
+            background: 'var(--color-bg, #F5F5DC)',
+            boxShadow: '0 15px 30px rgba(0,0,0,0.15)',
+            borderBottom: '1px solid var(--glass-border)',
+            padding: '1rem 2rem 1.5rem 2rem',
+            zIndex: 9999
+          }}
+        >
+          <ul className="mobile-nav-links">
+            {navLinks.map((link) => (
+              <li key={link.name}>
+                {link.path.startsWith('/#') ? (
+                  <a 
+                    href={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link 
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )}
               </li>
-              <li><button onClick={() => { logout(); setMobileMenuOpen(false); }} className="btn btn-secondary w-100 mt-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}><LogOut size={18}/> Logout</button></li>
-            </>
-          ) : (
-            <>
-              <li><Link to="/login" state={{ isSignup: false }} onClick={() => setMobileMenuOpen(false)} className="btn btn-secondary w-100 mt-3">Login</Link></li>
-              <li><Link to="/signup" state={{ isSignup: true }} onClick={() => setMobileMenuOpen(false)} className="btn btn-primary w-100 mt-2">Sign Up</Link></li>
-            </>
-          )}
-        </ul>
-      </motion.div>
+            ))}
+            {user ? (
+              <>
+                <li>
+                  <div style={{ padding: '0.8rem 0', display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--glass-border)' }}>
+                    <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
+                    <span style={{ fontWeight: 600 }}>{user.name}</span>
+                  </div>
+                </li>
+                <li><button onClick={() => { logout(); setMobileMenuOpen(false); }} className="btn btn-secondary w-100 mt-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}><LogOut size={18}/> Logout</button></li>
+              </>
+            ) : (
+              <>
+                <li><Link to="/login" state={{ isSignup: false }} onClick={() => setMobileMenuOpen(false)} className="btn btn-secondary w-100 mt-3">Login</Link></li>
+                <li><Link to="/signup" state={{ isSignup: true }} onClick={() => setMobileMenuOpen(false)} className="btn btn-primary w-100 mt-2">Sign Up</Link></li>
+              </>
+            )}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }

@@ -10,7 +10,6 @@ export default function MainLayout() {
   
   return (
     <>
-      <Preloader />
       <Navbar />
       <main className="main-content">
         <AnimatePresence mode="wait">
@@ -19,7 +18,7 @@ export default function MainLayout() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             style={{ minHeight: 'calc(100vh - 80px)', width: '100%' }}
           >
             <Outlet />

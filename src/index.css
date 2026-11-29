@@ -836,6 +836,7 @@ button {
     padding: 1.5rem 1rem;
     margin: 0.75rem;
   }
+
   .dashboard-main {
     padding: 0.75rem 0.75rem 0.75rem 0;
   }
@@ -947,15 +948,18 @@ button {
     flex-direction: column !important;
     gap: 1rem !important;
   }
+
   .community-sidebar-left,
   .community-sidebar-right {
     width: 100% !important;
     position: static !important;
   }
+
   .community-stats-bar {
     grid-template-columns: 1fr 1fr 1fr !important;
     gap: 0.5rem !important;
   }
+
   .community-stat-box {
     padding: 0.75rem !important;
   }
@@ -965,10 +969,12 @@ button {
     height: auto !important;
     min-height: 100% !important;
   }
+
   .friends-layout {
     flex-direction: column !important;
     overflow: visible !important;
   }
+
   .friends-sidebar {
     width: 100% !important;
   }
@@ -977,8 +983,9 @@ button {
   .dashboard-container {
     grid-template-columns: 1fr !important;
   }
-  .dashboard-container > div,
-  .dashboard-container > motion.div {
+
+  .dashboard-container>div,
+  .dashboard-container>motion.div {
     grid-column: span 1 !important;
   }
 
@@ -987,6 +994,7 @@ button {
     height: auto !important;
     flex-direction: column !important;
   }
+
   .detection-history-pane {
     width: 100% !important;
   }
@@ -996,6 +1004,7 @@ button {
     flex-direction: column !important;
     height: auto !important;
   }
+
   .settings-sidebar {
     width: 100% !important;
   }
@@ -1004,6 +1013,7 @@ button {
   .profile-header-grid {
     grid-template-columns: 1fr !important;
   }
+
   .profile-stats-grid {
     grid-template-columns: 1fr 1fr !important;
   }
@@ -1028,12 +1038,15 @@ button {
   .search-bar {
     display: none !important;
   }
+
   .topbar-quick-start {
     display: none !important;
   }
+
   .dashboard-main {
     padding: 0.5rem 0.5rem 4.5rem 0.5rem;
   }
+
   .community-stats-bar {
     grid-template-columns: 1fr !important;
   }
