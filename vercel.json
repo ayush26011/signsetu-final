@@ -25,11 +25,7 @@
       "destination": "https://signsetu-model.onrender.com/clear"
     },
     {
-      "source": "/api/auth/:path*",
-      "destination": "/api/auth/:path*"
-    },
-    {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]
