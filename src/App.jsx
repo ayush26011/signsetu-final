@@ -81,9 +81,6 @@ function App() {
     return () => {
       window.removeEventListener('themeChanged', applyTheme);
       window.removeEventListener('storage', applyTheme);
-      window.removeEventListener('mousemove', handleGlobalMouseMove);
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      if (cursorDot.parentNode) cursorDot.parentNode.removeChild(cursorDot);
     };
   }, []);
 

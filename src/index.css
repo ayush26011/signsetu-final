@@ -913,12 +913,12 @@ button {
     left: 0;
     right: 0;
     height: 64px;
-    background: rgba(245, 245, 220, 0.95);
+    background: rgba(245, 245, 220, 0.98);
     backdrop-filter: blur(16px);
     border-top: 1px solid var(--glass-border);
     justify-content: space-around;
     align-items: center;
-    z-index: 1500;
+    z-index: 9999;
     padding: 0 0.5rem;
     box-shadow: 0 -4px 20px rgba(79, 62, 52, 0.08);
   }
@@ -1471,13 +1471,13 @@ button {
 }
 
 /* Responsive Mobile Rules */
-@media (max-width: 768px) {
-  .chatbot-window {
-    width: 100vw !important;
-    height: 100vh !important;
-    bottom: 0 !important;
-    right: 0 !important;
-    border-radius: 0 !important;
+@media (max-width: 868px) {
+  .chatbot-fab {
+    bottom: 5rem !important;
+    right: 1rem !important;
+    width: 50px !important;
+    height: 50px !important;
+    z-index: 9998 !important;
   }
 }
 
