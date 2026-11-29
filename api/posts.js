@@ -64,11 +64,25 @@ export default async function handler(req, res) {
 
     // 1. GET /api/posts - Fetch real community posts, registered users, and accurate counts
     if (req.method === 'GET') {
-      const [posts, memberCount, users] = await Promise.all([
+      const [rawPosts, memberCount, users] = await Promise.all([
         Post.find({}).sort({ createdAt: -1 }).limit(50),
         User.countDocuments({}),
-        User.find({}, 'name avatar email createdAt').sort({ createdAt: -1 }).limit(10)
+        User.find({}, 'name avatar email createdAt').sort({ createdAt: -1 }).limit(20)
       ]);
+
+      // Create quick email-to-avatar map from registered users to ensure up-to-date photo is ALWAYS shown
+      const avatarMap = {};
+      users.forEach(u => {
+        if (u.email && u.avatar) avatarMap[u.email.toLowerCase()] = u.avatar;
+      });
+
+      const posts = rawPosts.map(p => {
+        const obj = p.toObject();
+        if (obj.authorEmail && avatarMap[obj.authorEmail.toLowerCase()]) {
+          obj.avatar = avatarMap[obj.authorEmail.toLowerCase()];
+        }
+        return obj;
+      });
 
       return res.status(200).json({
         posts,

@@ -294,7 +294,7 @@ export default function Community() {
   });
 
   return (
-    <div className="community-page" style={{ padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', height: 'calc(100vh - 80px)' }}>
+    <div className="community-page" style={{ padding: '0.75rem 1rem 2rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', minHeight: 'calc(100vh - 120px)' }}>
 
       {/* 1. Community Header Section */}
       <div className="glass-card" style={{ padding: '0.9rem 1.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
@@ -336,10 +336,10 @@ export default function Community() {
       </div>
 
       {/* 3. Main Three-Column Layout */}
-      <div style={{ display: 'flex', gap: '0.75rem', flex: 1, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', flex: 1, minHeight: '600px' }}>
 
         {/* Left Sidebar Navigation */}
-        <div className="glass-card" style={{ width: '220px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', overflowY: 'auto' }}>
+        <div className="glass-card" style={{ width: '220px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
           <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 700, paddingLeft: '0.4rem' }}>
             Navigation
           </div>
@@ -391,7 +391,7 @@ export default function Community() {
         </div>
 
         {/* Center Feed Column */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.2rem' }} className="hide-scrollbar">
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingRight: '0.2rem' }}>
 
           {/* Quick Inline Composer */}
           <motion.div className="glass-card" style={{ padding: '0.85rem 1rem' }}>
@@ -579,7 +579,7 @@ export default function Community() {
         </div>
 
         {/* Right Panel (Real Rooms & Members) */}
-        <div style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.2rem' }} className="hide-scrollbar">
+        <div style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
 
           {/* Live Rooms Section */}
           <div className="glass-card" style={{ padding: '1rem' }}>

@@ -20,6 +20,24 @@ export const UserProvider = ({ children }) => {
     localStorage.setItem('signsetu-user', JSON.stringify(user));
   }, [user]);
 
+  // Sync latest avatar & profile from MongoDB Atlas on load/mount
+  useEffect(() => {
+    if (user?.email) {
+      fetch(`/api/auth/profile?email=${encodeURIComponent(user.email)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data?.user?.avatar && data.user.avatar !== user.avatar) {
+            setUser(prev => ({
+              ...prev,
+              ...data.user,
+              profileImage: data.user.avatar
+            }));
+          }
+        })
+        .catch(() => {});
+    }
+  }, [user?.email]);
+
   const login = (userData) => {
     setUser((prev) => ({
       ...(prev || {}),

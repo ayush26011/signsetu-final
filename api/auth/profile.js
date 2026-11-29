@@ -51,6 +51,30 @@ export default async function handler(req, res) {
       }
     }
 
+    // GET /api/auth/profile - Fetch fresh user profile
+    if (req.method === 'GET') {
+      const email = (req.query.email || '').toLowerCase().trim();
+      let query = userId ? { _id: userId } : (email ? { email } : null);
+      if (!query) {
+        return res.status(400).json({ error: 'User identifier or email required.' });
+      }
+
+      const u = await User.findOne(query);
+      if (!u) {
+        return res.status(404).json({ error: 'User not found.' });
+      }
+
+      return res.status(200).json({
+        user: {
+          id: u._id,
+          name: u.name,
+          email: u.email,
+          bio: u.bio || '',
+          avatar: u.avatar || ''
+        }
+      });
+    }
+
     // PUT /api/auth/profile - update profile
     if (req.method === 'PUT' || req.method === 'PATCH' || req.method === 'POST') {
       const { email, name, bio, avatar } = req.body || {};
