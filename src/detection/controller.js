@@ -67,8 +67,9 @@ export class DetectionController {
   }
 
   async start() {
-    if (this.disposed || this.state.running || this.state.busy) return;
+    if (this.disposed || this.state.running) return;
     const generation = ++this.generation;
+    this.abort?.abort();
     this.abort = new AbortController();
     const signal = this.abort.signal;
     this.emit({ busy: true, error: '', status: 'Connecting to detection backend…' });
@@ -105,12 +106,16 @@ export class DetectionController {
       this.schedule(generation, 0);
     } catch (error) {
       if (this.current(generation)) this.fail(cameraMessage(error));
+    } finally {
+      if (this.current(generation) && !this.state.running) {
+        this.emit({ busy: false });
+      }
     }
   }
 
   fail(message) {
     this.stop();
-    this.emit({ error: message, status: 'Detection stopped' });
+    this.emit({ error: message, busy: false, status: 'Detection stopped' });
   }
 
   capture() {

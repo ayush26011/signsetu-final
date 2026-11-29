@@ -26,11 +26,11 @@ export default function LiveDetection() {
             </button>
             <button
               className={`btn ${isDetecting ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={isDetecting || state.busy ? stop : start}
-              aria-label={isDetecting || state.busy ? 'Stop camera' : 'Start camera'}
+              onClick={isDetecting ? stop : start}
+              aria-label={isDetecting ? 'Stop camera' : 'Start camera'}
               style={{ background: isDetecting ? '#FF3B30' : '', borderColor: isDetecting ? '#FF3B30' : '' }}
             >
-              {isDetecting || state.busy ? <><StopCircle size={18} /> Stop</> : <><Camera size={18} /> Start</>}
+              {isDetecting ? <><StopCircle size={18} /> Stop</> : <><Camera size={18} /> Start</>}
             </button>
           </div>
         </div>
