@@ -1,24 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Plus, MessageSquare, Heart, Share2, Video, Users, Send, Image as ImageIcon, Mic, MicOff, VideoOff, MonitorUp, PhoneOff, Hash, Compass, Bookmark, TrendingUp, PlayCircle, X, Sparkles, Tag, Film, CheckCircle } from 'lucide-react';
+import { Search, Plus, MessageSquare, Heart, Share2, Video, Users, Send, Image as ImageIcon, Mic, MicOff, VideoOff, MonitorUp, PhoneOff, Hash, Compass, Bookmark, TrendingUp, PlayCircle, X, Sparkles, Tag, Film, CheckCircle, Radio } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
 import { useNotification } from '../context/NotificationContext';
-
-// Animated Counter for Stats
-function useCounter(end, duration = 1500) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    let startTimestamp = null;
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      setCount(Math.floor(progress * end));
-      if (progress < 1) window.requestAnimationFrame(step);
-    };
-    window.requestAnimationFrame(step);
-  }, [end, duration]);
-  return count;
-}
 
 export default function Community() {
   const { user } = useUser();
@@ -44,69 +28,49 @@ export default function Community() {
   const [inlineContent, setInlineContent] = useState('');
   const [isInlineExpanded, setIsInlineExpanded] = useState(false);
 
-  // Seed default posts
-  const defaultPosts = [
-    {
-      id: 'seed-1',
-      author: 'Unnati',
-      avatar: 'https://i.postimg.cc/htmbsb5F/badtameez.jpg',
-      time: '2 hours ago',
-      tag: '#DeafAwareness',
-      content: "Just mastered the alphabet! 🎉 The AI tracking makes practicing so much easier. Here's a quick video of my progress!",
-      likes: 124,
-      comments: 18,
-      isLiked: false,
-      hasVideo: true,
-      mockComments: ["Amazing progress!", "Keep it up!"]
-    },
-    {
-      id: 'seed-2',
-      author: 'Anshuman Rai',
-      avatar: 'https://i.postimg.cc/BbdPPR3z/hanger.jpg',
-      time: '5 hours ago',
-      tag: '#ASLBasics',
-      content: "Does anyone want to join my practice room later tonight? Focusing on advanced medical vocabulary out of the Coursera extension.",
-      likes: 45,
-      comments: 6,
-      isLiked: true,
-      hasVideo: false,
-      mockComments: ["I'm in!", "What time?"]
-    }
-  ];
-
+  // Real MongoDB posts only (NO fake Unnati or Anshuman Rai)
   const [posts, setPosts] = useState(() => {
     try {
-      const saved = localStorage.getItem('signsetu-community-posts');
-      return saved ? JSON.parse(saved) : defaultPosts;
+      const saved = localStorage.getItem('signsetu-community-posts-real');
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return defaultPosts;
+      return [];
     }
   });
 
+  // Real database stats & members
+  const [stats, setStats] = useState({
+    activeMembers: 1,
+    liveRooms: 0,
+    postsToday: 0
+  });
+
+  const [members, setMembers] = useState([]);
+  const [liveRooms, setLiveRooms] = useState([]);
   const [newComment, setNewComment] = useState('');
 
-  // Save to local storage whenever posts change
+  // Save real posts to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('signsetu-community-posts', JSON.stringify(posts));
+      localStorage.setItem('signsetu-community-posts-real', JSON.stringify(posts));
     } catch (e) {
       console.warn('LocalStorage save failed:', e);
     }
   }, [posts]);
 
-  // Load from MongoDB backend on mount
+  // Load purely from MongoDB backend on mount
   useEffect(() => {
-    const fetchPosts = async () => {
+    const fetchRealData = async () => {
       try {
         const res = await fetch('/api/posts');
         if (res.ok) {
           const data = await res.json();
-          if (data.posts && data.posts.length > 0) {
+          if (data.posts) {
             const mapped = data.posts.map(p => ({
               id: p._id || p.id,
               author: p.author,
               avatar: p.avatar,
-              time: p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Recent',
+              time: p.createdAt ? new Date(p.createdAt).toLocaleDateString() : 'Just now',
               tag: p.tag || '#General',
               content: p.content,
               likes: p.likes || 0,
@@ -115,24 +79,27 @@ export default function Community() {
               hasVideo: p.hasVideo,
               mockComments: p.mockComments || []
             }));
-            // Merge with local seed posts
-            setPosts(prev => {
-              const ids = new Set(mapped.map(m => m.id));
-              const nonDuplicates = prev.filter(p => !ids.has(p.id));
-              return [...mapped, ...nonDuplicates];
+            setPosts(mapped);
+          }
+
+          if (data.stats) {
+            setStats({
+              activeMembers: data.stats.activeMembers || 1,
+              liveRooms: data.stats.liveRooms || 0,
+              postsToday: data.stats.postsToday ?? data.posts.length
             });
+          }
+
+          if (data.members) {
+            setMembers(data.members);
           }
         }
       } catch (err) {
-        console.log('Backend post fetch notice:', err);
+        console.log('Backend real data fetch notice:', err);
       }
     };
-    fetchPosts();
+    fetchRealData();
   }, []);
-
-  const activeMembersCount = useCounter(1245);
-  const liveRoomsCount = useCounter(42);
-  const postsCount = useCounter(posts.length + 888);
 
   // Current user's real avatar & name
   const currentUserAvatar = user?.avatar || user?.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200';
@@ -149,7 +116,6 @@ export default function Community() {
       return p;
     }));
 
-    // Sync to backend if MongoDB ID
     try {
       await fetch('/api/posts', {
         method: 'PUT',
@@ -189,6 +155,7 @@ export default function Community() {
       mockComments: []
     };
     setPosts([optimisticPost, ...posts]);
+    setStats(prev => ({ ...prev, postsToday: prev.postsToday + 1 }));
 
     try {
       const res = await fetch('/api/posts', {
@@ -198,14 +165,13 @@ export default function Community() {
       });
       const data = await res.json();
       if (res.ok && data.post) {
-        // Replace optimistic ID with real MongoDB ID
         setPosts(prev => prev.map(p => p.id === optimisticPost.id ? { ...p, id: data.post._id } : p));
         showToast('Post published to Community & MongoDB!', 'success');
       } else {
-        showToast('Post published locally!', 'info');
+        showToast('Post published!', 'info');
       }
     } catch {
-      showToast('Post saved locally!', 'info');
+      showToast('Post saved!', 'info');
     } finally {
       setSubmitting(false);
       setIsModalOpen(false);
@@ -244,7 +210,7 @@ export default function Community() {
   return (
     <div className="community-page" style={{ padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', height: 'calc(100vh - 80px)' }}>
 
-      {/* 1. Community Header Section (Tight, clean padding) */}
+      {/* 1. Community Header Section */}
       <div className="glass-card" style={{ padding: '0.9rem 1.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
         <div>
           <h2 style={{ margin: '0 0 0.2rem 0', fontSize: '1.35rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
@@ -260,7 +226,7 @@ export default function Community() {
             <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
-              placeholder="Search posts, rooms, or topics..."
+              placeholder="Search posts or topics..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               style={{ fontSize: '0.85rem' }}
@@ -276,14 +242,14 @@ export default function Community() {
         </div>
       </div>
 
-      {/* 2. Compact Statistics Row */}
+      {/* 2. Real Statistics Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', flexShrink: 0 }}>
-        <StatCard value={activeMembersCount} label="Active Members" icon={<Users size={18} />} />
-        <StatCard value={liveRoomsCount} label="Live Rooms" icon={<Video size={18} />} accent />
-        <StatCard value={postsCount} label="Posts Today" icon={<MessageSquare size={18} />} />
+        <StatCard value={stats.activeMembers} label="Registered Members" icon={<Users size={18} />} />
+        <StatCard value={liveRooms.length} label="Live Rooms" icon={<Video size={18} />} accent />
+        <StatCard value={posts.length} label="Community Posts" icon={<MessageSquare size={18} />} />
       </div>
 
-      {/* 3. Main Three-Column Layout (Compact gap) */}
+      {/* 3. Main Three-Column Layout */}
       <div style={{ display: 'flex', gap: '0.75rem', flex: 1, overflow: 'hidden' }}>
 
         {/* Left Sidebar Navigation */}
@@ -299,22 +265,22 @@ export default function Community() {
           />
           <NavButton
             icon={<Video size={16} />}
-            label="Live Video Rooms"
+            label="Live Rooms"
+            badge={liveRooms.length ? String(liveRooms.length) : null}
             active={activeTab === 'rooms'}
             onClick={() => setActiveTab('rooms')}
           />
           <NavButton
             icon={<Users size={16} />}
-            label="Friends"
-            badge="3"
-            active={activeTab === 'friends'}
-            onClick={() => setActiveTab('friends')}
+            label="Members"
+            active={activeTab === 'members'}
+            onClick={() => setActiveTab('members')}
           />
 
           <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--color-text-muted)', marginTop: '0.8rem', marginBottom: '0.3rem', fontWeight: 700, paddingLeft: '0.4rem' }}>
-            Trending Topics
+            Filter by Tag
           </div>
-          {['All', '#ASLBasics', '#DeafAwareness', '#SignSetuMeetup'].map(tag => (
+          {['All', '#ASLBasics', '#DeafAwareness', '#SignSetuMeetup', '#General', '#Milestone'].map(tag => (
             <button
               key={tag}
               onClick={() => setSelectedTag(tag)}
@@ -354,7 +320,7 @@ export default function Community() {
             />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <textarea
-                placeholder={`Share your progress or ask a question, ${currentUserName.split(' ')[0]}...`}
+                placeholder={`What's on your mind, ${currentUserName.split(' ')[0]}?`}
                 rows={isInlineExpanded ? 3 : 1}
                 value={inlineContent}
                 onChange={e => setInlineContent(e.target.value)}
@@ -416,9 +382,17 @@ export default function Community() {
           {/* Posts List */}
           <AnimatePresence initial={false}>
             {filteredPosts.length === 0 ? (
-              <div className="glass-card" style={{ padding: '3rem 1.5rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>
-                <MessageSquare size={36} opacity={0.4} style={{ marginBottom: '0.5rem' }} />
-                <p style={{ margin: 0, fontWeight: 500 }}>No posts found matching your search.</p>
+              <div className="glass-card" style={{ padding: '3.5rem 1.5rem', textAlign: 'center', color: 'var(--color-text-muted)' }}>
+                <MessageSquare size={42} opacity={0.35} style={{ marginBottom: '0.75rem' }} />
+                <h4 style={{ margin: '0 0 0.35rem 0', color: 'var(--color-text-main)' }}>No Community Posts Yet</h4>
+                <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem' }}>Be the first one to share a post with the SignSetu community!</p>
+                <button
+                  className="btn btn-primary glow-effect"
+                  onClick={() => setIsModalOpen(true)}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 1.2rem', fontSize: '0.85rem' }}
+                >
+                  <Plus size={16} /> Create First Post
+                </button>
               </div>
             ) : (
               filteredPosts.map(post => (
@@ -432,7 +406,7 @@ export default function Community() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <img src={post.avatar} alt={post.author} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }} />
+                      <img src={post.avatar || currentUserAvatar} alt={post.author} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }} />
                       <div>
                         <h4 style={{ margin: 0, fontSize: '0.95rem' }}>{post.author}</h4>
                         <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>{post.time}</span>
@@ -516,33 +490,92 @@ export default function Community() {
 
         </div>
 
-        {/* Right Panel (Rooms & Friends) */}
+        {/* Right Panel (Real Rooms & Members) */}
         <div style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', overflowY: 'auto', paddingRight: '0.2rem' }} className="hide-scrollbar">
 
-          {/* Live Rooms Section */}
-          <div className="glass-card" style={{ padding: '1rem' }}>
-            <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Video size={16} color="var(--color-primary)" /> Live Rooms
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <RoomCard title="Beginner Sign Practice" topic="ASL Basics" participants={12} onClick={() => setActiveCall('Beginner Sign Practice')} />
-              <RoomCard title="Daily Conversations" topic="Everyday Vocab" participants={8} onClick={() => setActiveCall('Daily Conversations')} />
-              <RoomCard title="Emergency Training" topic="Medical/Urgent" participants={24} onClick={() => setActiveCall('Emergency Training')} />
-            </div>
-          </div>
-
-          {/* Friends Panel */}
+          {/* Live Rooms Section (Real state) */}
           <div className="glass-card" style={{ padding: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <h3 style={{ margin: 0, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Users size={16} color="var(--color-primary)" /> Friends
+                <Video size={16} color="var(--color-primary)" /> Live Rooms
               </h3>
-              <Search size={14} color="var(--color-text-muted)" style={{ cursor: 'pointer' }} />
+              <button
+                className="btn btn-secondary glow-effect"
+                style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}
+                onClick={() => {
+                  const roomName = `${currentUserName.split(' ')[0]}'s Practice Room`;
+                  setLiveRooms([{ id: Date.now(), title: roomName, host: currentUserName, participants: 1 }]);
+                  setActiveCall(roomName);
+                }}
+              >
+                + Host Room
+              </button>
             </div>
+
+            {liveRooms.length === 0 ? (
+              <div style={{ padding: '1.2rem 0.5rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.82rem' }}>
+                <Radio size={20} opacity={0.4} style={{ marginBottom: '0.3rem' }} />
+                <div>No active rooms right now.</div>
+                <div style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>Host a room to practice with others!</div>
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                {liveRooms.map(room => (
+                  <div key={room.id} style={{ padding: '0.75rem', background: 'rgba(255,255,255,0.4)', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.3rem' }}>
+                      <h4 style={{ margin: 0, fontSize: '0.85rem' }}>{room.title}</h4>
+                      <div style={{ width: 7, height: 7, background: '#FF3B30', borderRadius: '50%', boxShadow: '0 0 6px #FF3B30' }}></div>
+                    </div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.6rem' }}>Hosted by {room.host}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}><Users size={12} /> {room.participants}</span>
+                      <button className="btn btn-secondary glow-effect" style={{ padding: '0.25rem 0.65rem', fontSize: '0.75rem' }} onClick={() => setActiveCall(room.title)}>Join</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Members Panel (Real Database Registered Users) */}
+          <div className="glass-card" style={{ padding: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+              <h3 style={{ margin: 0, fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Users size={16} color="var(--color-primary)" /> Registered Members
+              </h3>
+              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>{members.length || 1} online</span>
+            </div>
+
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <FriendRow name="Elena Rodriguez" status="Online" avatar="https://i.pravatar.cc/150?img=68" />
-              <FriendRow name="Sarah Jenkins" status="Online" avatar="https://i.pravatar.cc/150?img=47" />
-              <FriendRow name="David Smith" status="Offline" avatar="https://i.pravatar.cc/150?img=33" />
+              {/* Logged in User */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.25rem 0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <div style={{ position: 'relative' }}>
+                    <img src={currentUserAvatar} alt={currentUserName} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
+                    <div style={{ position: 'absolute', bottom: 0, right: 0, width: 8, height: 8, background: '#00FF88', borderRadius: '50%', border: '1.5px solid #FFF' }}></div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{currentUserName} (You)</div>
+                    <div style={{ fontSize: '0.7rem', color: '#00D166' }}>Active Now</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Other DB Registered Users */}
+              {members.filter(m => m.email !== user?.email).map(member => (
+                <div key={member._id || member.email} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.25rem 0' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <div style={{ position: 'relative' }}>
+                      <img src={member.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt={member.name} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
+                      <div style={{ position: 'absolute', bottom: 0, right: 0, width: 8, height: 8, background: '#00FF88', borderRadius: '50%', border: '1.5px solid #FFF' }}></div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{member.name}</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>SignSetu Member</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -707,19 +740,10 @@ export default function Community() {
                 <div style={{ width: 10, height: 10, background: '#FF3B30', borderRadius: '50%', boxShadow: '0 0 10px #FF3B30' }}></div>
                 <h3 style={{ margin: 0, fontSize: '1rem' }}>{activeCall}</h3>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.1)', padding: '3px 10px', borderRadius: '50px', fontSize: '0.8rem' }}>00:14:32</div>
+              <div style={{ background: 'rgba(255,255,255,0.1)', padding: '3px 10px', borderRadius: '50px', fontSize: '0.8rem' }}>00:00:15</div>
             </div>
 
             <div className="call-grid">
-              <div className="participant-feed">
-                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=600" alt="Instructor" />
-                <div className="participant-name">Instructor Sarah</div>
-              </div>
-              <div className="participant-feed">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=600" alt="Participant" />
-                <div className="participant-name">Ayush Tiwari</div>
-                <div className="participant-mute"><MicOff size={16} /></div>
-              </div>
               <div className="participant-feed" style={{ border: '2px solid #00FF88' }}>
                 {!isCamOff ? (
                   <img src={currentUserAvatar} alt="You" />
@@ -791,43 +815,5 @@ function NavButton({ icon, label, active, badge, onClick }) {
       <span style={{ flex: 1 }}>{label}</span>
       {badge && <span style={{ background: '#FF3B30', color: '#FFF', padding: '1px 5px', borderRadius: '50px', fontSize: '0.7rem' }}>{badge}</span>}
     </button>
-  );
-}
-
-function RoomCard({ title, topic, participants, onClick }) {
-  return (
-    <div style={{ padding: '0.75rem', background: 'rgba(255,255,255,0.4)', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.3rem' }}>
-        <h4 style={{ margin: 0, fontSize: '0.85rem' }}>{title}</h4>
-        <div style={{ width: 7, height: 7, background: '#FF3B30', borderRadius: '50%', boxShadow: '0 0 6px #FF3B30' }}></div>
-      </div>
-      <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.6rem' }}>{topic}</div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.2rem' }}><Users size={12} /> {participants}</span>
-        <button className="btn btn-secondary glow-effect" style={{ padding: '0.25rem 0.65rem', fontSize: '0.75rem' }} onClick={onClick}>Join</button>
-      </div>
-    </div>
-  );
-}
-
-function FriendRow({ name, status, avatar }) {
-  const isOnline = status === 'Online';
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.25rem 0' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-        <div style={{ position: 'relative' }}>
-          <img src={avatar} alt={name} style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-          <div style={{ position: 'absolute', bottom: 0, right: 0, width: 8, height: 8, background: isOnline ? '#00FF88' : '#ccc', borderRadius: '50%', border: '1.5px solid #FFF' }}></div>
-        </div>
-        <div>
-          <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{name}</div>
-          <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>{status}</div>
-        </div>
-      </div>
-      <div style={{ display: 'flex', gap: '0.35rem' }}>
-        <button className="icon-btn hover-lift" style={{ transform: 'scale(0.75)', padding: '0.3rem' }}><MessageSquare size={14} /></button>
-        <button className="icon-btn hover-lift" style={{ transform: 'scale(0.75)', padding: '0.3rem' }}><Video size={14} /></button>
-      </div>
-    </div>
   );
 }
