@@ -882,25 +882,30 @@ button {
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(4px);
-    z-index: 1998;
+    z-index: 9998 !important;
   }
 
   .dashboard-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 280px;
-    margin: 0;
-    border-radius: 0 24px 24px 0;
-    z-index: 1999;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 280px !important;
+    margin: 0 !important;
+    border-radius: 0 24px 24px 0 !important;
+    z-index: 99999 !important;
     transform: translateX(-105%);
-    background: var(--color-bg-surface, #F5EFEB);
-    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.2);
+    background: var(--color-bg-surface, #F5EFEB) !important;
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .dashboard-sidebar:hover {
+    z-index: 99999 !important;
   }
 
   .dashboard-sidebar.mobile-open {
-    transform: translateX(0);
+    transform: translateX(0) !important;
+    z-index: 99999 !important;
   }
 
   .dashboard-main {
