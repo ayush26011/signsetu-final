@@ -12,6 +12,18 @@ import powerVideo from "../assets/videos/power.mp4";
 import happyVideo from "../assets/videos/happy.mp4";
 import workVideo from "../assets/videos/work.mp4";
 
+// 10 Dedicated Indian Sign Language Clips
+import aaoVideo from "../assets/videos/aao.mp4";
+import gharVideo from "../assets/videos/ghar.mp4";
+import maafVideo from "../assets/videos/maaf.mp4";
+import dhanyawadVideo from "../assets/videos/dhanyawad.mp4";
+import jaoVideo from "../assets/videos/jao.mp4";
+import kaamVideo from "../assets/videos/kaam.mp4";
+import tagdaVideo from "../assets/videos/tagda.mp4";
+import nachoVideo from "../assets/videos/nacho.mp4";
+import ladkiVideo from "../assets/videos/ladki.mp4";
+import shubhPrabhatVideo from "../assets/videos/shubhprabhat.mp4";
+
 // Direct animated avatar video assets
 export const baseSignVideos = {
     "good morning": goodMorning,
@@ -26,10 +38,20 @@ export const baseSignVideos = {
     "thank you": thankyouVideo,
     "power": powerVideo,
     "happy": happyVideo,
-    "work": workVideo
+    "work": workVideo,
+    "aao": aaoVideo,
+    "ghar": gharVideo,
+    "maaf": maafVideo,
+    "dhanyawad": dhanyawadVideo,
+    "jao": jaoVideo,
+    "kaam": kaamVideo,
+    "tagda": tagdaVideo,
+    "nacho": nachoVideo,
+    "ladki": ladkiVideo,
+    "shubh prabhat": shubhPrabhatVideo
 };
 
-// Comprehensive 50+ Vocabulary Dictionary with Natural Expressions and Multi-Language Synonyms
+// Comprehensive 60+ Vocabulary Dictionary with Natural Expressions and Multi-Language Synonyms
 export const signVideos = {
     // 1. Namaste & Indian Greetings
     "namaste": namasteVideo,
@@ -52,41 +74,53 @@ export const signVideos = {
     "come to my home": helloComeHome,
     "visit my home": helloComeHome,
     "welcome home": helloComeHome,
-    "aao ghar": helloComeHome,
-    "ghar aao": helloComeHome,
 
-    // 3. Good Morning & Waking Up
+    // 3. Indian Specific: Aao & Ghar
+    "aao": aaoVideo,
+    "aaiye": aaoVideo,
+    "come": aaoVideo,
+    "please come": aaoVideo,
+    "ghar": gharVideo,
+    "home": gharVideo,
+    "house": gharVideo,
+    "apna ghar": gharVideo,
+    "ghar aao": aaoVideo,
+    "aao ghar": aaoVideo,
+
+    // 4. Good Morning & Shubh Prabhat
     "good morning": goodMorning,
     "morning": goodMorning,
-    "subah bakhair": goodMorning,
-    "shubh prabhat": goodMorning,
+    "subah bakhair": shubhPrabhatVideo,
+    "shubh prabhat": shubhPrabhatVideo,
     "good day": goodMorning,
     "wake up": goodMorning,
-    "early morning": goodMorning,
+    "early morning": shubhPrabhatVideo,
 
-    // 4. Thank You & Appreciation
+    // 5. Thank You & Dhanyawad / Shukriya
     "thank you": thankyouVideo,
     "thankyou": thankyouVideo,
     "thanks": thankyouVideo,
     "many thanks": thankyouVideo,
-    "dhanyawad": thankyouVideo,
-    "shukriya": thankyouVideo,
-    "gratitude": thankyouVideo,
+    "dhanyawad": dhanyawadVideo,
+    "shukriya": dhanyawadVideo,
+    "gratitude": dhanyawadVideo,
     "appreciate it": thankyouVideo,
+    "bahut shukriya": dhanyawadVideo,
 
-    // 5. Sorry, Apology & Regret
+    // 6. Sorry, Maaf & Kripya
     "sorry": sorry,
     "apologies": sorry,
     "i am sorry": sorry,
     "im sorry": sorry,
-    "forgive me": sorry,
+    "forgive me": maafVideo,
     "my mistake": sorry,
     "excuse me": sorry,
-    "maaf karna": sorry,
-    "maafi": sorry,
+    "maaf karna": maafVideo,
+    "maaf": maafVideo,
+    "maafi": maafVideo,
     "pardon": sorry,
 
-    // 6. Work, Office & Job
+    // 7. Work, Job & Kaam
     "work": workVideo,
     "working": workVideo,
     "job": workVideo,
@@ -95,12 +129,21 @@ export const signVideos = {
     "going to work": goToWork,
     "leave for work": goToWork,
     "duty": workVideo,
-    "kaam": workVideo,
-    "kaam par jao": goToWork,
+    "kaam": kaamVideo,
+    "kaam par jao": kaamVideo,
+    "apna kaam": kaamVideo,
     "business": workVideo,
     "shift": workVideo,
 
-    // 7. Power, Strength & Fitness
+    // 8. Jao (Go / Leave)
+    "jao": jaoVideo,
+    "go": jaoVideo,
+    "chalo": jaoVideo,
+    "niklo": jaoVideo,
+    "chaliye": jaoVideo,
+    "rukna mat": jaoVideo,
+
+    // 9. Power, Strength & Tagda
     "power": powerVideo,
     "powerful": powerVideo,
     "strong": strongMan,
@@ -109,48 +152,57 @@ export const signVideos = {
     "muscles": powerVideo,
     "fitness": powerVideo,
     "gym": powerVideo,
-    "tough": powerVideo,
-    "tagda": powerVideo,
-    "taqatwar": powerVideo,
-    "majboot": powerVideo,
+    "tough": tagdaVideo,
+    "tagda": tagdaVideo,
+    "taqatwar": tagdaVideo,
+    "majboot": tagdaVideo,
     "energy": powerVideo,
 
-    // 8. Happy, Joy & Celebration
+    // 10. Nacho, Dance & Party
+    "nacho": nachoVideo,
+    "naach": nachoVideo,
+    "nachiye": nachoVideo,
+    "dance": dancePlease,
+    "dancing": dancePlease,
+    "dance please": dancePlease,
+    "please dance": nachoVideo,
+    "party": nachoVideo,
+    "music dance": dancePlease,
+    "happy dance": nachoVideo,
+
+    // 11. Happy, Joy & Khush
     "happy": happyVideo,
     "happiness": happyVideo,
     "joy": happyVideo,
     "excited": happyVideo,
     "khush": happyVideo,
+    "khushi": happyVideo,
     "celebrate": happyVideo,
     "celebration": happyVideo,
-    "party": happyVideo,
-    "dance": dancePlease,
-    "dancing": dancePlease,
-    "dance please": dancePlease,
-    "please dance": dancePlease,
-    "nacho": dancePlease,
-    "naach": dancePlease,
-    "music dance": dancePlease,
-    "happy dance": dancePlease,
 
-    // 9. Woman, Lady & Family
+    // 12. Woman, Lady, Ladki & Mahila
     "woman": woman,
     "women": woman,
     "lady": woman,
     "female": woman,
-    "girl": woman,
+    "girl": ladkiVideo,
+    "ladki": ladkiVideo,
+    "kanya": ladkiVideo,
     "aurat": woman,
     "mahila": woman,
-    "ladki": woman,
-    "sister": woman,
+    "sister": ladkiVideo,
     "mother": woman
 };
 
 // Categorized vocabulary for the UI suggested filters
 export const signCategories = [
     {
-        category: "Greetings & Polite",
-        items: ["namaste", "hello", "good morning", "thank you", "sorry", "welcome"]
+        category: "Indian Greetings",
+        items: ["namaste", "pranam", "shubh prabhat", "dhanyawad", "shukriya", "swagatam"]
+    },
+    {
+        category: "Daily Hindi Signs",
+        items: ["aao", "ghar", "jao", "kaam", "maaf", "tagda", "nacho", "ladki"]
     },
     {
         category: "Daily Life & Work",
@@ -159,9 +211,5 @@ export const signCategories = [
     {
         category: "Emotions & Energy",
         items: ["happy", "dance please", "power", "strong man", "celebrate"]
-    },
-    {
-        category: "People & Relations",
-        items: ["woman", "lady", "girl", "strong man"]
     }
 ];

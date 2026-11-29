@@ -105,11 +105,11 @@ const AvatarTranslation = () => {
         }
     }, [currentVideo]);
 
-    // All available quick-tap phrases for pills
+    // All available quick-tap phrases for Indian and daily signs
     const allPhrases = [
-        "namaste", "hello", "thank you", "good morning", "sorry",
-        "power", "work", "office", "happy", "dance please", "woman",
-        "welcome", "strong man", "go to work", "shukriya"
+        "namaste", "dhanyawad", "shubh prabhat", "shukriya", "aao",
+        "ghar", "maaf", "kaam", "jao", "tagda", "nacho", "ladki",
+        "hello", "thank you", "good morning", "sorry", "work", "power", "happy"
     ];
 
     return (
