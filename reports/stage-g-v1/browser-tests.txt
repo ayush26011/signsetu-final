@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "results": [
+    "Initial render does not acquire camera",
+    "Real React mount + software video capture + multipart upload + acceptance rendering + duplicate speech prevention + one in-flight request",
+    "Clear/reset synchronizes backend fixture and replaces session",
+    "Stop releases all software camera tracks",
+    "Permission denied rendered as understandable error",
+    "Network failure stops camera and renders error",
+    "Expired session stops detection and offers restart",
+    "React route unmount releases camera and navigation remains functional"
+  ]
+}

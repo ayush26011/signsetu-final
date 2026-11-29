@@ -1,0 +1,281 @@
+{
+  "mediapipe_version": "0.10.9",
+  "config": {
+    "static_image_mode": true,
+    "max_num_hands": 1,
+    "min_detection_confidence": 0.75,
+    "min_tracking_confidence": 0.75
+  },
+  "initialization_succeeded": true,
+  "init_ms": 685.2303750000007,
+  "frames": [
+    {
+      "index": 0,
+      "jpeg_bytes": 3914,
+      "png_bytes": 96054,
+      "encoding": "JPEG / PNG control",
+      "jpeg_magic": "ffd8",
+      "decoded_shape": [
+        480,
+        640,
+        3
+      ],
+      "dtype": "uint8",
+      "decode_success": true,
+      "decoder_order": "BGR",
+      "mediapipe_order": "RGB",
+      "browser_raw_rgb_hash_matches_lossless_decode": true,
+      "jpeg_hash_matches_browser_upload": true,
+      "browser": {
+        "width": 640,
+        "height": 480,
+        "mime": "image/jpeg",
+        "channels": 4,
+        "canvas_order": "RGBA",
+        "preview_css_mirrored": true,
+        "canvas_mirrored": false
+      },
+      "brightness": {
+        "mean_gray": 1.627802734375,
+        "std_gray": 2.2441332199766886,
+        "dark_fraction_below_20": 0.9999967447916667,
+        "bright_fraction_above_235": 0,
+        "laplacian_variance": 0.43877604149712474
+      },
+      "rgb_channel_means": [
+        1.4911360677083334,
+        1.7624348958333333,
+        1.015400390625
+      ],
+      "jpeg_vs_lossless_mean_absolute_error": 0.2772211371527778,
+      "live_response": {
+        "http": 200,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "AWAITING_NEUTRAL",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      "variants": {
+        "production_jpeg_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 98.84829199999956
+        },
+        "lossless_png_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 453.2640419999998
+        },
+        "jpeg_unmirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 55.83333299999982
+        },
+        "wrong_bgr_negative_control": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 54.63029199999969
+        },
+        "stage_c_tracking_mode_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 87.10079200000021
+        }
+      }
+    },
+    {
+      "index": 1,
+      "jpeg_bytes": 34312,
+      "png_bytes": 530461,
+      "encoding": "JPEG / PNG control",
+      "jpeg_magic": "ffd8",
+      "decoded_shape": [
+        480,
+        640,
+        3
+      ],
+      "dtype": "uint8",
+      "decode_success": true,
+      "decoder_order": "BGR",
+      "mediapipe_order": "RGB",
+      "browser_raw_rgb_hash_matches_lossless_decode": true,
+      "jpeg_hash_matches_browser_upload": true,
+      "browser": {
+        "width": 640,
+        "height": 480,
+        "mime": "image/jpeg",
+        "channels": 4,
+        "canvas_order": "RGBA",
+        "preview_css_mirrored": true,
+        "canvas_mirrored": false
+      },
+      "brightness": {
+        "mean_gray": 114.186787109375,
+        "std_gray": 73.00473427875916,
+        "dark_fraction_below_20": 0.029541015625,
+        "bright_fraction_above_235": 0.000537109375,
+        "laplacian_variance": 271.829915058348
+      },
+      "rgb_channel_means": [
+        118.96343424479167,
+        113.02221028645833,
+        107.56069986979166
+      ],
+      "jpeg_vs_lossless_mean_absolute_error": 1.9477962239583333,
+      "live_response": {
+        "http": 200,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "AWAITING_NEUTRAL",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      "variants": {
+        "production_jpeg_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 53.30320799999999
+        },
+        "lossless_png_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 67.2970829999997
+        },
+        "jpeg_unmirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 50.86066700000025
+        },
+        "wrong_bgr_negative_control": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 57.756166000000775
+        },
+        "stage_c_tracking_mode_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 45.41458299999945
+        }
+      }
+    },
+    {
+      "index": 2,
+      "jpeg_bytes": 34532,
+      "png_bytes": 481901,
+      "encoding": "JPEG / PNG control",
+      "jpeg_magic": "ffd8",
+      "decoded_shape": [
+        480,
+        640,
+        3
+      ],
+      "dtype": "uint8",
+      "decode_success": true,
+      "decoder_order": "BGR",
+      "mediapipe_order": "RGB",
+      "browser_raw_rgb_hash_matches_lossless_decode": true,
+      "jpeg_hash_matches_browser_upload": true,
+      "browser": {
+        "width": 640,
+        "height": 480,
+        "mime": "image/jpeg",
+        "channels": 4,
+        "canvas_order": "RGBA",
+        "preview_css_mirrored": true,
+        "canvas_mirrored": false
+      },
+      "brightness": {
+        "mean_gray": 114.62475260416667,
+        "std_gray": 72.98262843083396,
+        "dark_fraction_below_20": 0.0342578125,
+        "bright_fraction_above_235": 0.0004915364583333333,
+        "laplacian_variance": 243.36514252382918
+      },
+      "rgb_channel_means": [
+        122.46561197916667,
+        112.84849934895833,
+        103.05611653645833
+      ],
+      "jpeg_vs_lossless_mean_absolute_error": 1.9213411458333334,
+      "live_response": {
+        "http": 200,
+        "body": {
+          "confidence": 0,
+          "error": null,
+          "error_code": null,
+          "label": null,
+          "prediction": "No Hand",
+          "recognition": {
+            "accepted_label": null,
+            "cooldown_remaining_seconds": 0,
+            "event_id": 0,
+            "history": [],
+            "last_accepted_label": null,
+            "reason": "NEUTRAL_RESET",
+            "stable_label": null,
+            "state": "IDLE"
+          },
+          "status": "NO_HAND"
+        }
+      },
+      "variants": {
+        "production_jpeg_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 38.161332999999686
+        },
+        "lossless_png_mirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 39.2660419999995
+        },
+        "jpeg_unmirrored_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 73.39083400000135
+        },
+        "wrong_bgr_negative_control": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 40.12245799999903
+        },
+        "stage_c_tracking_mode_rgb": {
+          "hands": 0,
+          "landmark_counts": [],
+          "processing_ms": 37.84670800000001
+        }
+      }
+    }
+  ],
+  "images_saved": false,
+  "ui": "No hand detected · No hand · IDLE",
+  "camera_tracks_released": true,
+  "reference": "User asked to show an open hand; visual content must be checked before declaring hand present."
+}

@@ -1,0 +1,22 @@
+{
+  "health": {
+    "camera": {
+      "mode": "browser_upload",
+      "server_camera": false
+    },
+    "confidence_threshold": 0.8,
+    "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+    "error": null,
+    "feature_count": 42,
+    "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+    "model": "production_random_forest",
+    "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+    "status": "ok"
+  },
+  "sentence": {
+    "sentence": ""
+  },
+  "delete_status": 200,
+  "isolated_test_process": true,
+  "port": 53710
+}

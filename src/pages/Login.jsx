@@ -6,6 +6,8 @@ import Footer from '../components/layout/Footer';
 import { useUser } from '../context/UserContext';
 import { useNotification } from '../context/NotificationContext';
 
+const AUTH_API_BASE = (import.meta.env.VITE_AUTH_API_URL || (import.meta.env.DEV ? 'http://localhost:5001' : '')).replace(/\/$/, '');
+
 export default function Login() {
 
   const [showPassword, setShowPassword] = useState(false);
@@ -60,7 +62,7 @@ export default function Login() {
     try {
       if (!isLogin) {
         // Signup request
-        const response = await fetch('http://localhost:5001/api/auth/signup', {
+        const response = await fetch(`${AUTH_API_BASE}/api/auth/signup`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -85,7 +87,7 @@ export default function Login() {
         setFormData((prev) => ({ ...prev, password: '' }));
       } else {
         // Login request
-        const response = await fetch('http://localhost:5001/api/auth/login', {
+        const response = await fetch(`${AUTH_API_BASE}/api/auth/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -1,0 +1,119 @@
+{
+  "application_fixes": [],
+  "backup_manifest": "/Users/ayushtiwari/signsetu-stage-h1-backups/20261128T200624Z/manifest.json",
+  "backup_manifest_sha256": "48662ca2485093c81fa2a4bbdd99d1cb8b4ea3868222efcf1afccc0340546497",
+  "backup_verified": true,
+  "camera_images_written_to_files": false,
+  "complete": false,
+  "controlled_diagnostics": {
+    "completed_frames": 3,
+    "metrics": "diagnostic-trial-1.json",
+    "pending_frames": 0,
+    "pending_reason": "Additional camera capture not required to establish that signs can be accepted; user supplied direct visual evidence."
+  },
+  "deployed": false,
+  "evidence_update_backup_manifest": "/Users/ayushtiwari/signsetu-stage-h1-backups/screenshot-evidence-20261129T052303Z/manifest.json",
+  "models_trained": false,
+  "modified_existing_files": [],
+  "new_files": [
+    "tests/diagnose-frame-h1.py",
+    "tests/capture-diagnostic-h1.mjs",
+    "tests/pipeline-h1.py",
+    "reports/stage-h1-v1/STAGE_H1_REPORT.md",
+    "reports/stage-h1-v1/verification.json",
+    "reports/stage-h1-v1/diagnostic-trial-1.json",
+    "reports/stage-h1-v1/diagnostic-frames.json",
+    "reports/stage-h1-v1/pipeline-tests.txt"
+  ],
+  "per_label_recognition": {
+    "fuck off": "NOT_TESTED; requires confirmed hand detection and known gesture demonstration",
+    "hello": "User-supplied screenshot shows accepted output in sentence/history; pose correctness and acceptance confidence not independently measured.",
+    "help": "User-supplied screenshot shows accepted output in sentence/history; pose correctness and acceptance confidence not independently measured.",
+    "namaste": "User-supplied screenshot shows accepted output in sentence/history; pose correctness and acceptance confidence not independently measured.",
+    "ok": "User-supplied screenshot shows accepted output in sentence/history; pose correctness and acceptance confidence not independently measured.",
+    "thankyou": "NOT_TESTED; requires confirmed hand detection and known gesture demonstration"
+  },
+  "pipeline_evidence": {
+    "all_control_variants_hands": 0,
+    "decode_success": true,
+    "jpeg_bytes_match_browser": true,
+    "lossless_browser_rgb_hash_parity": true,
+    "mediapipe_initialization": true
+  },
+  "production_artifacts": {
+    "label_encoder.pkl": {
+      "after": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "before": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "unchanged": true
+    },
+    "sign_data.csv": {
+      "after": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "before": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "unchanged": true
+    },
+    "sign_model.pkl": {
+      "after": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "before": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "unchanged": true
+    }
+  },
+  "remaining_blockers": [
+    "Screenshot does not verify thankyou or fuck off acceptance.",
+    "Pose-to-label correctness, acceptance confidence and deliberate repeat/neutral timing not independently measured.",
+    "Audible speech not verified."
+  ],
+  "repositories": [
+    {
+      "git_after": " M src/pages/LiveDetection.jsx\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n?? verify_stage_h.py\n",
+      "git_before": " M src/pages/LiveDetection.jsx\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n?? verify_stage_h.py\n",
+      "original_files_modified": [],
+      "original_files_verified": 134,
+      "root": "/Users/ayushtiwari/signsetufrontend/signsetu-final"
+    },
+    {
+      "git_after": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "git_before": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "original_files_modified": [],
+      "original_files_verified": 91,
+      "root": "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset"
+    },
+    {
+      "git_after": " M README.md\n M app.py\n?? .agent/\n",
+      "git_before": " M README.md\n M app.py\n?? .agent/\n",
+      "original_files_modified": [],
+      "original_files_verified": 35,
+      "root": "/Users/ayushtiwari/signsetudataset/signsetu-dataset-final"
+    }
+  ],
+  "root_cause": "No universal hand-detection defect established. Earlier NO_HAND observations apply to sampled diagnostic frames; user screenshot demonstrates accepted output for four labels. Initial underexposure was observed in one diagnostic frame only.",
+  "servers": "  PID STARTED                      COMMAND\n61709 Sun Nov 29 00:54:28 2026     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -u app.py\n27581 Sat Nov 28 22:46:22 2026     node /Users/ayushtiwari/signsetufrontend/signsetu-final/node_modules/.bin/vite\n",
+  "servers_restarted": false,
+  "stage": "H.1",
+  "status": "USER_LIVE_EVIDENCE_ACCEPTED_OUTPUT_FOR_FOUR_LABELS",
+  "tests": {
+    "executed": 6,
+    "failed": 0,
+    "passed": 6,
+    "scope": "software transformations/error provenance; not hand recognition accuracy"
+  },
+  "thresholds_changed": false,
+  "training_samples_collected": false,
+  "transient_preview_inspected": true,
+  "user_supplied_live_evidence": {
+    "audible_speech_verified": false,
+    "confidence_values_visible": false,
+    "current_frame_status": "NO_HAND / IDLE",
+    "distinct_labels": [
+      "ok",
+      "hello",
+      "help",
+      "namaste"
+    ],
+    "duplicate_transition_correctness_verified": false,
+    "history_accumulation_visible": true,
+    "independently_instrumented_by_agent": false,
+    "last_accepted_label": "namaste",
+    "sentence": "ok hello hello help hello namaste",
+    "source": "Screenshot supplied in conversation, 2026-11-29"
+  }
+}

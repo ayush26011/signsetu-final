@@ -1,0 +1,171 @@
+{
+  "scope": "Direct pinned requirements only; transitive advisory coverage incomplete",
+  "packages": [
+    {
+      "package": "flask",
+      "version": "3.1.3",
+      "source": "https://pypi.org/pypi/flask/3.1.3/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "blinker>=1.9.0",
+        "click>=8.1.3",
+        "importlib-metadata>=3.6.0; python_version < \"3.10\"",
+        "itsdangerous>=2.2.0",
+        "jinja2>=3.1.2",
+        "markupsafe>=2.1.1",
+        "werkzeug>=3.1.0",
+        "asgiref>=3.2; extra == \"async\"",
+        "python-dotenv; extra == \"dotenv\""
+      ],
+      "status": "queried"
+    },
+    {
+      "package": "flask-cors",
+      "version": "6.0.2",
+      "source": "https://pypi.org/pypi/flask-cors/6.0.2/json",
+      "vulnerabilities": [],
+      "requires_python": "<4.0,>=3.9",
+      "requires_dist": [
+        "flask>=0.9",
+        "Werkzeug>=0.7"
+      ],
+      "status": "queried"
+    },
+    {
+      "package": "numpy",
+      "version": "2.0.2",
+      "source": "https://pypi.org/pypi/numpy/2.0.2/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.9",
+      "requires_dist": null,
+      "status": "queried"
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "4.12.0.88",
+      "source": "https://pypi.org/pypi/opencv-python-headless/4.12.0.88/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.6",
+      "requires_dist": [
+        "numpy<2.0; python_version < \"3.9\"",
+        "numpy<2.3.0,>=2; python_version >= \"3.9\""
+      ],
+      "status": "queried"
+    },
+    {
+      "package": "mediapipe",
+      "version": "0.10.9",
+      "source": "https://pypi.org/pypi/mediapipe/0.10.9/json",
+      "vulnerabilities": [],
+      "requires_python": "",
+      "requires_dist": [
+        "absl-py",
+        "attrs >=19.1.0",
+        "flatbuffers >=2.0",
+        "matplotlib",
+        "numpy",
+        "opencv-contrib-python",
+        "protobuf <4,>=3.11",
+        "sounddevice >=0.4.4"
+      ],
+      "status": "queried"
+    },
+    {
+      "package": "scikit-learn",
+      "version": "1.6.1",
+      "source": "https://pypi.org/pypi/scikit-learn/1.6.1/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "numpy>=1.19.5",
+        "scipy>=1.6.0",
+        "joblib>=1.2.0",
+        "threadpoolctl>=3.1.0",
+        "numpy>=1.19.5; extra == \"build\"",
+        "scipy>=1.6.0; extra == \"build\"",
+        "cython>=3.0.10; extra == \"build\"",
+        "meson-python>=0.16.0; extra == \"build\"",
+        "numpy>=1.19.5; extra == \"install\"",
+        "scipy>=1.6.0; extra == \"install\"",
+        "joblib>=1.2.0; extra == \"install\"",
+        "threadpoolctl>=3.1.0; extra == \"install\"",
+        "matplotlib>=3.3.4; extra == \"benchmark\"",
+        "pandas>=1.1.5; extra == \"benchmark\"",
+        "memory_profiler>=0.57.0; extra == \"benchmark\"",
+        "matplotlib>=3.3.4; extra == \"docs\"",
+        "scikit-image>=0.17.2; extra == \"docs\"",
+        "pandas>=1.1.5; extra == \"docs\"",
+        "seaborn>=0.9.0; extra == \"docs\"",
+        "memory_profiler>=0.57.0; extra == \"docs\"",
+        "sphinx>=7.3.7; extra == \"docs\"",
+        "sphinx-copybutton>=0.5.2; extra == \"docs\"",
+        "sphinx-gallery>=0.17.1; extra == \"docs\"",
+        "numpydoc>=1.2.0; extra == \"docs\"",
+        "Pillow>=7.1.2; extra == \"docs\"",
+        "pooch>=1.6.0; extra == \"docs\"",
+        "sphinx-prompt>=1.4.0; extra == \"docs\"",
+        "sphinxext-opengraph>=0.9.1; extra == \"docs\"",
+        "plotly>=5.14.0; extra == \"docs\"",
+        "polars>=0.20.30; extra == \"docs\"",
+        "sphinx-design>=0.5.0; extra == \"docs\"",
+        "sphinx-design>=0.6.0; extra == \"docs\"",
+        "sphinxcontrib-sass>=0.3.4; extra == \"docs\"",
+        "pydata-sphinx-theme>=0.15.3; extra == \"docs\"",
+        "sphinx-remove-toctrees>=1.0.0.post1; extra == \"docs\"",
+        "towncrier>=24.8.0; extra == \"docs\"",
+        "matplotlib>=3.3.4; extra == \"examples\"",
+        "scikit-image>=0.17.2; extra == \"examples\"",
+        "pandas>=1.1.5; extra == \"examples\"",
+        "seaborn>=0.9.0; extra == \"examples\"",
+        "pooch>=1.6.0; extra == \"examples\"",
+        "plotly>=5.14.0; extra == \"examples\"",
+        "matplotlib>=3.3.4; extra == \"tests\"",
+        "scikit-image>=0.17.2; extra == \"tests\"",
+        "pandas>=1.1.5; extra == \"tests\"",
+        "pytest>=7.1.2; extra == \"tests\"",
+        "pytest-cov>=2.9.0; extra == \"tests\"",
+        "ruff>=0.5.1; extra == \"tests\"",
+        "black>=24.3.0; extra == \"tests\"",
+        "mypy>=1.9; extra == \"tests\"",
+        "pyamg>=4.0.0; extra == \"tests\"",
+        "polars>=0.20.30; extra == \"tests\"",
+        "pyarrow>=12.0.0; extra == \"tests\"",
+        "numpydoc>=1.2.0; extra == \"tests\"",
+        "pooch>=1.6.0; extra == \"tests\"",
+        "conda-lock==2.5.6; extra == \"maintenance\""
+      ],
+      "status": "queried"
+    },
+    {
+      "package": "joblib",
+      "version": "1.5.3",
+      "source": "https://pypi.org/pypi/joblib/1.5.3/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.9",
+      "requires_dist": null,
+      "status": "queried"
+    },
+    {
+      "package": "gunicorn",
+      "version": "23.0.0",
+      "source": "https://pypi.org/pypi/gunicorn/23.0.0/json",
+      "vulnerabilities": [],
+      "requires_python": ">=3.7",
+      "requires_dist": [
+        "packaging",
+        "importlib-metadata; python_version < \"3.8\"",
+        "eventlet!=0.36.0,>=0.24.1; extra == \"eventlet\"",
+        "gevent>=1.4.0; extra == \"gevent\"",
+        "setproctitle; extra == \"setproctitle\"",
+        "gevent; extra == \"testing\"",
+        "eventlet; extra == \"testing\"",
+        "coverage; extra == \"testing\"",
+        "pytest; extra == \"testing\"",
+        "pytest-cov; extra == \"testing\"",
+        "tornado>=0.2; extra == \"tornado\""
+      ],
+      "status": "queried"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "backup_manifest": "/Users/ayushtiwari/signsetu-stage-h-backups/20261128T193700Z/manifest.json",
+  "backup_manifest_sha256": "378cb31a3a7dc2b44b1e827bd898356a416e5a8f43a20430efc5bb4d559544b0",
+  "backup_verified": true,
+  "blockers": [
+    "All six known-gesture acceptance trials lack labeled demonstrations.",
+    "Full accepted-sign to sentence to audible speech is not verified with physical gestures.",
+    "Actual no-hand upload rate ~5.67 FPS below target; historical multi-second hand/startup latency remains incompletely attributed.",
+    "Production deployment configuration, multiworker state and pre-existing global lint issues remain unresolved."
+  ],
+  "complete_physical_supported_sign_workflow_verified": false,
+  "created_files": [
+    "reports/stage-h-v1/STAGE_H_REPORT.md",
+    "reports/stage-h-v1/additional-tests.log",
+    "reports/stage-h-v1/backend-tests.log",
+    "reports/stage-h-v1/browser-tests.json",
+    "reports/stage-h-v1/build.log",
+    "reports/stage-h-v1/frontend-tests.log",
+    "reports/stage-h-v1/http-tests.json",
+    "reports/stage-h-v1/http.log",
+    "reports/stage-h-v1/lint-all.json",
+    "reports/stage-h-v1/lint-targeted.log",
+    "reports/stage-h-v1/live-browser.json",
+    "reports/stage-h-v1/mocked-browser.log",
+    "reports/stage-h-v1/mocked-desktop.png",
+    "reports/stage-h-v1/native-browser.log",
+    "reports/stage-h-v1/native-speech.json",
+    "reports/stage-h-v1/native-speech.log",
+    "reports/stage-h-v1/profile.json",
+    "reports/stage-h-v1/profile.log",
+    "reports/stage-h-v1/verification.json",
+    "tests/browser-stage-h-mocked.mjs",
+    "tests/http-stage-h.py",
+    "tests/live-stage-h.mjs",
+    "tests/profile-stage-h.py",
+    "tests/speech-stage-h.mjs",
+    "tests/validation-stage-h.test.mjs",
+    "verify_stage_h.py"
+  ],
+  "dataset": {
+    "classes": 6,
+    "feature_count": 42,
+    "rows": 94,
+    "schema": "signsetu.landmarks.xy-wrist.v1"
+  },
+  "date_local": "2026-11-29 Asia/Kolkata",
+  "deployed": false,
+  "deployment_ready": false,
+  "model_promoted": false,
+  "models_trained": false,
+  "modified_existing_files": [],
+  "per_label_observations": [
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 7,
+      "ground_truth_available": false,
+      "label": "fuck off",
+      "recognition_correctness": "NOT_TESTED"
+    },
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 32,
+      "ground_truth_available": false,
+      "label": "hello",
+      "recognition_correctness": "NOT_TESTED"
+    },
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 13,
+      "ground_truth_available": false,
+      "label": "help",
+      "recognition_correctness": "NOT_TESTED"
+    },
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 19,
+      "ground_truth_available": false,
+      "label": "namaste",
+      "recognition_correctness": "NOT_TESTED"
+    },
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 6,
+      "ground_truth_available": false,
+      "label": "ok",
+      "recognition_correctness": "NOT_TESTED"
+    },
+    {
+      "accuracy": null,
+      "controlled_demonstrations": 0,
+      "current_live_accepted_events": 0,
+      "current_live_raw_predictions": 0,
+      "existing_dataset_samples": 17,
+      "ground_truth_available": false,
+      "label": "thankyou",
+      "recognition_correctness": "NOT_TESTED"
+    }
+  ],
+  "performance": {
+    "acceptance_latency_reason": "No verified supported sign accepted",
+    "browser_capture_draw_ms": {
+      "max": 36.900000002235174,
+      "mean": 2.804761905223131,
+      "median": 0.8000000007450581,
+      "min": 0.3999999985098839,
+      "n": 21
+    },
+    "browser_jpeg_encode_ms": {
+      "max": 200,
+      "mean": 57.475,
+      "median": 36.15000000037253,
+      "min": 4.5,
+      "n": 20
+    },
+    "effective_upload_fps": 5.674521398917592,
+    "isolated_profile": "profile.json",
+    "live_api_response_header_ms": {
+      "max": 340.0999999977648,
+      "mean": 90.64000000040978,
+      "median": 49.55000000074506,
+      "min": 28.100000001490116,
+      "n": 20
+    },
+    "long_duration_memory_leak_test": false,
+    "resource_snapshots": [
+      {
+        "phase": "before_native",
+        "ps": "  PID  %CPU    RSS  ELAPSED COMMAND\n61709   0.0  75536    14:49 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -u app.py\n27581  10.7  86464 02:22:55 node /Users/ayushtiwari/signsetufrontend/signsetu-final/node_modules/.bin/vite\n"
+      },
+      {
+        "phase": "after_native_stop",
+        "ps": "  PID  %CPU    RSS  ELAPSED COMMAND\n61709  22.4 125584    14:54 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -u app.py\n27581   0.0  82272 02:23:00 node /Users/ayushtiwari/signsetufrontend/signsetu-final/node_modules/.bin/vite\n"
+      }
+    ],
+    "total_supported_sign_acceptance_latency_ms": null
+  },
+  "physical_camera": {
+    "frames_saved": false,
+    "ground_truth": "No labeled supported gesture demonstrated",
+    "manual_permission_prompt_verified": false,
+    "preview": {
+      "hasStream": true,
+      "height": 480,
+      "readyState": 4,
+      "width": 640
+    },
+    "requests": 20,
+    "source": "native getUserMedia; browser grant, no fake device",
+    "statuses": {
+      "NO_HAND": 20
+    },
+    "successful": 20,
+    "tracks_released": true,
+    "unexpected_failure_rate": 0.0
+  },
+  "production_artifacts": {
+    "label_encoder.pkl": {
+      "after": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "before": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "unchanged": true
+    },
+    "sign_data.csv": {
+      "after": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "before": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "unchanged": true
+    },
+    "sign_model.pkl": {
+      "after": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "before": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "unchanged": true
+    }
+  },
+  "real_network_recovery": {
+    "offlineStopped": true,
+    "recovered": true,
+    "tracksReleased": true
+  },
+  "report_sha256": "61f39fd60882f16fee84d0d2e3e263fdba87e58a87c51212048481a02bdafd85",
+  "repositories": [
+    {
+      "git_after": " M src/pages/LiveDetection.jsx\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n?? verify_stage_h.py\n",
+      "git_before": " M src/pages/LiveDetection.jsx\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n",
+      "modified_original_files": [],
+      "original_files_verified": 118,
+      "root": "/Users/ayushtiwari/signsetufrontend/signsetu-final"
+    },
+    {
+      "git_after": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "git_before": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "modified_original_files": [],
+      "original_files_verified": 91,
+      "root": "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset"
+    },
+    {
+      "git_after": " M README.md\n M app.py\n?? .agent/\n",
+      "git_before": " M README.md\n M app.py\n?? .agent/\n",
+      "modified_original_files": [],
+      "original_files_verified": 35,
+      "root": "/Users/ayushtiwari/signsetudataset/signsetu-dataset-final"
+    }
+  ],
+  "server_processes": "  PID STARTED                       %CPU    RSS COMMAND\n61709 Sun Nov 29 00:54:28 2026       0.0 127216 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -u app.py\n27581 Sat Nov 28 22:46:22 2026       0.5  56944 node /Users/ayushtiwari/signsetufrontend/signsetu-final/node_modules/.bin/vite\n",
+  "servers_restarted": false,
+  "speech": {
+    "accepted_event_deduplication": "mocked React/controller tests passed",
+    "actual_accepted_sign_to_audible_output_verified": false,
+    "human_audibility_confirmed": false,
+    "initial_programmatic_probe": {
+      "error": "not-allowed",
+      "events": [],
+      "supported": true,
+      "voices": 199
+    },
+    "native_diagnostic": {
+      "activation": {
+        "active": true,
+        "previouslyActive": true
+      },
+      "camera_opened": false,
+      "diagnostic_utterance": "hello",
+      "human_audibility_confirmed": false,
+      "recognized_gesture": false,
+      "speech": {
+        "events": [
+          "start",
+          "end"
+        ],
+        "voices": 199
+      }
+    }
+  },
+  "stage": "H",
+  "status": "VALIDATION_REPORTED_WITH_BLOCKERS",
+  "tests": {
+    "additional_h_automated": {
+      "failed": 0,
+      "passed": 1
+    },
+    "backend_automated": {
+      "failed": 0,
+      "passed": 75,
+      "stages": {
+        "B": 13,
+        "C": 11,
+        "E": 21,
+        "F": 30
+      }
+    },
+    "build": "passed with existing large-bundle warnings",
+    "frontend_automated_regressions": {
+      "failed": 0,
+      "passed": 28
+    },
+    "live_http": {
+      "failed": 0,
+      "passed": 23
+    },
+    "mocked_browser_scenarios": {
+      "failed": 0,
+      "passed": 8
+    },
+    "repository_lint": {
+      "by_rule": {
+        "no-undef": 27,
+        "no-unused-vars": 42,
+        "react-hooks/purity": 5,
+        "react-hooks/set-state-in-effect": 3,
+        "react-refresh/only-export-components": 2
+      },
+      "errors": 79,
+      "status": "failed on pre-existing issues"
+    },
+    "skipped": [
+      {
+        "count": 12,
+        "reason": "Training in setup/experiment forbidden; frozen artifact integrity checked instead.",
+        "stage": "D"
+      }
+    ],
+    "targeted_lint": "passed"
+  },
+  "threshold_changed": false,
+  "training_samples_collected": false
+}

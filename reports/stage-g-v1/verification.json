@@ -1,0 +1,153 @@
+{
+  "api_base": "VITE_SIGNSETU_API_URL override; development current hostname port 5002; production same origin",
+  "backend_sources_changed": false,
+  "backup_manifest": "/Users/ayushtiwari/signsetu-stage-g-backups/20261128T190801Z/manifest.json",
+  "backup_manifest_sha256": "f83c841a022ab08c19d0aae609a6efd542b283fbb9c8ca5198c16e6d958038f3",
+  "backup_verified": true,
+  "build": "passed; existing large chunk warnings",
+  "created_files": [
+    "reports/stage-g-v1/STAGE_G_REPORT.md",
+    "reports/stage-g-v1/backend-regressions.txt",
+    "reports/stage-g-v1/browser-tests.json",
+    "reports/stage-g-v1/browser-tests.txt",
+    "reports/stage-g-v1/build.txt",
+    "reports/stage-g-v1/frontend-tests.txt",
+    "reports/stage-g-v1/lint-after.txt",
+    "reports/stage-g-v1/lint-before.txt",
+    "reports/stage-g-v1/mocked-desktop.png",
+    "reports/stage-g-v1/targeted-lint.txt",
+    "reports/stage-g-v1/verification.json",
+    "src/detection/api.js",
+    "src/detection/controller.js",
+    "src/detection/useLiveDetection.js",
+    "tests/backend-contract.test.mjs",
+    "tests/backend_contract.py",
+    "tests/browser-detection.mjs",
+    "tests/detection.test.mjs",
+    "verify_stage_g.py"
+  ],
+  "date_local": "2026-11-29 Asia/Kolkata",
+  "dependency_versions_changed": false,
+  "deployed": false,
+  "endpoints": [
+    "GET /health",
+    "POST /sessions",
+    "GET /sessions/current",
+    "POST /predict",
+    "GET /sentence",
+    "POST /clear",
+    "DELETE /sessions/current"
+  ],
+  "limitations": [
+    "Live E/F backend is not activated; requires later controlled restart.",
+    "No physical webcam or real recognition accuracy/FPS test.",
+    "Existing global lint errors and bundle warnings remain.",
+    "Learning page remains outside Live Detection integration scope.",
+    "Session cleanup falls back to backend TTL when network unavailable."
+  ],
+  "models_trained": false,
+  "modified_existing_files": {
+    "src/pages/LiveDetection.jsx": {
+      "after": "bf194d2858066cb275f91df72d4f4b2c2eb331109f64ae66ab7a3c63fefe2ebf",
+      "before": "136185d27097fa5b910deb61d01b8eb06f52897a1370ffd8e54d7dcb879dc998"
+    }
+  },
+  "physical_webcam_verified": false,
+  "production_artifacts": {
+    "label_encoder.pkl": {
+      "after": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "before": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "unchanged": true
+    },
+    "sign_data.csv": {
+      "after": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "before": "7831d10cde966422e1fe3032885f0697b779a3b9bed5f730addde324051e3215",
+      "unchanged": true
+    },
+    "sign_model.pkl": {
+      "after": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "before": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "unchanged": true
+    }
+  },
+  "repositories": [
+    {
+      "git_status_after": " M src/pages/LiveDetection.jsx\n?? reports/\n?? src/detection/\n?? tests/\n?? verify_stage_g.py\n",
+      "git_status_before": "",
+      "original_files_changed": [
+        "src/pages/LiveDetection.jsx"
+      ],
+      "root": "/Users/ayushtiwari/signsetufrontend/signsetu-final",
+      "verified_original_files": 87
+    },
+    {
+      "git_status_after": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "git_status_before": " M app.py\n M collect_data.py\n M train_sign_model.py\n?? .agent/\n?? COLLECTION_STAGE_C.md\n?? DATASET_SCHEMA.md\n?? data/clean/\n?? experiments/\n?? report_stage_d.py\n?? reports/\n?? run_stage_d.py\n?? signsetu_ml/\n?? tests/\n?? validate_collection.py\n?? validate_dataset.py\n?? verify_stage_e.py\n?? verify_stage_f.py\n",
+      "original_files_changed": [],
+      "root": "/Users/ayushtiwari/signsetu_dataset/signsetu-dataset",
+      "verified_original_files": 91
+    },
+    {
+      "git_status_after": " M README.md\n M app.py\n?? .agent/\n",
+      "git_status_before": " M README.md\n M app.py\n?? .agent/\n",
+      "original_files_changed": [],
+      "root": "/Users/ayushtiwari/signsetudataset/signsetu-dataset-final",
+      "verified_original_files": 35
+    }
+  ],
+  "repository_lint": {
+    "after_errors": 79,
+    "before_errors": 81,
+    "status": "fails on pre-existing unrelated issues"
+  },
+  "running_backend_health_http_status": 404,
+  "server_ports": "COMMAND   PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nPython  25295 ayushtiwari    8u  IPv4 0x7821f29b3c091012      0t0  TCP *:5002 (LISTEN)\nnode    27581 ayushtiwari   28u  IPv6 0xcab873f1df901e89      0t0  TCP [::1]:5175 (LISTEN)\n",
+  "server_processes": "  PID STARTED                      COMMAND\n25295 Sat Nov 28 22:42:04 2026     /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python app.py\n27581 Sat Nov 28 22:46:22 2026     node /Users/ayushtiwari/signsetufrontend/signsetu-final/node_modules/.bin/vite\n",
+  "servers_restarted": false,
+  "source_hashes": {
+    "src/detection/api.js": "92344cde3edd90585c1654576ce45b0aaade20e6e767af3c0692676ce5da3354",
+    "src/detection/controller.js": "f50f338488f784fbd8606e85fcf1d6d76d5f9198d42e43d053a36dec7969f1e5",
+    "src/detection/useLiveDetection.js": "abafdd6b998d8b3d5f9352bb680bed94231de32cc540ed5b7960b7f6fdf71848",
+    "tests/backend-contract.test.mjs": "86c0047f2b88d8034ad2ca48b63abd1df224660ed7806d96c108afdda58566ac",
+    "tests/backend_contract.py": "263c89dd4258bafe9be1e1a5b9e55ee489509c93fb77e5dd51507dd208a9a5e8",
+    "tests/browser-detection.mjs": "f11b075fedbe3b9060e0a4af86d6cecbe5886c77bee09bada391fd17f04b9694",
+    "tests/detection.test.mjs": "d0ca15e8a35c90fa1db2a08e470ff270436be6c1086f4bbbf538c26bc03453d6"
+  },
+  "stage": "G",
+  "targeted_lint": "passed",
+  "tests": {
+    "backend_regressions": {
+      "failed": 0,
+      "passed": 75
+    },
+    "existing_frontend_suite": "No test script/suite existed before Stage G",
+    "frontend_api_controller_contract": {
+      "failed": 0,
+      "passed": 25
+    },
+    "react_browser": {
+      "api": "intercepted fixtures; no running Flask predictions",
+      "camera": "software canvas captureStream mock",
+      "passed": 8,
+      "physical_webcam_verified": false,
+      "results": [
+        "Initial render does not acquire camera",
+        "Real React mount + software video capture + multipart upload + acceptance rendering + duplicate speech prevention + one in-flight request",
+        "Clear/reset synchronizes backend fixture and replaces session",
+        "Stop releases all software camera tracks",
+        "Permission denied rendered as understandable error",
+        "Network failure stops camera and renders error",
+        "Expired session stops detection and offers restart",
+        "React route unmount releases camera and navigation remains functional"
+      ]
+    },
+    "stage_d_training_tests": "12 not rerun; model fitting prohibited, frozen artifact hashes checked in backend regression"
+  },
+  "ui_preservation": {
+    "desktop_inspected": "1280x900, mocked camera/API screenshot",
+    "physical_responsive_testing": false,
+    "scanning_animation_exact_match": true,
+    "styles_and_unrelated_files_hash_verified": true
+  },
+  "webcam_samples_collected": false
+}

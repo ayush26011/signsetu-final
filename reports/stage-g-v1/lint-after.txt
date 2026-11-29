@@ -1,0 +1,258 @@
+
+> signsetu-frontend@0.0.0 lint
+> eslint .
+
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/backend/models/User.js
+   1:18  error  'require' is not defined  no-undef
+  33:1   error  'module' is not defined   no-undef
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/backend/routes/auth.js
+    1:17  error  'require' is not defined           no-undef
+    2:16  error  'require' is not defined           no-undef
+    3:13  error  'require' is not defined           no-undef
+    4:14  error  'require' is not defined           no-undef
+   83:20  error  'process' is not defined           no-undef
+  101:12  error  'error' is defined but never used  no-unused-vars
+  106:1   error  'module' is not defined            no-undef
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/backend/server.js
+   1:1   error  'require' is not defined  no-undef
+   3:17  error  'require' is not defined  no-undef
+   4:18  error  'require' is not defined  no-undef
+   5:14  error  'require' is not defined  no-undef
+   6:16  error  'require' is not defined  no-undef
+   7:19  error  'require' is not defined  no-undef
+   9:20  error  'require' is not defined  no-undef
+  13:6   error  'process' is not defined  no-undef
+  17:6   error  'process' is not defined  no-undef
+  25:13  error  'process' is not defined  no-undef
+  58:14  error  'process' is not defined  no-undef
+  62:28  error  'process' is not defined  no-undef
+  73:5   error  'process' is not defined  no-undef
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/server.js
+   1:17  error  'require' is not defined  no-undef
+   2:14  error  'require' is not defined  no-undef
+   3:16  error  'require' is not defined  no-undef
+   4:19  error  'require' is not defined  no-undef
+  14:20  error  'require' is not defined  no-undef
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/App.jsx
+  5:32  error  'useNotification' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/Chatbot.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/DashboardLayout.jsx
+  3:27  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/Footer.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/MainLayout.jsx
+  2:27  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/Navbar.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/layout/Preloader.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/AchievementsPanel.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/BadgeCard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/CourseCard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/LearningDashboard.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/ProgressBar.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/learning/Sidebar.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/subscription/PaymentModal.jsx
+  1:27  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/ui/SplitText.jsx
+   36:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  34 |   useEffect(() => {
+  35 |     if (document.fonts.status === 'loaded') {
+> 36 |       setFontsLoaded(true);
+     |       ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  37 |     } else {
+  38 |       document.fonts.ready.then(() => {
+  39 |         setFontsLoaded(true);  react-hooks/set-state-in-effect
+   56:18  error  '_' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+  127:18  error  '_' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/ui/Toast.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/ui/UltraBackground.jsx
+   3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        no-unused-vars
+   3:18  error  'useScroll' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+   3:29  error  'useTransform' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+  24:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  22 |       twinkleDuration: Math.random() * 3 + 2,
+  23 |     }));
+> 24 |     setStars(generatedStars);
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  25 |
+  26 |     const generatedShootingStars = Array.from({ length: 3 }).map((_, i) => ({
+  27 |       id: i,  react-hooks/set-state-in-effect
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/components/ui/spotlight.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/context/NotificationContext.jsx
+  7:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/context/UserContext.jsx
+  5:14  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/About.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/AvatarTranslation.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Community.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/ContactUs.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Dashboard.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Friends.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Home.jsx
+   1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+   4:21  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+  43:24  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  41 |               className="absolute bg-white rounded-full"
+  42 |               style={{
+> 43 |                 width: Math.random() * 3 + 1 + 'px',
+     |                        ^^^^^^^^^^^^^ Cannot call impure function
+  44 |                 height: Math.random() * 3 + 1 + 'px',
+  45 |                 left: Math.random() * 100 + '%',
+  46 |                 top: Math.random() * 100 + '%',  react-hooks/purity
+  44:25  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  42 |               style={{
+  43 |                 width: Math.random() * 3 + 1 + 'px',
+> 44 |                 height: Math.random() * 3 + 1 + 'px',
+     |                         ^^^^^^^^^^^^^ Cannot call impure function
+  45 |                 left: Math.random() * 100 + '%',
+  46 |                 top: Math.random() * 100 + '%',
+  47 |               }}                                         react-hooks/purity
+  45:23  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  43 |                 width: Math.random() * 3 + 1 + 'px',
+  44 |                 height: Math.random() * 3 + 1 + 'px',
+> 45 |                 left: Math.random() * 100 + '%',
+     |                       ^^^^^^^^^^^^^ Cannot call impure function
+  46 |                 top: Math.random() * 100 + '%',
+  47 |               }}
+  48 |               animate={{                                         react-hooks/purity
+  46:22  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  44 |                 height: Math.random() * 3 + 1 + 'px',
+  45 |                 left: Math.random() * 100 + '%',
+> 46 |                 top: Math.random() * 100 + '%',
+     |                      ^^^^^^^^^^^^^ Cannot call impure function
+  47 |               }}
+  48 |               animate={{
+  49 |                 opacity: [0.2, 0.8, 0.2],                                                     react-hooks/purity
+  54:27  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  52 |               }}
+  53 |               transition={{
+> 54 |                 duration: Math.random() * 5 + 5,
+     |                           ^^^^^^^^^^^^^ Cannot call impure function
+  55 |                 repeat: Infinity,
+  56 |                 ease: "easeInOut",
+  57 |               }}                                                                                                       react-hooks/purity
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Learning.jsx
+   1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+  20:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  18 |   useEffect(() => {
+  19 |     if (!isPracticing) {
+> 20 |       setPracticeStatus('waiting');
+     |       ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  21 |       return;
+  22 |     }
+  23 |     const timer1 = setTimeout(() => setPracticeStatus('retry'), 2000);  react-hooks/set-state-in-effect
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Login.jsx
+    1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  118:14  error  'err' is defined but never used                                                no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Pricing.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Profile.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Settings.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/SubscriptionPlans.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Support.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/Theme.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  9:3   error  'useEffect' is not defined                                                     no-undef
+
+/Users/ayushtiwari/signsetufrontend/signsetu-final/src/pages/ThemeCustomization.jsx
+  1:20  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+
+✖ 79 problems (79 errors, 0 warnings)
+

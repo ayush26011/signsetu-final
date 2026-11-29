@@ -1,0 +1,11 @@
+test_collapsed_hand_quality_is_not_no_hand (__main__.PipelineTests) ... ok
+test_flip_then_bgr_to_rgb_exactly_once (__main__.PipelineTests) ... ok
+test_graph_failure_is_not_no_hand (__main__.PipelineTests) ... ok
+test_invalid_decode_is_error_not_no_hand (__main__.PipelineTests) ... ok
+test_invalid_landmarks_are_not_no_hand (__main__.PipelineTests) ... ok
+test_png_decode_preserves_bgr_bytes (__main__.PipelineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.078s
+
+OK

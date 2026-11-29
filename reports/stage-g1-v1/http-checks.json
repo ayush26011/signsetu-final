@@ -1,0 +1,181 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "camera": {
+        "error": null,
+        "opened": false
+      },
+      "confidence_threshold": 0.8,
+      "encoder_sha256": "e91cadad148ff2a9ded41e2586c2fadebdf90db6d53836a2261cfb2cc1257e9b",
+      "error": null,
+      "feature_count": 42,
+      "feature_schema": "signsetu.landmarks.xy-wrist.v1",
+      "model": "production_random_forest",
+      "model_sha256": "3c4a52990ae8e981da5a1ddddacad32f76ae9b9b16d1c3347a9257121007874f",
+      "status": "ok"
+    }
+  },
+  {
+    "method": "OPTIONS",
+    "path": "/predict",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": null
+  },
+  {
+    "method": "POST",
+    "path": "/sessions",
+    "status": 201,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "expires_in_seconds": 1800,
+      "session_id": "_-UvXS96nNquvK2lI1U5R7_0VcIswDQYnEbcqay2geM"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions",
+    "status": 201,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "expires_in_seconds": 1800,
+      "session_id": "KqdDexFav9nd9j0uPPbKQD9CWwwK6kqlcemlR_FEIt4"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/current",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "RESET",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "sentence": [],
+      "session_id": "_-UvXS96nNquvK2lI1U5R7_0VcIswDQYnEbcqay2geM"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sentence",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "sentence": ""
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/current",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "RESET",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "sentence": [],
+      "session_id": "KqdDexFav9nd9j0uPPbKQD9CWwwK6kqlcemlR_FEIt4"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sentence",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "sentence": ""
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/predict",
+    "status": 400,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "confidence": null,
+      "error": "No image provided",
+      "error_code": "MISSING_IMAGE",
+      "label": null,
+      "prediction": null,
+      "recognition": {
+        "accepted_label": null,
+        "cooldown_remaining_seconds": 0,
+        "event_id": 0,
+        "history": [],
+        "last_accepted_label": null,
+        "reason": "INVALID_OR_REJECTED_FRAME",
+        "stable_label": null,
+        "state": "IDLE"
+      },
+      "status": "INVALID_INPUT"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/clear",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "status": "cleared"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sentence",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "sentence": ""
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/current",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "status": "deleted"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/current",
+    "status": 200,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "status": "deleted"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/current",
+    "status": 404,
+    "allow_origin": "http://localhost:5175",
+    "body": {
+      "confidence": null,
+      "error": "Session not found or expired",
+      "error_code": "INVALID_SESSION",
+      "label": null,
+      "prediction": null,
+      "status": "INVALID_INPUT"
+    }
+  }
+]

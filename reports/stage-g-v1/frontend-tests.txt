@@ -1,0 +1,33 @@
+✔ frontend API accepts actual Stage E/F Flask test-client contract and one stable event (13091.428083ms)
+✔ start checks health and session before browser camera; stop releases and deletes (15.03675ms)
+✔ dispose/unmount releases resources and prevents further start (0.579334ms)
+✔ camera resolving after unmount is immediately released (14.442708ms)
+✔ late session creation after stop is deleted (10.191125ms)
+✔ old backend fails before camera acquisition (1.302208ms)
+✔ camera permission denied and unsupported camera are explained (0.848458ms)
+✔ camera disconnect stops detection (0.351625ms)
+✔ switch releases previous camera before acquiring another (0.491542ms)
+✔ bounded JPEG capture does not mirror pixels or call server camera (3.312708ms)
+✔ only one frame request is scheduled while a request is pending (12.815042ms)
+✔ raw and stable predictions never append words; accepted event speaks multiword once (1.348584ms)
+✔ same sign with a new backend event ID is intentionally repeated (0.624875ms)
+✔ rejected prediction and neutral reset do not speak or add text (1.191708ms)
+✔ stale response after stop cannot update sentence or speak (1.815833ms)
+✔ clear confirms backend reset and replaces session without reopening camera (6.138542ms)
+✔ clear invalidates old in-flight acceptance (2.280666ms)
+✔ failed clear does not claim successful reset (0.581458ms)
+✔ network/session failure stops safely; new start uses a fresh session (0.377792ms)
+✔ empty video and null encoding fail without upload (0.782792ms)
+✔ API uses multipart image and explicit session header, no manual Content-Type (136.301167ms)
+✔ API session, sentence, clear and delete contracts (0.872208ms)
+✔ API timeout and cancellation are distinguished (12.361417ms)
+✔ API invalid session, network, malformed JSON and HTTP errors are understandable (1.257667ms)
+✔ unexpected recognition and ended sessions fail closed (0.800916ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13533.371875

@@ -1,0 +1,100 @@
+{
+  "scope": "isolated read-only microbenchmark, not live server latency or accuracy",
+  "model": {
+    "type": "RandomForestClassifier",
+    "estimators": 300,
+    "features": 42,
+    "production_n_jobs": -1,
+    "labels": [
+      "fuck off",
+      "hello",
+      "help",
+      "namaste",
+      "ok",
+      "thankyou"
+    ]
+  },
+  "model_load_ms": 97.33312500000046,
+  "feature_extraction": {
+    "n": 100,
+    "min_ms": 0.08308299999981728,
+    "median_ms": 0.08393749999946465,
+    "p95_ms": 0.08692325000083656,
+    "max_ms": 0.12716699999870684
+  },
+  "classifier_by_in_memory_n_jobs": {
+    "-1": {
+      "first_call": {
+        "n": 1,
+        "min_ms": 44.95799999999939,
+        "median_ms": 44.95799999999939,
+        "p95_ms": 44.95799999999939,
+        "max_ms": 44.95799999999939
+      },
+      "warm": {
+        "n": 18,
+        "min_ms": 28.10187500000083,
+        "median_ms": 31.43195799999976,
+        "p95_ms": 40.18471514999885,
+        "max_ms": 44.483624999999805
+      }
+    },
+    "1": {
+      "first_call": {
+        "n": 1,
+        "min_ms": 13.267541999999466,
+        "median_ms": 13.267541999999466,
+        "p95_ms": 13.267541999999466,
+        "max_ms": 13.267541999999466
+      },
+      "warm": {
+        "n": 18,
+        "min_ms": 12.631749999998831,
+        "median_ms": 12.732624999999054,
+        "p95_ms": 13.2475143500006,
+        "max_ms": 13.28891699999879
+      }
+    }
+  },
+  "jpeg_decode": {
+    "n": 30,
+    "min_ms": 0.4303749999987616,
+    "median_ms": 0.4336250000012143,
+    "p95_ms": 0.45023370000016877,
+    "max_ms": 0.6957080000002946
+  },
+  "flip_rgb": {
+    "n": 30,
+    "min_ms": 0.21895799999960275,
+    "median_ms": 0.22183350000126723,
+    "p95_ms": 0.23179810000018009,
+    "max_ms": 1.6322090000002731
+  },
+  "mediapipe_init_ms": 108.59279099999952,
+  "mediapipe_blank_first": {
+    "n": 1,
+    "min_ms": 32.22295900000027,
+    "median_ms": 32.22295900000027,
+    "p95_ms": 32.22295900000027,
+    "max_ms": 32.22295900000027
+  },
+  "mediapipe_blank_warm": {
+    "n": 15,
+    "min_ms": 21.44204099999847,
+    "median_ms": 21.644374999999272,
+    "p95_ms": 21.8777376999995,
+    "max_ms": 21.885583999999625
+  },
+  "stability_fixture": {
+    "n": 1000,
+    "min_ms": 0.007165999999614314,
+    "median_ms": 0.007374999999143483,
+    "p95_ms": 0.00754405000042979,
+    "max_ms": 0.017584000000070432
+  },
+  "notes": [
+    "Stored legitimate samples used only for timing; no score/generalization claim.",
+    "n_jobs=1 is an isolated diagnostic comparison, not a production change.",
+    "MediaPipe image fixture is blank; complex real hand frames can differ."
+  ]
+}
