@@ -488,14 +488,14 @@ button {
   left: 0;
   right: 0;
   padding: 1.5rem 0;
-  z-index: 100;
+  z-index: 1000;
   transition: all 0.3s;
   background: rgba(245, 245, 220, 0.85);
 }
 
 .navbar.scrolled {
   padding: 1rem 0;
-  background: rgba(245, 245, 220, 0.85);
+  background: rgba(245, 245, 220, 0.95);
   backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--glass-border);
 }
@@ -513,6 +513,7 @@ button {
   align-items: center;
   gap: 0.5rem;
   color: var(--color-primary);
+  text-decoration: none;
 }
 
 .nav-links {
@@ -524,6 +525,8 @@ button {
 .nav-links a {
   font-weight: 500;
   position: relative;
+  text-decoration: none;
+  color: var(--color-text-main);
 }
 
 .desktop-only {
@@ -533,7 +536,10 @@ button {
 .mobile-menu-btn {
   display: none;
   background: none;
+  border: none;
+  cursor: pointer;
   color: var(--color-primary);
+  padding: 6px;
 }
 
 .mobile-nav {
@@ -545,24 +551,36 @@ button {
 
 @media (max-width: 768px) {
   .desktop-only {
-    display: none;
+    display: none !important;
   }
 
   .mobile-menu-btn {
-    display: block;
+    display: block !important;
   }
 
   .mobile-nav.open {
-    display: block;
-    padding-bottom: 1rem;
+    display: block !important;
+    padding-bottom: 1.25rem;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 
   .mobile-nav-links {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.1rem;
     padding-top: 1rem;
+  }
+
+  .mobile-nav-links a,
+  .mobile-nav-links button {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    text-decoration: none;
+    display: block;
+    padding: 0.4rem 0;
   }
 }
 
