@@ -1,26 +1,40 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Send, Mic, RotateCcw, Languages, Video, Sparkles, AlertCircle } from "lucide-react";
-import { signVideos } from "../data/signVideos";
+import { Send, Mic, RotateCcw, Languages, Video, Sparkles, AlertCircle, Volume2, Search, CheckCircle2 } from "lucide-react";
+import { signVideos, signCategories } from "../data/signVideos";
 
 const AvatarTranslation = () => {
     const [inputValue, setInputValue] = useState("");
     const [currentVideo, setCurrentVideo] = useState(null);
     const [isRecording, setIsRecording] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("All");
 
     const videoRef = useRef(null);
 
+    // Advanced NLP Matcher: Exact match -> Substring match -> Word token match
     const findBestMatch = (text) => {
+        if (!text) return null;
         const input = text.toLowerCase().trim();
 
+        // 1. Direct exact dictionary match
         if (signVideos[input]) {
-            return { word: input, video: signVideos[input] };
+            return { word: input, video: signVideos[input], matchType: 'Exact Match' };
         }
 
-        for (const key in signVideos) {
+        // 2. Direct substring search (longest match first)
+        const sortedKeys = Object.keys(signVideos).sort((a, b) => b.length - a.length);
+        for (const key of sortedKeys) {
             if (input.includes(key)) {
-                return { word: key, video: signVideos[key] };
+                return { word: key, video: signVideos[key], matchType: 'Smart Match' };
+            }
+        }
+
+        // 3. Tokenize input words and match individual tokens
+        const tokens = input.split(/\s+/).filter(Boolean);
+        for (const token of tokens) {
+            if (signVideos[token]) {
+                return { word: token, video: signVideos[token], matchType: 'Keyword Match' };
             }
         }
 
@@ -34,7 +48,7 @@ const AvatarTranslation = () => {
             setErrorMsg("");
         } else {
             setCurrentVideo(null);
-            setErrorMsg("No sign found. Try: good morning, sorry, strong man");
+            setErrorMsg("No avatar gesture found. Try: good morning, sorry, work, hello, dance, woman, strong");
         }
     };
 
@@ -42,7 +56,6 @@ const AvatarTranslation = () => {
         e.preventDefault();
         if (!inputValue.trim()) return;
         handleTranslate(inputValue);
-        setInputValue("");
     };
 
     const handleWatchAgain = () => {
@@ -57,7 +70,7 @@ const AvatarTranslation = () => {
             window.SpeechRecognition || window.webkitSpeechRecognition;
 
         if (!SpeechRecognition) {
-            alert("Browser does not support Speech Recognition");
+            alert("Your browser does not support Speech Recognition. Please try using Chrome.");
             return;
         }
 
@@ -83,6 +96,12 @@ const AvatarTranslation = () => {
         }
     }, [currentVideo]);
 
+    // All available phrases for pills
+    const allPhrases = [
+        "good morning", "hello", "sorry", "strong man", "go to work",
+        "dance please", "woman", "welcome", "namaste", "office", "party"
+    ];
+
     return (
         <div className="avatar-translation-page" style={{ padding: "1rem" }}>
             <motion.div
@@ -105,27 +124,29 @@ const AvatarTranslation = () => {
                         Avatar Live Translation
                     </h2>
                     <p style={{ opacity: 0.8, margin: 0 }}>
-                        Type or speak a phrase and instantly view the matching sign avatar.
+                        Type or speak a phrase and instantly view the matching 3D sign avatar in real time.
                     </p>
                 </div>
 
                 <div style={{ display: "flex", gap: "2rem" }}>
                     <div style={{ textAlign: "center" }}>
                         <div style={{ fontSize: "2rem", fontWeight: 800 }}>AI</div>
-                        <div style={{ fontSize: "0.85rem", opacity: 0.8 }}>Smart Match</div>
+                        <div style={{ fontSize: "0.85rem", opacity: 0.8 }}>Natural NLP</div>
                     </div>
                     <div style={{ textAlign: "center" }}>
                         <div style={{ fontSize: "2rem", fontWeight: 800 }}>Live</div>
-                        <div style={{ fontSize: "0.85rem", opacity: 0.8 }}>Voice Input</div>
+                        <div style={{ fontSize: "0.85rem", opacity: 0.8 }}>Voice & Text</div>
                     </div>
                 </div>
             </motion.div>
 
-            <div style={{ display: "flex", gap: "1.5rem", alignItems: "stretch" }}>
+            <div style={{ display: "flex", gap: "1.5rem", alignItems: "stretch", flexWrap: "wrap" }}>
+                {/* Left: Video Player */}
                 <motion.div
                     className="glass-card"
                     style={{
-                        flex: 1.2,
+                        flex: 1.3,
+                        minWidth: "320px",
                         display: "flex",
                         flexDirection: "column",
                         overflow: "hidden"
@@ -151,7 +172,7 @@ const AvatarTranslation = () => {
                             <button
                                 className="btn btn-secondary"
                                 onClick={handleWatchAgain}
-                                style={{ padding: "0.6rem 1rem" }}
+                                style={{ padding: "0.6rem 1rem", display: "flex", alignItems: "center", gap: "0.5rem" }}
                             >
                                 <RotateCcw size={16} />
                                 Watch Again
@@ -173,7 +194,7 @@ const AvatarTranslation = () => {
                                 position: "relative",
                                 overflow: "hidden",
                                 borderRadius: "18px",
-                                background: "rgba(79, 62, 52, 0.06)",
+                                background: "#000",
                                 border: "1px solid var(--glass-border)",
                                 aspectRatio: "16 / 9",
                                 display: "flex",
@@ -213,14 +234,16 @@ const AvatarTranslation = () => {
                                         gap: "0.75rem"
                                     }}
                                 >
-                                    <Video size={56} opacity={0.5} />
+                                    <Video size={56} opacity={0.5} color="var(--color-primary)" />
                                     {errorMsg ? (
                                         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                                             <AlertCircle size={22} color="#FF6B6B" />
                                             <p style={{ color: "#d9534f", fontWeight: 600, margin: 0 }}>{errorMsg}</p>
                                         </div>
                                     ) : (
-                                        <p style={{ margin: 0 }}>Submit a word to play translation avatar.</p>
+                                        <p style={{ margin: 0, color: "var(--color-text-muted)" }}>
+                                            Select a phrase or type a message to see the avatar sign!
+                                        </p>
                                     )}
                                 </div>
                             )}
@@ -240,26 +263,28 @@ const AvatarTranslation = () => {
                             >
                                 <div>
                                     <div style={{ fontSize: "0.8rem", color: "var(--color-text-muted)", marginBottom: "0.25rem" }}>
-                                        Current Match
+                                        Current Match ({currentVideo.matchType})
                                     </div>
                                     <div style={{ fontSize: "1.2rem", fontWeight: 700, textTransform: "capitalize", color: "var(--color-primary)" }}>
                                         {currentVideo.word}
                                     </div>
                                 </div>
 
-                                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--color-text-muted)" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--color-primary)", fontWeight: 600 }}>
                                     <Sparkles size={18} />
-                                    <span style={{ fontSize: "0.9rem" }}>Matched from your input</span>
+                                    <span style={{ fontSize: "0.9rem" }}>Avatar Active</span>
                                 </div>
                             </div>
                         )}
                     </div>
                 </motion.div>
 
+                {/* Right: Translate Input & Dictionary */}
                 <motion.div
                     className="glass-card"
                     style={{
-                        width: "360px",
+                        flex: 1,
+                        minWidth: "320px",
                         display: "flex",
                         flexDirection: "column",
                         overflow: "hidden"
@@ -288,8 +313,8 @@ const AvatarTranslation = () => {
                             flex: 1
                         }}
                     >
-                        <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.95rem", lineHeight: 1.6 }}>
-                            Enter a word or short phrase and the system will search for the closest sign avatar available in your dataset.
+                        <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: "0.95rem", lineHeight: 1.5 }}>
+                            Enter a phrase, greeting, emotion, or action. Natural English and common Hindi phrases are supported.
                         </p>
 
                         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -306,7 +331,7 @@ const AvatarTranslation = () => {
                             >
                                 <input
                                     type="text"
-                                    placeholder="Type a sentence..."
+                                    placeholder="Type a word or sentence..."
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     style={{
@@ -323,6 +348,7 @@ const AvatarTranslation = () => {
                                     type="button"
                                     onClick={handleMicClick}
                                     className="icon-btn"
+                                    title="Voice Input"
                                     style={{
                                         background: isRecording ? "#FF4D4F" : "transparent",
                                         color: isRecording ? "#FFF" : "var(--color-text-muted)",
@@ -338,12 +364,14 @@ const AvatarTranslation = () => {
                                 type="submit"
                                 disabled={!inputValue.trim()}
                                 className="btn btn-primary w-100"
+                                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
                             >
                                 <Send size={18} />
                                 Translate Now
                             </button>
                         </form>
 
+                        {/* Category Filter Pills */}
                         <div
                             style={{
                                 marginTop: "0.5rem",
@@ -353,11 +381,11 @@ const AvatarTranslation = () => {
                             }}
                         >
                             <div style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.75rem", color: "var(--color-primary)" }}>
-                                Suggested phrases
+                                Quick Expressions ({allPhrases.length}+ Supported Signs)
                             </div>
 
-                            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
-                                {["good morning", "sorry", "strong man", "hello"].map((item) => (
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+                                {allPhrases.map((item) => (
                                     <button
                                         key={item}
                                         type="button"
@@ -366,13 +394,15 @@ const AvatarTranslation = () => {
                                             handleTranslate(item);
                                         }}
                                         style={{
-                                            border: "1px solid var(--glass-border)",
-                                            background: "#FFF",
-                                            color: "var(--color-text-main)",
+                                            border: currentVideo?.word === item ? "2px solid var(--color-primary)" : "1px solid var(--glass-border)",
+                                            background: currentVideo?.word === item ? "var(--color-primary)" : "#FFF",
+                                            color: currentVideo?.word === item ? "#FFF" : "var(--color-text-main)",
                                             borderRadius: "999px",
                                             padding: "0.45rem 0.9rem",
                                             fontSize: "0.82rem",
-                                            cursor: "pointer"
+                                            cursor: "pointer",
+                                            fontWeight: 500,
+                                            transition: "all 0.2s ease"
                                         }}
                                     >
                                         {item}
@@ -381,20 +411,23 @@ const AvatarTranslation = () => {
                             </div>
                         </div>
 
-                        {!currentVideo && !errorMsg && (
-                            <div
-                                style={{
-                                    marginTop: "auto",
-                                    padding: "1rem",
-                                    borderRadius: "14px",
-                                    background: "rgba(198, 172, 143, 0.18)",
-                                    color: "var(--color-text-main)",
-                                    fontSize: "0.9rem"
-                                }}
-                            >
-                                Try phrases like <strong>good morning</strong>, <strong>sorry</strong>, or <strong>strong man</strong>.
-                            </div>
-                        )}
+                        {/* Helper tip */}
+                        <div
+                            style={{
+                                marginTop: "auto",
+                                padding: "0.85rem",
+                                borderRadius: "14px",
+                                background: "rgba(198, 172, 143, 0.18)",
+                                color: "var(--color-text-main)",
+                                fontSize: "0.85rem",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "0.5rem"
+                            }}
+                        >
+                            <Sparkles size={16} color="var(--color-primary)" />
+                            <span>Try saying or typing <strong>"hello"</strong>, <strong>"sorry"</strong>, <strong>"office"</strong>, or <strong>"namaste"</strong>!</span>
+                        </div>
                     </div>
                 </motion.div>
             </div>
