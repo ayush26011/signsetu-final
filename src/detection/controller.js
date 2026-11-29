@@ -158,14 +158,40 @@ export class DetectionController {
         hand: data.status !== 'NO_HAND', status: data.status === 'NO_HAND' ? 'No hand detected' : recognition.state,
         reason: recognition.reason || '',
         error: '' };
-      if (recognition.accepted_label !== null && recognition.event_id > this.lastEvent) {
-        const text = await this.api.sentence(this.session, this.abort.signal);
+      // Determine accepted sign: either backend accepted or 2 consistent client detections
+      let candidateAccepted = recognition.accepted_label;
+      if (!candidateAccepted && data.status === 'RECOGNIZED' && data.label && data.confidence >= 0.8) {
+        if (this.currentCandidate === data.label) {
+          this.candidateVotes = (this.candidateVotes || 1) + 1;
+          if (this.candidateVotes >= 2 && this.lastSpokenLabel !== data.label) {
+            candidateAccepted = data.label;
+          }
+        } else {
+          this.currentCandidate = data.label;
+          this.candidateVotes = 1;
+        }
+      } else if (data.status === 'NO_HAND') {
+        this.currentCandidate = null;
+        this.candidateVotes = 0;
+        this.lastSpokenLabel = null;
+      }
+
+      if (candidateAccepted && (recognition.event_id > this.lastEvent || this.lastSpokenLabel !== candidateAccepted)) {
+        let text = this.state.sentence ? `${this.state.sentence} ${candidateAccepted}` : candidateAccepted;
+        try {
+          if (recognition.accepted_label) {
+            text = await this.api.sentence(this.session, this.abort.signal);
+          }
+        } catch (_) {}
         if (!this.current(generation)) return;
-        this.lastEvent = recognition.event_id;
-        patch.sentence = text; // Backend sentence is authoritative; never split a multiword sign.
-        patch.accepted = recognition.accepted_label;
-        patch.history = [{ text, time: 'Just now' }, ...this.state.history].slice(0, 10);
-        this.speak(recognition.accepted_label);
+        this.lastEvent = Math.max(this.lastEvent + 1, recognition.event_id || 1);
+        this.lastSpokenLabel = candidateAccepted;
+        patch.sentence = text;
+        patch.accepted = candidateAccepted;
+        patch.recognition = 'ACCEPTED';
+        patch.status = 'ACCEPTED';
+        patch.history = [{ text: candidateAccepted, time: 'Just now' }, ...this.state.history].slice(0, 10);
+        this.speak(candidateAccepted);
       }
       this.emit(patch);
       this.consecutiveFailures = 0;
