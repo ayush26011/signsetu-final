@@ -1,6 +1,30 @@
 {
   "rewrites": [
     {
+      "source": "/health",
+      "destination": "https://signsetu-model.onrender.com/health"
+    },
+    {
+      "source": "/sessions/:match*",
+      "destination": "https://signsetu-model.onrender.com/sessions/:match*"
+    },
+    {
+      "source": "/sessions",
+      "destination": "https://signsetu-model.onrender.com/sessions"
+    },
+    {
+      "source": "/predict",
+      "destination": "https://signsetu-model.onrender.com/predict"
+    },
+    {
+      "source": "/sentence",
+      "destination": "https://signsetu-model.onrender.com/sentence"
+    },
+    {
+      "source": "/clear",
+      "destination": "https://signsetu-model.onrender.com/clear"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

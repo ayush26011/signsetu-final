@@ -10,7 +10,8 @@ function apiBase() {
     url.port = '5002';
     return url.origin;
   }
-  return ''; // Production reverse proxy must forward the documented detection paths.
+  // Point directly to production Render backend if deployed without reverse proxy
+  return 'https://signsetu-model.onrender.com';
 }
 
 export default function useLiveDetection() {
