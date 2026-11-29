@@ -89,24 +89,25 @@ export default function Navbar() {
         <div 
           className="mobile-nav open"
           style={{
-            position: 'absolute',
-            top: '100%',
+            position: 'fixed',
+            top: '70px',
             left: 0,
             right: 0,
+            bottom: 0,
             background: 'var(--color-bg, #F5F5DC)',
-            boxShadow: '0 15px 30px rgba(0,0,0,0.15)',
-            borderBottom: '1px solid var(--glass-border)',
-            padding: '1rem 2rem 1.5rem 2rem',
-            zIndex: 9999
+            overflowY: 'auto',
+            padding: '1.5rem 2rem 3rem 2rem',
+            zIndex: 99999
           }}
         >
           <ul className="mobile-nav-links">
             {navLinks.map((link) => (
-              <li key={link.name}>
+              <li key={link.name} style={{ width: '100%' }}>
                 {link.path.startsWith('/#') ? (
                   <a 
                     href={link.path}
                     onClick={() => setMobileMenuOpen(false)}
+                    style={{ display: 'block', width: '100%', padding: '0.75rem 0', fontSize: '1.2rem', fontWeight: 700 }}
                   >
                     {link.name}
                   </a>
@@ -114,6 +115,7 @@ export default function Navbar() {
                   <Link 
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
+                    style={{ display: 'block', width: '100%', padding: '0.75rem 0', fontSize: '1.2rem', fontWeight: 700 }}
                   >
                     {link.name}
                   </Link>
@@ -123,17 +125,17 @@ export default function Navbar() {
             {user ? (
               <>
                 <li>
-                  <div style={{ padding: '0.8rem 0', display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--glass-border)' }}>
-                    <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
-                    <span style={{ fontWeight: 600 }}>{user.name}</span>
+                  <div style={{ padding: '1rem 0', display: 'flex', alignItems: 'center', gap: '0.8rem', borderTop: '1px solid var(--glass-border)', marginTop: '1rem' }}>
+                    <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover' }} />
+                    <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>{user.name}</span>
                   </div>
                 </li>
-                <li><button onClick={() => { logout(); setMobileMenuOpen(false); }} className="btn btn-secondary w-100 mt-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}><LogOut size={18}/> Logout</button></li>
+                <li><button onClick={() => { logout(); setMobileMenuOpen(false); }} className="btn btn-secondary w-100 mt-2" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', padding: '0.75rem' }}><LogOut size={18}/> Logout</button></li>
               </>
             ) : (
               <>
-                <li><Link to="/login" state={{ isSignup: false }} onClick={() => setMobileMenuOpen(false)} className="btn btn-secondary w-100 mt-3">Login</Link></li>
-                <li><Link to="/signup" state={{ isSignup: true }} onClick={() => setMobileMenuOpen(false)} className="btn btn-primary w-100 mt-2">Sign Up</Link></li>
+                <li style={{ marginTop: '1.5rem' }}><Link to="/login" state={{ isSignup: false }} onClick={() => setMobileMenuOpen(false)} className="btn btn-secondary w-100" style={{ padding: '0.75rem', fontSize: '1rem' }}>Login</Link></li>
+                <li style={{ marginTop: '0.75rem' }}><Link to="/signup" state={{ isSignup: true }} onClick={() => setMobileMenuOpen(false)} className="btn btn-primary w-100" style={{ padding: '0.75rem', fontSize: '1rem' }}>Sign Up</Link></li>
               </>
             )}
           </ul>
