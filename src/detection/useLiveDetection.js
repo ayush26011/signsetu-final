@@ -70,14 +70,18 @@ export default function useLiveDetection() {
       cancelSpeech: () => window.speechSynthesis?.cancel(),
     });
     controller.current = instance;
-    // Stop when leaving the visible page; restarting is an explicit user action.
-    const hide = () => { if (document.hidden) instance.stop(); };
-    const leave = () => instance.stop();
-    document.addEventListener('visibilitychange', hide);
-    window.addEventListener('pagehide', leave);
+    
+    // Auto start camera when mounting page
+    const autoStartTimer = setTimeout(() => {
+      if (controller.current && !controller.current.state.running) {
+        controller.current.start().catch(err => {
+          console.warn('Auto start camera preview:', err);
+        });
+      }
+    }, 100);
+
     return () => {
-      document.removeEventListener('visibilitychange', hide);
-      window.removeEventListener('pagehide', leave);
+      clearTimeout(autoStartTimer);
       instance.dispose();
       controller.current = null;
     };
