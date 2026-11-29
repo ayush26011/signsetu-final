@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Send, Mic, RotateCcw, Languages, Video, Sparkles, AlertCircle, Volume2, Search, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Mic, RotateCcw, Languages, Video, Sparkles, AlertCircle, Volume2, Search, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { signVideos, signCategories } from "../data/signVideos";
 
 const AvatarTranslation = () => {
@@ -8,7 +8,8 @@ const AvatarTranslation = () => {
     const [currentVideo, setCurrentVideo] = useState(null);
     const [isRecording, setIsRecording] = useState(false);
     const [errorMsg, setErrorMsg] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("All");
+    const [showAllPills, setShowAllPills] = useState(false);
+    const [activeTab, setActiveTab] = useState("Popular");
 
     const videoRef = useRef(null);
 
@@ -105,19 +106,30 @@ const AvatarTranslation = () => {
         }
     }, [currentVideo]);
 
-    // All available quick-tap phrases including full 5-6 word sentence commands
-    const allPhrases = [
-        "aap sabhi ko mera namaste hai",
-        "please come visit my sweet home",
-        "thank you very much my friend",
-        "chalo ab jaldi kaam par jao",
-        "aao sab milkar nacho aur gao",
-        "aaj hum sab bahut khush hain",
-        "mujhe maaf kar dijiye kripya",
-        "woh ladka bahut tagda hai",
-        "namaste", "dhanyawad", "shubh prabhat", "shukriya",
-        "aao", "ghar", "maaf", "kaam", "jao", "tagda", "nacho", "ladki"
-    ];
+    // Categorized phrases for structured, non-overlapping clean display
+    const pillTabs = {
+        "Popular": [
+            "namaste", "dhanyawad", "shubh prabhat", "aao", "ghar", "kaam"
+        ],
+        "Sentences": [
+            "aap sabhi ko mera namaste hai",
+            "please come visit my sweet home",
+            "thank you very much my friend",
+            "chalo ab jaldi kaam par jao",
+            "aao sab milkar nacho aur gao",
+            "aaj hum sab bahut khush hain",
+            "mujhe maaf kar dijiye kripya",
+            "woh ladka bahut tagda hai"
+        ],
+        "All Signs": [
+            "namaste", "dhanyawad", "shubh prabhat", "shukriya", "aao",
+            "ghar", "maaf", "kaam", "jao", "tagda", "nacho", "ladki",
+            "hello", "thank you", "good morning", "sorry", "work", "power", "happy"
+        ]
+    };
+
+    const currentPills = pillTabs[activeTab] || pillTabs["Popular"];
+    const displayedPills = showAllPills ? currentPills : currentPills.slice(0, 6);
 
     return (
         <div className="avatar-translation-page" style={{ padding: "1rem" }}>
@@ -385,21 +397,53 @@ const AvatarTranslation = () => {
                             </button>
                         </form>
 
-                        {/* Category Filter Pills */}
+                        {/* Clean Categorized Quick Expressions Box */}
                         <div
                             style={{
                                 marginTop: "0.5rem",
                                 background: "rgba(79, 62, 52, 0.04)",
                                 borderRadius: "16px",
-                                padding: "1rem"
+                                padding: "1.1rem",
+                                border: "1px solid var(--glass-border)"
                             }}
                         >
-                            <div style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "0.75rem", color: "var(--color-primary)" }}>
-                                Quick Expressions ({allPhrases.length}+ Supported Signs)
+                            {/* Header with Title and Tabs */}
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.85rem", flexWrap: "wrap", gap: "0.5rem" }}>
+                                <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--color-primary)" }}>
+                                    Quick Expressions
+                                </span>
+
+                                {/* Tab Selector */}
+                                <div style={{ display: "flex", gap: "0.3rem", background: "rgba(0,0,0,0.04)", padding: "0.2rem", borderRadius: "10px" }}>
+                                    {["Popular", "Sentences", "All Signs"].map((tab) => (
+                                        <button
+                                            key={tab}
+                                            type="button"
+                                            onClick={() => {
+                                                setActiveTab(tab);
+                                                setShowAllPills(false);
+                                            }}
+                                            style={{
+                                                border: "none",
+                                                background: activeTab === tab ? "var(--color-primary)" : "transparent",
+                                                color: activeTab === tab ? "#FFF" : "var(--color-text-muted)",
+                                                borderRadius: "8px",
+                                                padding: "0.25rem 0.55rem",
+                                                fontSize: "0.75rem",
+                                                fontWeight: 600,
+                                                cursor: "pointer",
+                                                transition: "all 0.15s ease"
+                                            }}
+                                        >
+                                            {tab}
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
 
-                            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                                {allPhrases.map((item) => (
+                            {/* Pill Container with Clean Flow Layout */}
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem", maxHeight: showAllPills ? "220px" : "auto", overflowY: showAllPills ? "auto" : "visible", paddingBottom: "0.25rem" }}>
+                                {displayedPills.map((item) => (
                                     <button
                                         key={item}
                                         type="button"
@@ -408,21 +452,54 @@ const AvatarTranslation = () => {
                                             handleTranslate(item);
                                         }}
                                         style={{
-                                            border: currentVideo?.word === item ? "2px solid var(--color-primary)" : "1px solid var(--glass-border)",
+                                            border: currentVideo?.word === item ? "2px solid var(--color-primary)" : "1px solid rgba(79, 62, 52, 0.15)",
                                             background: currentVideo?.word === item ? "var(--color-primary)" : "#FFF",
                                             color: currentVideo?.word === item ? "#FFF" : "var(--color-text-main)",
                                             borderRadius: "999px",
-                                            padding: "0.45rem 0.9rem",
-                                            fontSize: "0.82rem",
+                                            padding: "0.4rem 0.85rem",
+                                            fontSize: "0.8rem",
                                             cursor: "pointer",
                                             fontWeight: 500,
-                                            transition: "all 0.2s ease"
+                                            whiteSpace: "normal",
+                                            textAlign: "left",
+                                            lineHeight: 1.3,
+                                            boxShadow: "0 1px 3px rgba(0,0,0,0.03)",
+                                            transition: "all 0.15s ease"
                                         }}
                                     >
                                         {item}
                                     </button>
                                 ))}
                             </div>
+
+                            {/* View More / Show Less Toggle Button */}
+                            {currentPills.length > 6 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAllPills(!showAllPills)}
+                                    style={{
+                                        marginTop: "0.75rem",
+                                        width: "100%",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        gap: "0.35rem",
+                                        background: "transparent",
+                                        border: "none",
+                                        color: "var(--color-primary)",
+                                        fontSize: "0.8rem",
+                                        fontWeight: 600,
+                                        cursor: "pointer",
+                                        padding: "0.35rem 0"
+                                    }}
+                                >
+                                    {showAllPills ? (
+                                        <>Show Less <ChevronUp size={15} /></>
+                                    ) : (
+                                        <>View More ({currentPills.length - 6} more) <ChevronDown size={15} /></>
+                                    )}
+                                </button>
+                            )}
                         </div>
 
                         {/* Helper tip */}
