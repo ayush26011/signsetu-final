@@ -60,21 +60,65 @@ export default function LiveDetection() {
         </div>
 
         <div style={{ padding: '0 1.5rem 1.5rem 1.5rem' }}>
-          <div style={{ background: 'rgba(79, 62, 52, 0.05)', borderRadius: '12px', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--color-primary)' }}>
-              {sentence}
-              <div role={state.error ? 'alert' : 'status'} aria-live="polite" style={{ fontSize: '0.875rem', fontWeight: 400 }}>
-                {state.error || state.status}
-                {!state.error && state.running && ` · ${state.hand ? 'Hand detected' : 'No hand'} · ${state.recognition}`}
-                {!state.error && state.rawLabel && ` · Raw: ${state.rawLabel}${state.confidence === null ? '' : ` (${Math.round(state.confidence * 100)}%)`}`}
-                {!state.error && state.accepted && ` · Accepted: ${state.accepted}`}
-                {!state.error && state.reason && ` · Reason: ${state.reason}`}
+          <div style={{ background: 'rgba(79, 62, 52, 0.05)', borderRadius: '16px', padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1, marginRight: '1rem' }}>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--color-primary)', letterSpacing: '-0.01em', minHeight: '2rem' }}>
+                {sentence}
+              </div>
+
+              {/* Status and Telemetry Badges */}
+              <div role={state.error ? 'alert' : 'status'} aria-live="polite" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.8rem', fontWeight: 500 }}>
+                {state.error ? (
+                  <span style={{ background: '#FEE2E2', color: '#DC2626', padding: '0.2rem 0.65rem', borderRadius: '20px', border: '1px solid #FCA5A5' }}>
+                    ● {state.error}
+                  </span>
+                ) : (
+                  <>
+                    <span style={{
+                      background: state.running ? '#DCFCE7' : '#F3F4F6',
+                      color: state.running ? '#166534' : '#6B7280',
+                      padding: '0.2rem 0.65rem', borderRadius: '20px',
+                      display: 'inline-flex', alignItems: 'center', gap: '0.35rem'
+                    }}>
+                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: state.running ? '#22C55E' : '#9CA3AF' }} />
+                      {state.running ? 'Live' : 'Camera Stopped'}
+                    </span>
+
+                    {state.running && (
+                      <span style={{
+                        background: state.hand ? '#E0F2FE' : '#FEF3C7',
+                        color: state.hand ? '#0369A1' : '#B45309',
+                        padding: '0.2rem 0.65rem', borderRadius: '20px'
+                      }}>
+                        {state.hand ? '✋ Hand Detected' : '🔍 Searching Hand…'}
+                      </span>
+                    )}
+
+                    {state.rawLabel && (
+                      <span style={{ background: '#F5F3FF', color: '#6D28D9', padding: '0.2rem 0.65rem', borderRadius: '20px', border: '1px solid #DDD6FE' }}>
+                        Gesture: <strong>{state.rawLabel}</strong>
+                        {state.confidence !== null && (
+                          <span style={{ marginLeft: '0.35rem', color: '#7C3AED' }}>
+                            ({Math.round(state.confidence * 100)}% accuracy)
+                          </span>
+                        )}
+                      </span>
+                    )}
+
+                    {state.accepted && (
+                      <span style={{ background: '#ECFDF5', color: '#047857', padding: '0.2rem 0.65rem', borderRadius: '20px', border: '1px solid #A7F3D0', fontWeight: 600 }}>
+                        ✓ Accepted: {state.accepted}
+                      </span>
+                    )}
+                  </>
+                )}
               </div>
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button className="icon-btn" onClick={speakSentence} disabled={!state.sentence} aria-label="Speak sentence"><Volume2 size={20} /></button>
-              <button className="icon-btn" onClick={copySentence} disabled={!state.sentence} aria-label="Copy sentence"><Copy size={20} /></button>
-              <button className="icon-btn" onClick={clear} disabled={state.busy} aria-label="Clear sentence"><RefreshCcw size={20} /></button>
+
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <button className="icon-btn" onClick={speakSentence} disabled={!state.sentence} aria-label="Speak sentence" title="Speak Sentence"><Volume2 size={20} /></button>
+              <button className="icon-btn" onClick={copySentence} disabled={!state.sentence} aria-label="Copy sentence" title="Copy Sentence"><Copy size={20} /></button>
+              <button className="icon-btn" onClick={clear} disabled={state.busy} aria-label="Clear sentence" title="Clear Sentence"><RefreshCcw size={20} /></button>
             </div>
           </div>
         </div>
