@@ -246,14 +246,14 @@ export default function Friends() {
     <div className="friends-page" style={{ padding: '0.75rem', height: 'calc(100vh - 100px)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       
       {/* Top Header */}
-      <div className="glass-card" style={{ padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-card" style={{ padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-primary)' }}>SignSetu Friends</h2>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
             Connect with real learners, practice signs via live rooms, and send messages.
           </p>
         </div>
-        <div className="search-bar" style={{ background: 'var(--color-bg-card, rgba(79,62,52,0.06))', width: '300px', display: 'flex', alignItems: 'center', padding: '0.5rem 1rem', borderRadius: '12px', border: '1px solid var(--color-border, rgba(79,62,52,0.1))' }}>
+        <div className="search-bar" style={{ background: 'var(--color-bg-card, rgba(79,62,52,0.06))', width: '280px', maxWidth: '100%', display: 'flex', alignItems: 'center', padding: '0.5rem 1rem', borderRadius: '12px', border: '1px solid var(--color-border, rgba(79,62,52,0.1))' }}>
           <Search size={18} color="var(--color-text-muted)" style={{ marginRight: '0.5rem' }} />
           <input
             type="text"
@@ -265,10 +265,10 @@ export default function Friends() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '1.25rem', flex: 1, overflow: 'hidden' }}>
+      <div className="friends-layout" style={{ display: 'flex', gap: '1.25rem', flex: 1, overflow: 'hidden' }}>
         
         {/* Left Sidebar Layout */}
-        <div style={{ width: '240px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div className="friends-sidebar" style={{ width: '240px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div className="glass-card" style={{ padding: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             <button
               className={`btn ${activeTab === 'all' ? 'btn-primary' : 'btn-secondary'}`}

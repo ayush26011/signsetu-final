@@ -125,7 +125,7 @@ export default function LiveDetection() {
       </Motion.div>
 
       <Motion.div
-        className="glass-card"
+        className="glass-card detection-history-pane"
         style={{ width: '320px', display: 'flex', flexDirection: 'column' }}
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}

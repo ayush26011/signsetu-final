@@ -18,7 +18,8 @@ import {
   Heart,
   MessageSquare,
   UserPlus,
-  X
+  X,
+  Menu
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Chatbot from './Chatbot';
@@ -30,6 +31,7 @@ export default function DashboardLayout() {
   const location = useLocation();
 
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const notifRef = useRef(null);
@@ -96,11 +98,28 @@ export default function DashboardLayout() {
 
   return (
     <div className="dashboard-layout">
+      {/* Mobile Backdrop */}
+      {isMobileMenuOpen && (
+        <div
+          className="mobile-backdrop"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="dashboard-sidebar glass-card">
-        <div className="sidebar-logo">
-          <Sparkles color="var(--color-secondary)" />
-          <span>SignSetu AI</span>
+      <aside className={`dashboard-sidebar glass-card ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+        <div className="sidebar-logo" style={{ justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Sparkles color="var(--color-secondary)" />
+            <span>SignSetu AI</span>
+          </div>
+          <button
+            className="mobile-close-btn"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="Close Menu"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         <nav className="sidebar-nav">
@@ -108,6 +127,7 @@ export default function DashboardLayout() {
             <Link
               key={link.path}
               to={link.path}
+              onClick={() => setIsMobileMenuOpen(false)}
               className={`sidebar-link ${location.pathname === link.path ? 'active' : ''}`}
             >
               {link.icon}
@@ -120,9 +140,20 @@ export default function DashboardLayout() {
       <div className="dashboard-main">
         {/* Topbar */}
         <header className="dashboard-topbar glass-card" style={{ position: 'relative' }}>
-          <div className="search-bar">
-            <Search size={18} color="var(--color-text-muted)" />
-            <input type="text" placeholder="Search courses, users, rooms..." />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {/* Hamburger menu button for mobile screens */}
+            <button
+              className="mobile-menu-toggle"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Open Navigation Menu"
+            >
+              <Menu size={22} color="var(--color-primary)" />
+            </button>
+
+            <div className="search-bar">
+              <Search size={18} color="var(--color-text-muted)" />
+              <input type="text" placeholder="Search courses, users..." />
+            </div>
           </div>
 
           <div className="topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
@@ -256,21 +287,21 @@ export default function DashboardLayout() {
             </div>
 
             {/* Profile Avatar & Info */}
-            <Link to="/profile" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', color: 'inherit' }}>
-              <div className="user-avatar" style={{ width: 42, height: 42, borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--color-primary)' }}>
+            <Link to="/profile" className="topbar-user-profile" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', color: 'inherit' }}>
+              <div className="user-avatar" style={{ width: 40, height: 40, borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--color-primary)', flexShrink: 0 }}>
                 <img 
                   src={userAvatar} 
                   alt={user?.name || 'User'} 
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)' }}>{user?.name || 'Guest'}</span>
+              <div className="topbar-user-text" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)', whiteSpace: 'nowrap' }}>{user?.name || 'Guest'}</span>
                 <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>Pro Member</span>
               </div>
             </Link>
 
-            <Link to="/detection" className="btn btn-primary" style={{ padding: '0.5rem 1.1rem', fontSize: '0.85rem', borderRadius: '10px', textDecoration: 'none' }}>
+            <Link to="/detection" className="btn btn-primary topbar-quick-start" style={{ padding: '0.5rem 1.1rem', fontSize: '0.85rem', borderRadius: '10px', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               Quick Start
             </Link>
           </div>
@@ -294,6 +325,34 @@ export default function DashboardLayout() {
           </div>
           <Footer />
         </div>
+
+        {/* Mobile Bottom Navigation Bar */}
+        <nav className="mobile-bottom-nav">
+          <Link to="/dashboard" className={`bottom-nav-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
+            <LayoutDashboard size={20} />
+            <span>Home</span>
+          </Link>
+          <Link to="/detection" className={`bottom-nav-item ${location.pathname === '/detection' ? 'active' : ''}`}>
+            <Camera size={20} />
+            <span>Detect</span>
+          </Link>
+          <Link to="/learning" className={`bottom-nav-item ${location.pathname === '/learning' ? 'active' : ''}`}>
+            <BookOpen size={20} />
+            <span>Learn</span>
+          </Link>
+          <Link to="/community" className={`bottom-nav-item ${location.pathname === '/community' ? 'active' : ''}`}>
+            <Users size={20} />
+            <span>Community</span>
+          </Link>
+          <Link to="/friends" className={`bottom-nav-item ${location.pathname === '/friends' ? 'active' : ''}`}>
+            <Network size={20} />
+            <span>Friends</span>
+          </Link>
+          <Link to="/profile" className={`bottom-nav-item ${location.pathname === '/profile' ? 'active' : ''}`}>
+            <User size={20} />
+            <span>Profile</span>
+          </Link>
+        </nav>
       </div>
 
       <Chatbot />

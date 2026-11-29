@@ -353,17 +353,17 @@ export default function Community() {
       </div>
 
       {/* 2. Real Statistics Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', flexShrink: 0 }}>
+      <div className="community-stats-bar" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', flexShrink: 0 }}>
         <StatCard value={stats.activeMembers} label="Registered Members" icon={<Users size={18} />} />
         <StatCard value={liveRooms.length} label="Live Rooms" icon={<Video size={18} />} accent />
         <StatCard value={posts.length} label="Community Posts" icon={<MessageSquare size={18} />} />
       </div>
 
-      {/* 3. Main Three-Column Layout */}
-      <div style={{ display: 'flex', gap: '0.75rem', flex: 1, minHeight: '600px' }}>
+      {/* 3. Main Layout with responsive flex */}
+      <div className="community-layout" style={{ display: 'flex', gap: '0.75rem', flex: 1, minHeight: '600px' }}>
 
         {/* Left Sidebar Navigation */}
-        <div className="glass-card" style={{ width: '220px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
+        <div className="glass-card community-sidebar-left" style={{ width: '220px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
           <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.8px', color: 'var(--color-text-muted)', marginBottom: '0.3rem', fontWeight: 700, paddingLeft: '0.4rem' }}>
             Navigation
           </div>
@@ -603,7 +603,7 @@ export default function Community() {
         </div>
 
         {/* Right Panel (Real Rooms & Members) */}
-        <div style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
+        <div className="community-sidebar-right" style={{ width: '280px', display: 'flex', flexDirection: 'column', gap: '0.75rem', alignSelf: 'flex-start', position: 'sticky', top: '10px' }}>
 
           {/* Live Rooms Section */}
           <div className="glass-card" style={{ padding: '1rem' }}>

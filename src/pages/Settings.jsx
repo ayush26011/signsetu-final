@@ -146,10 +146,10 @@ export default function Settings() {
   ];
 
   return (
-    <div className="settings-page" style={{ padding: '1rem', display: 'flex', gap: '2rem', height: 'calc(100vh - 120px)' }}>
+    <div className="settings-page" style={{ padding: '0.75rem', display: 'flex', gap: '1.25rem', height: 'calc(100vh - 120px)' }}>
       
       {/* Settings Sidebar */}
-      <div className="glass-card" style={{ width: '250px', padding: '1rem', display: 'flex', flexDirection: 'column' }}>
+      <div className="glass-card settings-sidebar" style={{ width: '250px', padding: '1rem', display: 'flex', flexDirection: 'column' }}>
         <h3 style={{ margin: '0 0 1.5rem 0', paddingLeft: '0.5rem' }}>Settings</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {menuItems.map(item => (

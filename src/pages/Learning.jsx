@@ -425,8 +425,8 @@ export default function Learning() {
               </div>
 
               {/* Progress & Actions Footer */}
-              <div style={{ padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--color-bg-card, rgba(255,255,255,0.4))' }}>
-                <div style={{ width: '55%' }}>
+              <div style={{ padding: '1.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--color-bg-card, rgba(255,255,255,0.4))', flexWrap: 'wrap', gap: '1rem' }}>
+                <div style={{ width: '100%', maxWidth: '320px', minWidth: '220px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, marginBottom: '6px' }}>
                     <span>Watch Progress</span>
                     <span style={{ color: (courseProgress[selectedCourse.id] || 0) >= 100 ? '#166534' : 'var(--color-primary)' }}>
@@ -445,7 +445,7 @@ export default function Learning() {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <button
                     className="btn btn-primary"
                     onClick={() => handleMarkComplete(selectedCourse.id)}

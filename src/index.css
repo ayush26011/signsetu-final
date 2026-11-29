@@ -669,6 +669,32 @@ button {
 }
 
 /* DASHBOARD LAYOUT */
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.mobile-close-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-primary);
+  padding: 4px;
+}
+
+.mobile-backdrop {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
 .dashboard-layout {
   display: flex;
   height: 100vh;
@@ -685,6 +711,8 @@ button {
   border-right: 1px solid var(--glass-border);
   margin: 1rem;
   border-radius: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar-logo {
@@ -701,16 +729,19 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  overflow-y: auto;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem;
+  padding: 0.85rem 1rem;
   border-radius: 12px;
   color: var(--color-text-muted);
   font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .sidebar-link:hover,
@@ -725,15 +756,17 @@ button {
   flex-direction: column;
   overflow: hidden;
   padding: 1rem 1rem 1rem 0;
+  min-width: 0;
 }
 
 .dashboard-topbar {
-  padding: 1rem 2rem;
+  padding: 0.85rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
   border-radius: 20px;
+  flex-shrink: 0;
 }
 
 .search-bar {
@@ -743,18 +776,23 @@ button {
   background: rgba(255, 255, 255, 0.7);
   padding: 0.5rem 1rem;
   border-radius: 50px;
-  width: 300px;
+  width: 260px;
+  transition: width 0.2s ease;
 }
 
 .search-bar input {
   background: transparent;
   width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--color-text-main);
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .user-avatar img {
@@ -768,6 +806,219 @@ button {
   flex: 1;
   overflow-y: auto;
   padding-right: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS (TABLETS & PHONES)
+   ======================================================== */
+@media (max-width: 1024px) {
+  .dashboard-sidebar {
+    width: 240px;
+    padding: 1.5rem 1rem;
+    margin: 0.75rem;
+  }
+  .dashboard-main {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+  }
+}
+
+@media (max-width: 868px) {
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 1998;
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    margin: 0;
+    border-radius: 0 24px 24px 0;
+    z-index: 1999;
+    transform: translateX(-105%);
+    background: var(--color-bg-surface, #F5EFEB);
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.2);
+  }
+
+  .dashboard-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .dashboard-main {
+    padding: 0.75rem 0.75rem 5rem 0.75rem;
+  }
+
+  .dashboard-topbar {
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    margin-bottom: 0.75rem;
+  }
+
+  .search-bar {
+    width: 170px;
+  }
+
+  .topbar-user-text {
+    display: none !important;
+  }
+
+  .topbar-quick-start {
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Bottom Navigation Bar for Mobile */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(245, 245, 220, 0.95);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--glass-border);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1500;
+    padding: 0 0.5rem;
+    box-shadow: 0 -4px 20px rgba(79, 62, 52, 0.08);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.68rem;
+    font-weight: 600;
+    gap: 3px;
+    flex: 1;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  /* Community Page on Mobile */
+  .community-layout {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  .community-sidebar-left,
+  .community-sidebar-right {
+    width: 100% !important;
+    position: static !important;
+  }
+  .community-stats-bar {
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 0.5rem !important;
+  }
+  .community-stat-box {
+    padding: 0.75rem !important;
+  }
+
+  /* Friends Page on Mobile */
+  .friends-page {
+    height: auto !important;
+    min-height: 100% !important;
+  }
+  .friends-layout {
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+  .friends-sidebar {
+    width: 100% !important;
+  }
+
+  /* Dashboard Grid on Mobile */
+  .dashboard-container {
+    grid-template-columns: 1fr !important;
+  }
+  .dashboard-container > div,
+  .dashboard-container > motion.div {
+    grid-column: span 1 !important;
+  }
+
+  /* Live Detection Page on Mobile */
+  .detection-page {
+    height: auto !important;
+    flex-direction: column !important;
+  }
+  .detection-history-pane {
+    width: 100% !important;
+  }
+
+  /* Settings Page on Mobile */
+  .settings-page {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .settings-sidebar {
+    width: 100% !important;
+  }
+
+  /* Profile Page on Mobile */
+  .profile-header-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .profile-stats-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Learning Page on Mobile */
+  .courses-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact Us Page on Mobile */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Subscription Plans on Mobile */
+  .plans-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-bar {
+    display: none !important;
+  }
+  .topbar-quick-start {
+    display: none !important;
+  }
+  .dashboard-main {
+    padding: 0.5rem 0.5rem 4.5rem 0.5rem;
+  }
+  .community-stats-bar {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* HOMEPAGE SECTIONS */
