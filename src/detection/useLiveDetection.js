@@ -21,10 +21,16 @@ export default function useLiveDetection() {
   useEffect(() => {
     const speak = text => {
       if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-      window.speechSynthesis.cancel();
-      const speech = new window.SpeechSynthesisUtterance(text);
-      speech.lang = 'en-US';
-      window.speechSynthesis.speak(speech);
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume?.();
+        const speech = new window.SpeechSynthesisUtterance(text);
+        speech.lang = 'en-US';
+        speech.rate = 1.0;
+        window.speechSynthesis.speak(speech);
+      } catch (e) {
+        console.warn('Speech synthesis error:', e);
+      }
     };
     const instance = new DetectionController({
       api: new DetectionApi({ baseUrl: apiBase() }), video: videoRef.current,
@@ -58,6 +64,14 @@ export default function useLiveDetection() {
     catch { setState(previous => ({ ...previous, error: 'Could not copy text. Clipboard access is unavailable.' })); }
   };
   return { state, videoRef, speakSentence, copySentence,
-    start: () => controller.current?.start(), stop: () => controller.current?.stop(),
+    start: () => {
+      // Warm up / unlock audio speech context on user click
+      if (window.speechSynthesis) {
+        window.speechSynthesis.resume?.();
+        const silent = new window.SpeechSynthesisUtterance('');
+        window.speechSynthesis.speak(silent);
+      }
+      return controller.current?.start();
+    }, stop: () => controller.current?.stop(),
     clear: () => controller.current?.clear(), switchCamera: () => controller.current?.switchCamera() };
 }
