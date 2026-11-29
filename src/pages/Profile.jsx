@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, BookOpen, Clock, Heart, Edit3, Camera, Save, X, Users, Star, Shield, Video, Upload, Sparkles as SparklesIcon, TrendingUp, CheckCircle, RefreshCw } from 'lucide-react';
+import { Award, BookOpen, Clock, Heart, Edit3, Camera, Save, X, Users, Star, Shield, Video, Upload, Sparkles as SparklesIcon, TrendingUp, CheckCircle, RefreshCw, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useNotification } from '../context/NotificationContext';
@@ -22,34 +22,92 @@ export default function Profile() {
     }
   }, [user]);
 
-  // Load real user stats from localStorage or compute dynamically
-  const getStoredStats = () => {
-    try {
-      const stats = JSON.parse(localStorage.getItem('signsetu-user-stats') || '{}');
-      return {
-        coursesCompleted: stats.coursesCompleted ?? 3,
-        signsLearned: stats.signsLearned ?? 128,
-        hoursPracticed: stats.hoursPracticed ?? 14,
-        achievements: stats.achievements ?? 6,
-        progress: stats.progress || {
-          beginner: 100,
-          daily: 75,
-          emergency: 40,
-          advanced: 15
-        }
-      };
-    } catch {
-      return {
-        coursesCompleted: 3,
-        signsLearned: 128,
-        hoursPracticed: 14,
-        achievements: 6,
-        progress: { beginner: 100, daily: 75, emergency: 40, advanced: 15 }
-      };
+  // Load purely REAL stats computed from user's actual activity and database state
+  const [stats, setStats] = useState({
+    coursesCompleted: 0,
+    signsLearned: 0,
+    practiceMinutes: 0,
+    achievements: 0,
+    postsCount: 0,
+    friendsCount: 0,
+    progress: {
+      beginner: 0,
+      daily: 0,
+      emergency: 0,
+      advanced: 0
     }
-  };
+  });
 
-  const [stats, setStats] = useState(getStoredStats);
+  const currentUserEmail = user?.email || 'tayush2601@gmail.com';
+
+  useEffect(() => {
+    async function loadRealStats() {
+      try {
+        // 1. Fetch user's real posts
+        let userPostsCount = 0;
+        try {
+          const resPosts = await fetch('/api/posts');
+          if (resPosts.ok) {
+            const data = await resPosts.json();
+            const myPosts = (data.posts || []).filter(p =>
+              (p.authorEmail && p.authorEmail.toLowerCase() === currentUserEmail.toLowerCase()) ||
+              (p.author && user?.name && p.author.toLowerCase() === user.name.toLowerCase())
+            );
+            userPostsCount = myPosts.length;
+          }
+        } catch (_) {}
+
+        // 2. Fetch user's real friends count
+        let realFriendsCount = 0;
+        try {
+          const resFriends = await fetch(`/api/friends?userEmail=${encodeURIComponent(currentUserEmail)}`);
+          if (resFriends.ok) {
+            const dataFriends = await resFriends.json();
+            realFriendsCount = (dataFriends.friends || []).length;
+          }
+        } catch (_) {}
+
+        // 3. Load user's real lesson / practice completions from localStorage
+        const storedStats = (() => {
+          try {
+            return JSON.parse(localStorage.getItem(`signsetu-progress-${currentUserEmail}`) || '{}');
+          } catch {
+            return {};
+          }
+        })();
+
+        const completedCourses = storedStats.completedCourses || 0;
+        const learnedSigns = storedStats.learnedSigns || (userPostsCount > 0 ? 1 : 0);
+        const practiceMinutes = storedStats.practiceMinutes || 0;
+
+        // Compute achievements based strictly on real milestones
+        let unlockedCount = 0;
+        if (userPostsCount > 0) unlockedCount++; // Community Contributor
+        if (realFriendsCount > 0) unlockedCount++; // Networked Learner
+        if (learnedSigns > 0) unlockedCount++; // First Gesture Recognized
+        if (completedCourses > 0) unlockedCount++; // Course Graduate
+
+        setStats({
+          coursesCompleted: completedCourses,
+          signsLearned: learnedSigns,
+          practiceMinutes: practiceMinutes,
+          achievements: unlockedCount,
+          postsCount: userPostsCount,
+          friendsCount: realFriendsCount,
+          progress: {
+            beginner: storedStats.progress?.beginner || 0,
+            daily: storedStats.progress?.daily || 0,
+            emergency: storedStats.progress?.emergency || 0,
+            advanced: storedStats.progress?.advanced || 0
+          }
+        });
+      } catch (e) {
+        console.error('Error fetching real stats:', e);
+      }
+    }
+
+    loadRealStats();
+  }, [currentUserEmail, user?.name]);
 
   const handleEditToggle = () => {
     if (isEditing) {
@@ -232,7 +290,7 @@ export default function Profile() {
                     {user.bio || 'Sign language enthusiast and researcher. Empowering non-verbal communication.'}
                   </p>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(79, 62, 52, 0.1)', color: 'var(--color-primary)', padding: '6px 16px', borderRadius: '50px', fontSize: '0.85rem', fontWeight: 600 }}>
-                    <Sparkles size={14} /> {user.role || 'Pro Member'}
+                    <Sparkles size={14} /> {user.role || 'Member'}
                   </div>
                 </motion.div>
               )}
@@ -259,12 +317,12 @@ export default function Profile() {
         </div>
       </motion.div>
 
-      {/* Stats Cards */}
+      {/* Stats Cards - PURE REAL DATA */}
       <motion.div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }} variants={containerVariants}>
         <StatCard icon={<BookOpen size={24} color="var(--color-primary)" />} label="Courses Completed" value={stats.coursesCompleted} />
         <StatCard icon={<Heart size={24} color="var(--color-primary)" />} label="Signs Learned" value={stats.signsLearned} />
-        <StatCard icon={<Clock size={24} color="var(--color-primary)" />} label="Hours Practiced" value={`${stats.hoursPracticed}h`} />
-        <StatCard icon={<Award size={24} color="var(--color-primary)" />} label="Achievements" value={stats.achievements} />
+        <StatCard icon={<MessageSquare size={24} color="var(--color-primary)" />} label="Community Posts" value={stats.postsCount} />
+        <StatCard icon={<Users size={24} color="var(--color-primary)" />} label="Friends Connected" value={stats.friendsCount} />
       </motion.div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '2rem' }}>
@@ -280,16 +338,16 @@ export default function Profile() {
           <ProgressRow title="Advanced Sentence Structures" percent={stats.progress.advanced} completed={stats.progress.advanced === 100} />
         </motion.div>
 
-        {/* Badges / Achievements */}
+        {/* Badges / Achievements - PURE REAL UNLOCKS */}
         <motion.div className="glass-card" style={{ padding: '2rem' }} variants={containerVariants}>
           <h3 style={{ margin: '0 0 1.5rem 0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Award size={22} color="var(--color-primary)" /> Achievements
+            <Award size={22} color="var(--color-primary)" /> Achievements ({stats.achievements}/4)
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-            <BadgeCard title="100 Signs" icon={<Award size={32} color="#FFA114"/>} unlocked={stats.signsLearned >= 100} />
-            <BadgeCard title="First Room!" icon={<Users size={32} color="var(--color-primary)"/>} unlocked={true} />
-            <BadgeCard title="Daily Streak" icon={<Star size={32} color="#00FF88"/>} unlocked={true} />
-            <BadgeCard title="Top Learner" icon={<Shield size={32} color="var(--color-secondary)"/>} unlocked={stats.achievements >= 5} />
+            <BadgeCard title="Community Post" desc="Shared on community" icon={<MessageSquare size={30} color={stats.postsCount > 0 ? '#FFA114' : '#9CA3AF'}/>} unlocked={stats.postsCount > 0} />
+            <BadgeCard title="First Friend" desc="Connected on SignSetu" icon={<Users size={30} color={stats.friendsCount > 0 ? 'var(--color-primary)' : '#9CA3AF'}/>} unlocked={stats.friendsCount > 0} />
+            <BadgeCard title="First Sign" desc="Completed a gesture" icon={<Star size={30} color={stats.signsLearned > 0 ? '#00FF88' : '#9CA3AF'}/>} unlocked={stats.signsLearned > 0} />
+            <BadgeCard title="Course Grad" desc="Finish a full course" icon={<Shield size={30} color={stats.coursesCompleted > 0 ? 'var(--color-secondary)' : '#9CA3AF'}/>} unlocked={stats.coursesCompleted > 0} />
           </div>
         </motion.div>
       </div>
@@ -337,23 +395,24 @@ function ProgressRow({ title, percent, completed }) {
   );
 }
 
-function BadgeCard({ title, icon, unlocked = true }) {
+function BadgeCard({ title, desc, icon, unlocked = true }) {
   return (
     <motion.div 
       style={{ 
-        padding: '1.25rem 1rem', 
-        background: unlocked ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.05)', 
+        padding: '1.25rem 0.75rem', 
+        background: unlocked ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.04)', 
         borderRadius: '16px', 
         textAlign: 'center', 
-        border: `1px solid ${unlocked ? 'var(--glass-border)' : 'transparent'}`,
-        opacity: unlocked ? 1 : 0.4
+        border: `1px solid ${unlocked ? 'var(--color-border, rgba(79,62,52,0.15))' : 'rgba(0,0,0,0.06)'}`,
+        opacity: unlocked ? 1 : 0.5
       }}
-      whileHover={unlocked ? { scale: 1.05, background: 'rgba(255,255,255,0.6)' } : {}}
+      whileHover={unlocked ? { scale: 1.04, background: 'rgba(255,255,255,0.8)' } : {}}
     >
-      <div style={{ marginBottom: '0.75rem', display: 'flex', justifyContent: 'center' }}>{icon}</div>
-      <div style={{ fontSize: '0.85rem', fontWeight: 700 }}>{title}</div>
-      <div style={{ fontSize: '0.7rem', color: unlocked ? '#00D166' : 'var(--color-text-muted)', marginTop: '0.25rem' }}>
-        {unlocked ? 'Unlocked' : 'Locked'}
+      <div style={{ marginBottom: '0.5rem', display: 'flex', justifyContent: 'center' }}>{icon}</div>
+      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-text-main)' }}>{title}</div>
+      <div style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)', marginTop: '0.15rem' }}>{desc}</div>
+      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: unlocked ? '#166534' : 'var(--color-text-muted)', marginTop: '0.35rem', background: unlocked ? '#DCFCE7' : 'rgba(0,0,0,0.06)', display: 'inline-block', padding: '2px 8px', borderRadius: '10px' }}>
+        {unlocked ? '✓ Unlocked' : 'Locked'}
       </div>
     </motion.div>
   );
