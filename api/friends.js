@@ -104,30 +104,62 @@ export default async function handler(req, res) {
 
       const allUsers = await User.find(query, 'name email avatar createdAt')
         .sort({ createdAt: -1 })
-        .limit(20)
+        .limit(50)
         .lean();
 
-      // Map accepted friendships to friendly user structures
+      // Create a fast lookup map for fresh avatars from the User collection
+      const userAvatarMap = {};
+      const userNameMap = {};
+      allUsers.forEach(u => {
+        if (u.email) {
+          userAvatarMap[u.email.toLowerCase()] = u.avatar || '';
+          userNameMap[u.email.toLowerCase()] = u.name;
+        }
+      });
+
+      // Also ensure we have avatar lookup for any friends not in the top 50 users
+      const missingEmails = friendEmails.filter(e => e && !userAvatarMap[e.toLowerCase()]);
+      if (missingEmails.length > 0) {
+        const extraUsers = await User.find({ email: { $in: missingEmails } }, 'name email avatar').lean();
+        extraUsers.forEach(u => {
+          if (u.email) {
+            userAvatarMap[u.email.toLowerCase()] = u.avatar || '';
+            userNameMap[u.email.toLowerCase()] = u.name;
+          }
+        });
+      }
+
+      // Map accepted friendships to friendly user structures using fresh avatars
       const friends = acceptedDocs.map(f => {
         const isRequester = f.requesterEmail === userEmail;
+        const targetEmail = (isRequester ? f.recipientEmail : f.requesterEmail)?.toLowerCase();
+        const storedAvatar = isRequester ? f.recipientAvatar : f.requesterAvatar;
+        const freshAvatar = userAvatarMap[targetEmail] || storedAvatar || '';
+        const displayName = userNameMap[targetEmail] || (isRequester ? f.recipientName : f.requesterName);
+
         return {
           id: f._id,
-          name: isRequester ? f.recipientName : f.requesterName,
-          email: isRequester ? f.recipientEmail : f.requesterEmail,
-          avatar: isRequester ? f.recipientAvatar : f.requesterAvatar,
+          name: displayName,
+          email: targetEmail,
+          avatar: freshAvatar,
           status: 'Online',
           friendshipId: f._id,
           since: f.updatedAt
         };
       });
 
-      const formattedRequests = pendingRequests.map(r => ({
-        id: r._id,
-        name: r.requesterName,
-        email: r.requesterEmail,
-        avatar: r.requesterAvatar,
-        createdAt: r.createdAt
-      }));
+      const formattedRequests = pendingRequests.map(r => {
+        const reqEmail = r.requesterEmail?.toLowerCase();
+        const freshAvatar = userAvatarMap[reqEmail] || r.requesterAvatar || '';
+        const reqName = userNameMap[reqEmail] || r.requesterName;
+        return {
+          id: r._id,
+          name: reqName,
+          email: reqEmail,
+          avatar: freshAvatar,
+          createdAt: r.createdAt
+        };
+      });
 
       return res.status(200).json({
         friends,

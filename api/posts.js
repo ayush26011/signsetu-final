@@ -76,8 +76,31 @@ export default async function handler(req, res) {
         User.find({}, 'name avatar email').lean().sort({ createdAt: -1 }).limit(10)
       ]);
 
+      // Build quick user avatar lookup map so posts always display the author's real latest avatar
+      const userMap = {};
+      users.forEach(u => {
+        if (u.email) userMap[u.email.toLowerCase()] = u.avatar;
+      });
+
+      // Also ensure any post authors not in top 10 users have their latest avatar
+      const postAuthorEmails = posts.map(p => p.authorEmail?.toLowerCase()).filter(e => e && !userMap[e]);
+      if (postAuthorEmails.length > 0) {
+        const extraAuthors = await User.find({ email: { $in: postAuthorEmails } }, 'email avatar').lean();
+        extraAuthors.forEach(u => {
+          if (u.email) userMap[u.email.toLowerCase()] = u.avatar;
+        });
+      }
+
+      const enrichedPosts = posts.map(p => {
+        const freshAvatar = (p.authorEmail && userMap[p.authorEmail.toLowerCase()]) || p.avatar || '';
+        return {
+          ...p,
+          avatar: freshAvatar
+        };
+      });
+
       return res.status(200).json({
-        posts,
+        posts: enrichedPosts,
         stats: {
           activeMembers: Math.max(memberCount, 1),
           liveRooms: 0,
