@@ -5,8 +5,14 @@ import helloComeHome from "../assets/videos/hellocometomyhome.mp4";
 import woman from "../assets/videos/woman.mp4";
 import sorry from "../assets/videos/sorry.mp4";
 import dancePlease from "../assets/videos/danceplease.mp4";
+import namasteVideo from "../assets/videos/namaste.mp4";
+import helloVideo from "../assets/videos/hello.mp4";
+import thankyouVideo from "../assets/videos/thankyou.mp4";
+import powerVideo from "../assets/videos/power.mp4";
+import happyVideo from "../assets/videos/happy.mp4";
+import workVideo from "../assets/videos/work.mp4";
 
-// Base animated avatar video mappings
+// Direct animated avatar video assets
 export const baseSignVideos = {
     "good morning": goodMorning,
     "strong man": strongMan,
@@ -14,36 +20,61 @@ export const baseSignVideos = {
     "hello come to my home": helloComeHome,
     "woman": woman,
     "sorry": sorry,
-    "dance please": dancePlease
+    "dance please": dancePlease,
+    "namaste": namasteVideo,
+    "hello": helloVideo,
+    "thank you": thankyouVideo,
+    "power": powerVideo,
+    "happy": happyVideo,
+    "work": workVideo
 };
 
-// Comprehensive Vocabulary & Natural Language Synonyms Dictionary
-// Maps everyday expressions, Hindi phrases, and greetings to matching avatar animations
+// Comprehensive 50+ Vocabulary Dictionary with Natural Expressions and Multi-Language Synonyms
 export const signVideos = {
-    // 1. Greetings & Morning
+    // 1. Namaste & Indian Greetings
+    "namaste": namasteVideo,
+    "namaskar": namasteVideo,
+    "pranam": namasteVideo,
+    "namaskaram": namasteVideo,
+    "greeting": namasteVideo,
+    "greetings": namasteVideo,
+    "salaam": namasteVideo,
+
+    // 2. Hello, Hi & Welcomes
+    "hello": helloVideo,
+    "hi": helloVideo,
+    "hey": helloVideo,
+    "hello there": helloVideo,
+    "welcome": helloComeHome,
+    "swagatam": helloComeHome,
+    "hello come to my home": helloComeHome,
+    "come home": helloComeHome,
+    "come to my home": helloComeHome,
+    "visit my home": helloComeHome,
+    "welcome home": helloComeHome,
+    "aao ghar": helloComeHome,
+    "ghar aao": helloComeHome,
+
+    // 3. Good Morning & Waking Up
     "good morning": goodMorning,
     "morning": goodMorning,
     "subah bakhair": goodMorning,
     "shubh prabhat": goodMorning,
     "good day": goodMorning,
     "wake up": goodMorning,
+    "early morning": goodMorning,
 
-    // 2. Hello, Welcome & Home Invitations
-    "hello come to my home": helloComeHome,
-    "hello": helloComeHome,
-    "hi": helloComeHome,
-    "hey": helloComeHome,
-    "welcome": helloComeHome,
-    "come home": helloComeHome,
-    "come to my home": helloComeHome,
-    "visit my home": helloComeHome,
-    "welcome home": helloComeHome,
-    "namaste": helloComeHome,
-    "namaskar": helloComeHome,
-    "aao ghar": helloComeHome,
-    "ghar aao": helloComeHome,
+    // 4. Thank You & Appreciation
+    "thank you": thankyouVideo,
+    "thankyou": thankyouVideo,
+    "thanks": thankyouVideo,
+    "many thanks": thankyouVideo,
+    "dhanyawad": thankyouVideo,
+    "shukriya": thankyouVideo,
+    "gratitude": thankyouVideo,
+    "appreciate it": thankyouVideo,
 
-    // 3. Apology, Regret & Forgiveness
+    // 5. Sorry, Apology & Regret
     "sorry": sorry,
     "apologies": sorry,
     "i am sorry": sorry,
@@ -55,33 +86,54 @@ export const signVideos = {
     "maafi": sorry,
     "pardon": sorry,
 
-    // 4. Work, Job & Office
+    // 6. Work, Office & Job
+    "work": workVideo,
+    "working": workVideo,
+    "job": workVideo,
+    "office": workVideo,
     "go to work": goToWork,
-    "work": goToWork,
-    "job": goToWork,
-    "office": goToWork,
     "going to work": goToWork,
     "leave for work": goToWork,
+    "duty": workVideo,
+    "kaam": workVideo,
     "kaam par jao": goToWork,
-    "kaam": goToWork,
-    "duty": goToWork,
-    "business": goToWork,
+    "business": workVideo,
+    "shift": workVideo,
 
-    // 5. Strength, Power & Health
-    "strong man": strongMan,
+    // 7. Power, Strength & Fitness
+    "power": powerVideo,
+    "powerful": powerVideo,
     "strong": strongMan,
-    "strength": strongMan,
-    "powerful": strongMan,
-    "power": strongMan,
-    "muscles": strongMan,
-    "fitness": strongMan,
-    "gym": strongMan,
-    "tough": strongMan,
-    "tagda": strongMan,
-    "taqatwar": strongMan,
-    "majboot": strongMan,
+    "strong man": strongMan,
+    "strength": powerVideo,
+    "muscles": powerVideo,
+    "fitness": powerVideo,
+    "gym": powerVideo,
+    "tough": powerVideo,
+    "tagda": powerVideo,
+    "taqatwar": powerVideo,
+    "majboot": powerVideo,
+    "energy": powerVideo,
 
-    // 6. Woman, Female, Lady, Mother
+    // 8. Happy, Joy & Celebration
+    "happy": happyVideo,
+    "happiness": happyVideo,
+    "joy": happyVideo,
+    "excited": happyVideo,
+    "khush": happyVideo,
+    "celebrate": happyVideo,
+    "celebration": happyVideo,
+    "party": happyVideo,
+    "dance": dancePlease,
+    "dancing": dancePlease,
+    "dance please": dancePlease,
+    "please dance": dancePlease,
+    "nacho": dancePlease,
+    "naach": dancePlease,
+    "music dance": dancePlease,
+    "happy dance": dancePlease,
+
+    // 9. Woman, Lady & Family
     "woman": woman,
     "women": woman,
     "lady": woman,
@@ -91,37 +143,25 @@ export const signVideos = {
     "mahila": woman,
     "ladki": woman,
     "sister": woman,
-
-    // 7. Dance, Music, Joy & Celebration
-    "dance please": dancePlease,
-    "dance": dancePlease,
-    "dancing": dancePlease,
-    "please dance": dancePlease,
-    "nacho": dancePlease,
-    "naach": dancePlease,
-    "party": dancePlease,
-    "celebrate": dancePlease,
-    "music dance": dancePlease,
-    "happy dance": dancePlease,
-    "joy": dancePlease
+    "mother": woman
 };
 
 // Categorized vocabulary for the UI suggested filters
 export const signCategories = [
     {
         category: "Greetings & Polite",
-        items: ["hello", "good morning", "sorry", "welcome", "namaste"]
+        items: ["namaste", "hello", "good morning", "thank you", "sorry", "welcome"]
     },
     {
         category: "Daily Life & Work",
-        items: ["go to work", "office", "duty", "come home", "kaam"]
+        items: ["work", "office", "go to work", "come home", "kaam", "duty"]
     },
     {
-        category: "Emotions & Actions",
-        items: ["dance please", "strong man", "happy dance", "forgive me"]
+        category: "Emotions & Energy",
+        items: ["happy", "dance please", "power", "strong man", "celebrate"]
     },
     {
-        category: "People & Family",
+        category: "People & Relations",
         items: ["woman", "lady", "girl", "strong man"]
     }
 ];

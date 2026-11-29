@@ -91,15 +91,25 @@ const AvatarTranslation = () => {
 
     useEffect(() => {
         if (currentVideo && videoRef.current) {
-            videoRef.current.load();
-            videoRef.current.play().catch((err) => console.log("Video play error:", err));
+            // Smoothly update source without unmounting or tearing
+            if (videoRef.current.src !== currentVideo.video) {
+                videoRef.current.src = currentVideo.video;
+                videoRef.current.currentTime = 0;
+            }
+            const playPromise = videoRef.current.play();
+            if (playPromise !== undefined) {
+                playPromise.catch((err) => {
+                    console.log("Playback interaction or autoplay note:", err);
+                });
+            }
         }
     }, [currentVideo]);
 
-    // All available phrases for pills
+    // All available quick-tap phrases for pills
     const allPhrases = [
-        "good morning", "hello", "sorry", "strong man", "go to work",
-        "dance please", "woman", "welcome", "namaste", "office", "party"
+        "namaste", "hello", "thank you", "good morning", "sorry",
+        "power", "work", "office", "happy", "dance please", "woman",
+        "welcome", "strong man", "go to work", "shukriya"
     ];
 
     return (
@@ -202,27 +212,24 @@ const AvatarTranslation = () => {
                                 justifyContent: "center"
                             }}
                         >
-                            {currentVideo ? (
-                                <video
-                                    ref={videoRef}
-                                    key={currentVideo.video}
-                                    autoPlay
-                                    muted
-                                    loop
-                                    playsInline
-                                    className="no-tilt"
-                                    style={{
-                                        width: "100%",
-                                        height: "100%",
-                                        objectFit: "cover",
-                                        borderRadius: "18px",
-                                        background: "#000"
-                                    }}
-                                >
-                                    <source src={currentVideo.video} type="video/mp4" />
-                                    Your browser does not support the video tag.
-                                </video>
-                            ) : (
+                            <video
+                                ref={videoRef}
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                preload="auto"
+                                className="no-tilt"
+                                style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                    borderRadius: "18px",
+                                    background: "#FFF",
+                                    display: currentVideo ? "block" : "none"
+                                }}
+                            />
+                            {!currentVideo && (
                                 <div
                                     style={{
                                         textAlign: "center",
