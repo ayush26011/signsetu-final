@@ -328,17 +328,13 @@ export default function DashboardLayout() {
 
         {/* Mobile Bottom Navigation Bar */}
         <nav className="mobile-bottom-nav">
-          <Link to="/dashboard" className={`bottom-nav-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
-            <LayoutDashboard size={20} />
+          <Link to="/" className={`bottom-nav-item ${location.pathname === '/' ? 'active' : ''}`}>
+            <Home size={20} />
             <span>Home</span>
           </Link>
-          <Link to="/detection" className={`bottom-nav-item ${location.pathname === '/detection' ? 'active' : ''}`}>
-            <Camera size={20} />
-            <span>Detect</span>
-          </Link>
-          <Link to="/learning" className={`bottom-nav-item ${location.pathname === '/learning' ? 'active' : ''}`}>
-            <BookOpen size={20} />
-            <span>Learn</span>
+          <Link to="/dashboard" className={`bottom-nav-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
+            <LayoutDashboard size={20} />
+            <span>Dashboard</span>
           </Link>
           <Link to="/community" className={`bottom-nav-item ${location.pathname === '/community' ? 'active' : ''}`}>
             <Users size={20} />
@@ -347,6 +343,10 @@ export default function DashboardLayout() {
           <Link to="/friends" className={`bottom-nav-item ${location.pathname === '/friends' ? 'active' : ''}`}>
             <Network size={20} />
             <span>Friends</span>
+          </Link>
+          <Link to="/detection" className={`bottom-nav-item ${location.pathname === '/detection' ? 'active' : ''}`}>
+            <Camera size={20} />
+            <span>Detect</span>
           </Link>
           <Link to="/profile" className={`bottom-nav-item ${location.pathname === '/profile' ? 'active' : ''}`}>
             <User size={20} />
