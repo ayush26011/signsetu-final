@@ -56,8 +56,12 @@ export default function DashboardLayout() {
 
           <div className="topbar-actions">
             <button className="icon-btn"><Bell size={20} /></button>
-            <div className="user-avatar">
-              <img src={user?.profileImage || 'https://i.pravatar.cc/150?img=11'} alt="User" />
+            <div className="user-avatar" style={{ width: 40, height: 40, borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--color-primary)' }}>
+              <img 
+                src={user?.avatar || user?.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} 
+                alt="User" 
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{user?.name || 'Guest'}</span>

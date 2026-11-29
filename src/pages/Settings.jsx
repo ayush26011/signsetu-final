@@ -94,7 +94,7 @@ export default function Settings() {
       if (!res.ok) {
         throw new Error(data.error || 'Failed to update profile');
       }
-      updateUser({ name, email, bio, avatar });
+      updateUser({ name, email, bio, avatar, profileImage: avatar });
       showToast('Profile updated and saved to database!', 'success');
     } catch (err) {
       showToast(err.message, 'error');

@@ -63,7 +63,7 @@ export default function Navbar() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <span style={{ fontWeight: 600, color: 'var(--color-primary)' }}>Welcome, {user.name.split(' ')[0]}</span>
               <Link to="/profile">
-                <img src={user.profileImage || 'https://i.pravatar.cc/150?img=11'} alt="User" style={{ width: 40, height: 40, borderRadius: '50%', border: '2px solid var(--color-primary)' }} />
+                <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--color-primary)' }} />
               </Link>
               <button onClick={logout} className="icon-btn" title="Logout"><LogOut size={20} /></button>
             </div>
@@ -114,7 +114,7 @@ export default function Navbar() {
             <>
               <li>
                 <div style={{ padding: '0.8rem 0', display: 'flex', alignItems: 'center', gap: '0.8rem', borderBottom: '1px solid var(--glass-border)' }}>
-                  <img src={user.profileImage || 'https://i.pravatar.cc/150?img=11'} alt="User" style={{ width: 32, height: 32, borderRadius: '50%' }} />
+                  <img src={user.avatar || user.profileImage || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'} alt="User" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
                   <span style={{ fontWeight: 600 }}>{user.name}</span>
                 </div>
               </li>
