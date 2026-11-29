@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Sparkles, Zap, Trophy, Bot, BookOpen, Star } from 'lucide-react';
+import { Check, Sparkles, Zap, Trophy, Star } from 'lucide-react';
 import { useNotification } from '../context/NotificationContext';
 import PaymentModal from '../components/subscription/PaymentModal';
 
@@ -88,35 +88,6 @@ export default function SubscriptionPlans() {
             </button>
           </motion.div>
         ))}
-      </div>
-
-      <div className="additional-purchases row g-4 mt-5">
-        <div className="col-md-6">
-          <motion.div className="purchase-card glass-card h-100 p-4" whileHover={{ scale: 1.02 }}>
-            <div className="d-flex align-items-center gap-3 mb-3">
-              <div className="p-icon bg-soft-primary"><Bot size={24} /></div>
-              <h4 className="m-0">Purchase Training Model</h4>
-            </div>
-            <p className="text-muted small mb-4">Get the full desktop training model for offline processing and research based data analysis.</p>
-            <div className="d-flex justify-content-between align-items-center">
-              <span className="h4 m-0">$199.00</span>
-              <button className="btn btn-secondary px-4" onClick={() => handleBuy({ name: 'AI Training Model', price: '$199' })}>Buy Model</button>
-            </div>
-          </motion.div>
-        </div>
-        <div className="col-md-6">
-          <motion.div className="purchase-card glass-card h-100 p-4" whileHover={{ scale: 1.02 }}>
-            <div className="d-flex align-items-center gap-3 mb-3">
-              <div className="p-icon bg-soft-secondary"><BookOpen size={24} /></div>
-              <h4 className="m-0">Courses & Certifications</h4>
-            </div>
-            <p className="text-muted small mb-4">Complete professional curriculum with certificates accepted by international sign language boards.</p>
-            <div className="d-flex justify-content-between align-items-center">
-              <span className="h4 m-0">$49.00</span>
-              <button className="btn btn-secondary px-4" onClick={() => handleBuy({ name: 'Professional Courses', price: '$49' })}>Buy Courses</button>
-            </div>
-          </motion.div>
-        </div>
       </div>
 
       {isModalOpen && (
